@@ -1,0 +1,78 @@
+
+==============================================================================
+prop:normalform  (exact; 5 tokens, fibers Q^3, full causal routing, root 0)
+==============================================================================
+prop:normalform  gauged edge map (C^Q_i)^{-1} T_ij C^K_j equals T_ir^{-1} H_ijr T_ir on every routed edge: True
+prop:normalform  root edges and role bridges become I: True
+prop:normalform  after random independent gauges g^Q, g^K the transported loops are g^K_r Hhat (g^K_r)^{-1}, one simultaneous conjugation: True
+prop:normalform  T_ij = C^Q_i Hhat_ij (C^K_j)^{-1} on every routed edge: True
+
+==============================================================================
+cor:positive  (exact; three causal tokens, fibers Q^2)
+==============================================================================
+cor:positive  T_{3<-2} = -I, every other edge I: H_321 = [-1, 0, 0, -1] (scalar, negative)
+
+==============================================================================
+prop:headwidth  (exact; d = 4, heads of widths 1, 1, 2, 5 causal tokens)
+==============================================================================
+prop:headwidth  E_ij = O D_ij P with positive head weights: every loop through token 0 is O (positive diagonal) O^{-1}: True
+
+==============================================================================
+ex:ordinary  (exact; the multi-head instances)
+==============================================================================
+ex:ordinary  rank-one heads diag(1,0) (uniform) and diag(0,1) (weights 3/4,1/4; 1/6,2/3,1/6): loop on 2->3 = [1, 0, 0, 12]
+ex:ordinary  two heads I, Omega, three causal tokens: edge maps {(1, 1): [1, -1, 1, 1], (2, 1): [1/2, -1, 1, 1/2], (2, 2): [1/2, 0, 0, 1/2], (3, 1): [1/3, 0, 0, 1/3], (3, 2): [1/3, -1, 1, 1/3], (3, 3): [1/3, 0, 0, 1/3]}
+ex:ordinary  two heads I, Omega: loop on 2->3 = [-5, -5, 5, -5] (-5I + 5 Omega)
+ex:ordinary  three heads I, Omega, D on four causal tokens: all 10 edge maps invertible: True
+    E_{1<-1} = [2, -1, 1, 3]
+    E_{2<-1} = [3/2, -1, 1, 5/2]
+    E_{2<-2} = [1/2, 0, 0, 1/2]
+    E_{3<-1} = [4/3, 0, 0, 7/3]
+    E_{3<-2} = [1/3, -1, 1, 1/3]
+    E_{3<-3} = [1/3, 0, 0, 1/3]
+    E_{4<-1} = [5/4, 0, 0, 9/4]
+    E_{4<-2} = [1/4, 0, 0, 1/4]
+    E_{4<-3} = [1/4, -1, 1, 1/4]
+    E_{4<-4} = [1/4, 0, 0, 1/4]
+ex:ordinary  edge 2->3: loop H_{321} = [-3/4, -17/7, 11/4, -1/7]; transported loop T_{3<-1}^{-1} H T_{3<-1} = [-3/4, -17/4, 11/7, -1/7]
+ex:ordinary  edge 2->4: loop H_{421} = [3/5, -2/9, 2/5, 5/9]; transported loop T_{4<-1}^{-1} H T_{4<-1} = [3/5, -2/5, 2/9, 5/9]
+ex:ordinary  edge 3->4: loop H_{431} = [4/5, -28/9, 16/5, 7/9]; transported loop T_{4<-1}^{-1} H T_{4<-1} = [4/5, -28/5, 16/9, 7/9]
+ex:ordinary  det[Hhat_(3, 2), Hhat_(4, 2)] = -74689/396900
+ex:ordinary  det[Hhat_(3, 2), Hhat_(4, 3)] = -308587/56700
+ex:ordinary  det[Hhat_(4, 2), Hhat_(4, 3)] = -68/225
+ex:ordinary  characteristic polynomials: [(28*lam**2 + 25*lam + 190)/28, (45*lam**2 - 52*lam + 19)/45, (45*lam**2 - 71*lam + 476)/45]
+
+==============================================================================
+two-heads  (exact; two heads with M_1 invertible: transported loops commute)
+==============================================================================
+two-heads  trial 0: random 3x3 M_1, M_2, 5 causal tokens, 6 transported loops, pairwise commuting: True
+two-heads  trial 1: random 3x3 M_1, M_2, 5 causal tokens, 6 transported loops, pairwise commuting: True
+two-heads  trial 2: random 3x3 M_1, M_2, 5 causal tokens, 6 transported loops, pairwise commuting: True
+
+==============================================================================
+cor:quartic-proj  (symbolic)
+==============================================================================
+cor:quartic-proj  series of q(H) through e^5 minus e^4 ||Pi_0 Z||^2 / (2d), d = 3: 0
+cor:quartic-proj  q(cH) - q(H) = 0
+
+==============================================================================
+sec:sym3-frames  (exact)
+==============================================================================
+sec:sym3-frames  B = I, P = I, Q = Omega: P^T B Q = [0, -1, 1, 0] (antisymmetric)
+sec:sym3-frames  x^T B (Q y) - x^T (P^T B Q) y = 0
+
+==============================================================================
+prop:roleleading-pq  (double precision)
+==============================================================================
+prop:roleleading-pq  eps = 0.2000: ||log H - eps^2 b(x_i - x_j, y_j - y_k)|| / eps^4 = 8.5308
+prop:roleleading-pq  eps = 0.1000: ||log H - eps^2 b(x_i - x_j, y_j - y_k)|| / eps^4 = 8.6335
+prop:roleleading-pq  eps = 0.0500: ||log H - eps^2 b(x_i - x_j, y_j - y_k)|| / eps^4 = 8.6610
+prop:roleleading-pq  eps = 0.0250: ||log H - eps^2 b(x_i - x_j, y_j - y_k)|| / eps^4 = 8.6680
+
+==============================================================================
+two-heads-r6  (exact; added 2026-12-22)
+==============================================================================
+two-heads-r6  trial 0: 3x3 M_1, M_2 of rank 2, 6 transported loops, some not scalar: True, pairwise commuting: True
+two-heads-r6  trial 1: 3x3 M_1, M_2 of rank 2, 6 transported loops, some not scalar: True, pairwise commuting: True
+two-heads-r6  trial 2: 3x3 M_1, M_2 of rank 2, 6 transported loops, some not scalar: True, pairwise commuting: True
+two-heads-r6  heads I, N: all six edge maps invertible: True; loop on 2->3 = [1, 5, 0, 1]; diagonalizable: False

@@ -1,0 +1,73 @@
+
+== blem:cochain  (exact; fibers of dimensions 2, 3, 4, 5) ==  (t = 0.0 s)
+blem:cochain  rectangular integer edge maps W_j -> W_i, 4 tokens, all 24 ordered triples: max |rho - F u_k| = 0 (exact); triples with F != 0: 24 of 24
+blem:cochain  rank-one edge maps (no invertibility), same tokens: max |rho - F u_k| = 0 (exact)
+
+== prop:gaugereduction  (exact; complete directed graph, 5 tokens, fibers Q^4) ==  (t = 0.0 s)
+prop:gaugereduction  T = C_i C_j^{-1}, C_i random invertible over Q: reciprocity max |T_ji T_ij - I| = 0; flatness max |F_ijk| = 0 (exact)
+prop:gaugereduction  C_i rebuilt from path products along a spanning path: max |T_ij - C_i C_j^{-1}| = 0; scalar attention after the gauge change, max |C_i^{-1} y_i - sum_j alpha_ij C_j^{-1} w_j| = 0 (exact)
+
+== rem:simplyconnected  (exact counterexamples) ==  (t = 0.0 s)
+rem:simplyconnected  unfilled routed 4-cycle, reciprocal invertible maps, no routed triangle: loop product minus I has max entry 1 (nonzero), so the family is not of the form C_i C_j^{-1}, whose loop products are all I
+rem:simplyconnected  two vertices, T_{r<-j} = A, T_{j<-r} = I, A random invertible: T_{r<-j} T_{j<-r} - I has max entry 6 (nonzero), so the vacuously flat family is not a coboundary
+
+== thm:starflat  (exact; 7 tokens, fibers Q^4, sparse routing) ==  (t = 0.0 s)
+thm:starflat  routing: 32 routed edges of 49 possible (self-edges and root edges included); 116 routed triangles (i,j,k) with j->i, k->j, k->i routed
+thm:starflat  (1) holds by construction: max |H^QK_ijr - I| over routed edges = 0
+thm:starflat  (1) => (2): with C^Q_i = T_{iQ<-rK}, C^K_j = V_j^{-1} T_{jQ<-rK}, max |T_{iQ<-jK} - C^Q_i (C^K_j)^{-1}| over routed edges = 0 (exact)
+thm:starflat  (2) => (3): max |H^QK_ijk - I| over all 116 routed triangles = 0 (exact)
+thm:starflat  scalar attention in the root key fiber after the gauge change: max |(C^Q_i)^{-1} y_i - sum_j alpha_ij (C^K_j)^{-1} w_j| = 0 (exact)
+thm:starflat  (2) => (1), (3): T = C^Q_i (C^K_j)^{-1} from independent random vertex maps: max |H^QK_ijr - I| = 0; max |H^QK_ijk - I| = 0 (exact)
+thm:starflat  one edge 2 -> 0 multiplied by a shear: |H^QK_ijr - I| at that edge = 145704 and the factorization residual there = 36 (both nonzero)
+
+== rem:starroot  (exact; the single-fiber loop on the role-flat family above) ==  (t = 0.2 s)
+rem:starroot  role-flat family of thm:starflat: max |T_ij T_jk T_ik^{-1} - I| over the 45 routed triangles of distinct tokens = 123563/3 (nonzero: the collapsed loop reports curvature that independent query and key gauges remove)
+
+== ex:ordinary  (exact; 5 tokens, fibers Q^4, every token routed to every token) ==  (t = 0.2 s)
+ex:ordinary  one head, constant invertible value map M: max |H^QK_ijk - I| over all 125 triangles = 0 (exact); single-fiber F_ijk = M - M^2 has max entry 317/9
+ex:ordinary  two heads, T_ij = a_ij M_1 + (1 - a_ij) M_2 with rational head weights a_ij in (0,1): max |H^QK_ijr - I| over routed edges = 47940065/120978 (nonzero: this mixture is not removable by query and key gauges)
+ex:ordinary  uniform head (M_1 = I) + previous-token head (M_2 = J), 3 causal tokens: role-complete loop through token 1 on edge 2->3 = [['-5', '-5'], ['5', '-5']] (expected [[-5,-5],[5,-5]] = -5I+5J, not scalar); every other loop through token 1 = I: True
+
+== cor:starproj  (exact; the projective form, 5 tokens, fibers Q^4) ==  (t = 0.2 s)
+cor:starproj  heads M_1 = I, M_2 = 2I with the same random weights: max |H^QK_ijr - I| = 25/26 (not removable with these weights), every loop a scalar multiple of I: True (scalar attention with reweighted logits)
+cor:starproj  family mu_ij C^Q_i (C^K_j)^{-1} with random signed rational mu: every triangle loop = mu_ij mu_jk / (mu_jj mu_ik) I: True; rebuilt as (scalar of H_ijr) T_ir T_jr^{-1} V_j on every edge: True
+cor:starproj  the two-head mixture above (M_2 random): some loop through the root is not a scalar matrix: True; the printed J instance, loop on 2->3 not scalar: True
+
+== blem:roledouble  (float; 5 tokens, fibers R^6, random maps and gauges) ==  (t = 0.3 s)
+blem:roledouble  60 ordered triples: max ||H^QK(gauged) - g^Q_i H^QK (g^Q_i)^{-1}||/||H^QK|| = 2.6e-14; max relative change of tr (H^QK)^m, m <= 3: 2.3e-11
+blem:roledouble  collapsed loop T_ij T_jk T_ik^{-1} under the same gauges: max relative change of its trace = 96.7 (not a class-function invariant)
+
+== blem:vertexgauge  (exact; 4 tokens, fibers Q^4) ==  (t = 0.3 s)
+blem:vertexgauge  random invertible B (curved on 24 of 24 triples) and G: max |F^E - G_i F^B G_k^{-1}| = 0; max |H^E - G_i H^B G_i^{-1}| = 0 (exact)
+blem:vertexgauge  flat B = C_i C_j^{-1}: after the vertex gauge, max |F^E| = 0 (exact)
+
+== prop:leftonly  (exact; the same flat family and gauges) ==  (t = 0.3 s)
+prop:leftonly  left-only G_i B_ij on a flat B: max |F - G_i B_ij (I - G_j) B_jk| = 0 (exact); F != 0 on 24 of 24 triples (every G_j != I)
+
+== rem:leftonlyrole  (exact; the left-only family read with query and key roles) ==  (t = 0.3 s)
+rem:leftonlyrole  flat B: max |H^QK_ijk - I| for the left-only family = 0 (exact): role-complete flat although single-fiber curved
+rem:leftonlyrole  curved B: max |H^QK(G_i B_ij) - G_i H^QK(B) G_i^{-1}| = 0 (exact)
+
+== prop:degen  (exact; 4 tokens, fibers Q^4) ==  (t = 0.4 s)
+prop:degen  flat T = C_i C_j^{-1}, 24 triples: max |rho^sigma - (F sigma_k - sigma_ij)| = 0; max |rho^sigma + sigma_ij| = 0
+prop:degen  random invertible T, 24 triples: max |rho^sigma - (F sigma_k - sigma_ij)| = 0; max |rho^sigma + sigma_ij| = 1829/6
+
+== prop:roleleading and cor:quartic  (float; fibers R^4, token encodings in R^3) ==  (t = 0.4 s)
+prop:roleleading  T_eps(x, y) = exp(eps^2 b(x,y) + eps^4 c(x,y)), b and c random bilinear R^3 x R^3 -> gl(4); one triangle; ||b(x_i - x_j, y_j - y_k)|| = 19.733
+prop:roleleading  eps = 0.4: ||log H^QK - eps^2 b(...)||/eps^4 = 38.4289
+cor:quartic       eps = 0.4: c(H)/((1/2) eps^4 ||Z_2||^2) = 0.974414; |c(H) - (1/2) eps^4 ||Z_2||^2|/eps^6 = 31.133
+prop:roleleading  eps = 0.2: ||log H^QK - eps^2 b(...)||/eps^4 = 40.3154; log2 ratio to previous eps 3.93
+cor:quartic       eps = 0.2: c(H)/((1/2) eps^4 ||Z_2||^2) = 0.905127; |c(H) - (1/2) eps^4 ||Z_2||^2|/eps^6 = 461.760
+prop:roleleading  eps = 0.1: ||log H^QK - eps^2 b(...)||/eps^4 = 41.3643; log2 ratio to previous eps 3.96
+cor:quartic       eps = 0.1: c(H)/((1/2) eps^4 ||Z_2||^2) = 0.971461; |c(H) - (1/2) eps^4 ||Z_2||^2|/eps^6 = 555.607
+prop:roleleading  eps = 0.05: ||log H^QK - eps^2 b(...)||/eps^4 = 41.6558; log2 ratio to previous eps 3.99
+cor:quartic       eps = 0.05: c(H)/((1/2) eps^4 ||Z_2||^2) = 0.992535; |c(H) - (1/2) eps^4 ||Z_2||^2|/eps^6 = 581.342
+prop:roleleading  eps = 0.025: ||log H^QK - eps^2 b(...)||/eps^4 = 41.7306; log2 ratio to previous eps 4.00
+cor:quartic       eps = 0.025: c(H)/((1/2) eps^4 ||Z_2||^2) = 0.998112; |c(H) - (1/2) eps^4 ||Z_2||^2|/eps^6 = 587.974
+prop:roleleading  eps = 0.0125: ||log H^QK - eps^2 b(...)||/eps^4 = 41.7495; log2 ratio to previous eps 4.00
+cor:quartic       eps = 0.0125: c(H)/((1/2) eps^4 ||Z_2||^2) = 0.999527; |c(H) - (1/2) eps^4 ||Z_2||^2|/eps^6 = 589.646
+
+== cor:basetwist  (exact; random rational encodings in Q^3) ==  (t = 0.6 s)
+cor:basetwist  20 random triangles: max |W^QK - W^base - W^role| = 0 (exact, in V (x) V; antisymmetrizing gives the wedge form)
+
+runtime 0.6 s

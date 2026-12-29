@@ -1,0 +1,18 @@
+{
+  "kind": "algebraic_decoder_certificate_no_training",
+  "seed": 20260802,
+  "dimension": 26,
+  "n_trials": 100,
+  "decoder": {
+    "max_relative_tensor_error": 1.5529235208452668e-15,
+    "median_relative_tensor_error": 6.949711114447614e-16,
+    "min_relative_tensor_error": 4.390686230629753e-16
+  },
+  "single_placement_witness": {
+    "rotation_radians": 0.731,
+    "relative_feature_change": 1.5920951587406944e-16,
+    "absolute_tensor_change": 78.02080551840108,
+    "relative_tensor_change": 0.9401446518195391
+  },
+  "method": "Rank-one matricisations recover [a], [c], span(a,b), and span(b,c); the generic plane intersection recovers [b], and one least-squares scalar restores a tensor product."
+}

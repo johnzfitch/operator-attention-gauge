@@ -1,0 +1,176 @@
+"""Exact data for the Lean check of the Albert example's rank statement.
+
+The Albert algebra is taken from albert-engine (a private repository of the author, engine/algebra/jmini.py):
+H3(O) over Q from Cayley-Dickson doubling, coordinates [diagonal(3), edge23(8), edge31(8),
+edge12(8)], product x o y = (xy + yx)/2.
+
+Writes, in this directory:
+  struct.txt   the structure constants: one line "i j k num den" per nonzero
+               coefficient c with  b_i o b_j = sum_k c_ijk b_k
+  beta_rows.txt   the 52 pivot rows R (indices into the 325 pairs a<b of the V basis)
+               and the 52 pivot columns C (indices into the 729 matrix entries)
+  beta_X.txt   X (325 x 52): row p of M equals sum_k X[p][k] * (row R[k] of M)
+  beta_Binv.txt  the inverse of the 52 x 52 minor M[R, C]
+
+M is the 325 x 729 matrix whose row for the pair (a, b), a < b, is the flattened
+commutator [L_{v_a}, L_{v_b}] (entry p*27 + q is the (p, q) matrix entry, with
+(L_u)_{pq} = coefficient p of u o b_q). The basis of the traceless part V is
+v_0 = b_0 - b_1, v_1 = b_1 - b_2, v_{a+2} = b_{a+3} for a = 0..23.
+"""
+import os
+import sys
+from fractions import Fraction as F
+from pathlib import Path
+
+sys.path.insert(0, os.environ["ALBERT_ENGINE"])  # the folder of albert-engine
+from engine.algebra import jmini  # noqa: E402
+
+OUT = Path(__file__).resolve().parent
+N = 27
+
+basis = jmini.BAS
+assert len(basis) == N
+
+# structure constants c[i][j][k]
+c = [[jmini.hcoords(jmini.jmul(bi, bj)) for bj in basis] for bi in basis]
+
+with open(OUT / "struct.txt", "w") as fh:
+    nz = 0
+    for i in range(N):
+        for j in range(N):
+            for k in range(N):
+                v = F(c[i][j][k])
+                if v != 0:
+                    fh.write(f"{i} {j} {k} {v.numerator} {v.denominator}\n")
+                    nz += 1
+print("nonzero structure constants:", nz)
+
+# V basis in coordinates
+def e(k):
+    v = [F(0)] * N
+    v[k] = F(1)
+    return v
+
+V = [[a - b for a, b in zip(e(0), e(1))], [a - b for a, b in zip(e(1), e(2))]]
+V += [e(k) for k in range(3, N)]
+assert len(V) == 26
+
+
+def Lmat(u):
+    # (L_u)_{pq} = sum_a u_a c[a][q][p]
+    return [[sum(u[a] * c[a][q][p] for a in range(N) if u[a] != 0) for q in range(N)]
+            for p in range(N)]
+
+
+L = [Lmat(v) for v in V]
+
+
+def mm(A, B):
+    return [[sum(A[p][r] * B[r][q] for r in range(N)) for q in range(N)] for p in range(N)]
+
+
+pairs = [(a, b) for a in range(26) for b in range(a + 1, 26)]
+assert len(pairs) == 325
+M = []
+for a, b in pairs:
+    AB = mm(L[a], L[b])
+    BA = mm(L[b], L[a])
+    M.append([AB[p][q] - BA[p][q] for p in range(N) for q in range(N)])
+print("built M")
+
+# exact row reduction of M (rows = pairs) to find a row basis R and pivot columns C
+rows = [list(r) for r in M]
+basis_rows = []        # list of (pair index, reduced row, pivot col)
+for idx, r in enumerate(rows):
+    r = list(r)
+    for (_, br, pc) in basis_rows:
+        if r[pc] != 0:
+            f = r[pc] / br[pc]
+            r = [x - f * y for x, y in zip(r, br)]
+    piv = next((j for j, x in enumerate(r) if x != 0), None)
+    if piv is not None:
+        basis_rows.append((idx, r, piv))
+rank = len(basis_rows)
+print("rank:", rank)
+R = [b[0] for b in basis_rows]
+C = [b[2] for b in basis_rows]
+
+# minor B = M[R, C] and its inverse
+B = [[M[r][cc] for cc in C] for r in R]
+
+
+def inverse(A):
+    n = len(A)
+    aug = [list(row) + [F(int(i == j)) for j in range(n)] for i, row in enumerate(A)]
+    for col in range(n):
+        piv = next(r for r in range(col, n) if aug[r][col] != 0)
+        aug[col], aug[piv] = aug[piv], aug[col]
+        pv = aug[col][col]
+        aug[col] = [x / pv for x in aug[col]]
+        for r in range(n):
+            if r != col and aug[r][col] != 0:
+                f = aug[r][col]
+                aug[r] = [x - f * y for x, y in zip(aug[r], aug[col])]
+    return [row[n:] for row in aug]
+
+
+Binv = inverse(B)
+# X = M[:, C] * Binv, so that X * M[R, :] agrees with M on the columns C; check all columns
+X = [[sum(M[p][C[m]] * Binv[m][k] for m in range(rank)) for k in range(rank)]
+     for p in range(325)]
+MR = [M[r] for r in R]
+for p in range(325):
+    for q in range(N * N):
+        assert sum(X[p][k] * MR[k][q] for k in range(rank)) == M[p][q]
+print("X * M[R] == M checked exactly")
+
+
+def fmt(v):
+    v = F(v)
+    return f"{v.numerator}/{v.denominator}" if v.denominator != 1 else f"{v.numerator}"
+
+
+with open(OUT / "beta_rows.txt", "w") as fh:
+    fh.write(" ".join(map(str, R)) + "\n")
+    fh.write(" ".join(map(str, C)) + "\n")
+with open(OUT / "beta_X.txt", "w") as fh:
+    for row in X:
+        fh.write(" ".join(fmt(v) for v in row) + "\n")
+with open(OUT / "beta_Binv.txt", "w") as fh:
+    for row in Binv:
+        fh.write(" ".join(fmt(v) for v in row) + "\n")
+print("kernel dimension:", 325 - rank)
+
+
+# ---- Lean data module --------------------------------------------------------------
+pair_of = pairs
+lean = []
+lean.append("/- Generated by formal/data/make_beta_certificate.py from albert-engine's exact")
+lean.append("   H3(O) (engine/algebra/jmini.py). Do not edit by hand. -/")
+lean.append("namespace OAG.Albert")
+lean.append("")
+items = []
+for i in range(N):
+    for j in range(N):
+        for k in range(N):
+            v = F(c[i][j][k])
+            if v != 0:
+                items.append(f"({i}, {j}, {k}, {v.numerator}, {v.denominator})")
+lean.append("/-- Nonzero structure constants, `;`-separated entries `i j k num den`:")
+lean.append("`b_i ∘ b_j = Σ_k (num/den) b_k`. -/")
+lean.append('def scStr : String := "' + ";".join(it.strip("()").replace(",", "") for it in items) + '"')
+lean.append("")
+lean.append("/-- Certificate: the 52 pivot rows, as pairs `(a, b)` with `a < b`. -/")
+lean.append("def certRows : List (Nat × Nat) := [" +
+            ", ".join(f"({pair_of[r][0]}, {pair_of[r][1]})" for r in R) + "]")
+lean.append("/-- Certificate: the 52 pivot columns, as matrix entries `(s, t)`. -/")
+lean.append("def certCols : List (Nat × Nat) := [" +
+            ", ".join(f"({cc // N}, {cc % N})" for cc in C) + "]")
+lean.append("/-- Certificate: `X`, one line per pair in the order `(0,1), (0,2), …, (24,25)`. -/")
+lean.append('def certX : String := "' + ";".join(" ".join(fmt(v) for v in row) for row in X) + '"')
+lean.append("/-- Certificate: the inverse of the 52 × 52 pivot minor. -/")
+lean.append('def certBinv : String := "' + ";".join(" ".join(fmt(v) for v in row) for row in Binv) + '"')
+lean.append("")
+lean.append("end OAG.Albert")
+(OUT.parent / "OAG" / "AlbertData.lean").write_text("\n".join(lean) + "\n", encoding="utf-8")
+print("wrote OAG/AlbertData.lean")

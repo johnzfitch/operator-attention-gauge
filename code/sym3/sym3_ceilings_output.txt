@@ -1,0 +1,22 @@
+S3 characters on V(x)3, |V| = 26:
+  trivial 3276 (C(28,3) = 3276), sign 2600 (C(26,3) = 2600), standard 11700, im(I - tau12) 8450 (325*26 = 8450)
+  dim (Sym^3 V)^perp = 17576 - 3276 = 14300
+projector identities: max residual 6.7e-16
+dim Der(J)|_V = 52 ; antisymmetric: True
+Casimir on V(x)f4 (dim 1352): eigenvalue x multiplicity: -5.3333 x 1053, -4.0000 x 273, -2.0000 x 26
+
+ceilings (best achievable R^2 of a linear readout, isotropic inputs):
+  target            sym_frac     anti_frac standard_frac         wedge           sym       wedge12         sym12          both          full     wedge_pad
+  f4xV273        0.000000000   0.666666667   0.333333333   1.000000000   0.333333333   0.750000000   0.250000000   1.000000000   1.000000000   1.000000000
+                 vs records/s0_theory.json[f4xV273]: max |difference| 6.1e-11
+                 vs records/s0_theory.json[delta273]: max |difference| 4.3e-11
+  rand273        0.186371342   0.148408433   0.665220226   0.813628658   0.851591567   0.481336205   0.518663795   1.000000000   1.000000000   0.813628658
+                 vs records/s0_theory.json[rand273]: max |difference| 1.1e-16
+  symfull273     1.000000000   0.000000000  -0.000000000   0.000000000   1.000000000   0.000000000   1.000000000   1.000000000   1.000000000   0.000000000
+                 vs records/s0_theory.json[symfull273]: max |difference| 3.1e-34
+                 vs records/s0_theory.json[sym3]: max |difference| 5.1e-32
+  antifull273    0.000000000   1.000000000   0.000000000   1.000000000   0.000000000   1.000000000   0.000000000   1.000000000   1.000000000   1.000000000
+                 vs records/s0_theory.json[antifull273]: max |difference| 2.8e-34
+                 vs records/s0_theory.json[lam3]: max |difference| 1.1e-31
+
+largest difference from the recorded ceilings: 6.1e-11

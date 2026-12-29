@@ -1,0 +1,30 @@
+library: dim Der(J) = 52 (gap 6.2e+14); frame-fixing so(8) = 28 (gap 7.6e+14)
+library: max |f(L_x)e - albert_num f(x)| / |f(x)| for exp, sqrt, log at a rand_pos(3,1) draw: 2.3e-16
+
+== blem:cochain ==  (t = 0.3 s)
+blem:cochain  invertible (Gaussian 27x27) edge maps, ranks [27], 4 vertices, all 24 ordered triples: max ||rho - F u_k||/||F u_k|| = 4.0e-16  (max ||F|| = 7.76)
+blem:cochain  singular (rank 20) edge maps, ranks [20], 4 vertices, all 24 ordered triples: max ||rho - F u_k||/||F u_k|| = 4.8e-16  (max ||F|| = 6.43)
+blem:cochain  factorable T = C_i C_j^{-1} (C_i structure-group): max ||F||/||T_ik|| = 6.7e-16; max ||rho||/||u_k|| = 1.3e-15
+
+== prop:gaugereduction ==  (t = 0.3 s)
+prop:gaugereduction  complete directed graph, 5 vertices, E = C_i C_j^{-1} with C_i structure-group: reciprocity residual 4.6e-15; max ||F||/||E_ik|| = 7.2e-16
+prop:gaugereduction  C_i rebuilt from path products (root 0, path 0->1->...->4): max ||E_ij - C_i C_j^{-1}||/||E_ij|| = 1.0e-15; scalar-attention identity after the gauge change, max rel. residual = 8.3e-16
+
+== blem:vertexgauge  (canonical block: jet edge x O-hat, r = I, G_i from (q_i, K_i)) ==  (t = 0.3 s)
+blem:vertexgauge  4 tokens, c = (0.8, -0.6, 1.1), gamma_perp = (0.5, -0.7), gates (g_delta,g_s,g_u) = (0.7, 0.8, 0.9), 24 ordered triples: min ||F^B||/||B_ik|| = 0.123 (B is curved)
+blem:vertexgauge  max ||F^E - G_i F^B G_k^{-1}||/||F^E|| = 5.1e-15; max ||H^E - G_i H^B G_i^{-1}||/||H^E|| = 1.1e-15; max rel |tr (H^E)^m - tr (H^B)^m|, m<=3: 1.0e-15
+blem:vertexgauge  flat stays flat: flat B = C_i C_j^{-1}: max ||F^B||/||B_ik|| = 6.5e-16; after the same G_i: max ||F^E||/||E_ik|| = 1.0e-15
+
+== prop:leftonly  (FIG. 2 recomputed with fig_gauge.py's seed and code path) ==  (t = 0.5 s)
+prop:leftonly  left-only ||F||/||B_ik|| over context strength in (0,1]: min 0.00929, at strength 1: 0.418, max 0.418; at strength 0: 3.4e-16
+prop:leftonly  vertex gauge on the same family: max ||F||/||B_ik|| = 1.1e-15; factorization F = G_i B_ij (I - G_j) B_jk, max rel. residual = 6.6e-14
+
+== cor:nottorsion ==  (t = 0.5 s)
+cor:nottorsion  edges = three random F_4 elements (paper's sampler); dim Fix(H) = 3 (threshold 1e-8, gap 3.7e+14); |H e - e| = 7.1e-16
+cor:nottorsion  u_k = T_ik^{-1} f, f unit traceless in Fix(H), ||u_k|| = 1: ||rho|| = 1.2e-15; ||H - I||_F = 2.777, ||H - I||_2 = 1.002; ||F||_F = 2.777; ||F w|| at a random unit w = 0.607
+
+== prop:degen ==  (t = 0.5 s)
+prop:degen  flat T = C_i C_j^{-1}, 24 triples: max ||rho^sigma - (F sigma_k - sigma_ij)||/||rho^sigma|| = 4.4e-16; max ||rho^sigma + sigma_ij||/||sigma_ij|| = 7.2e-16
+prop:degen  curved T (independent structure-group edges), 24 triples: max ||rho^sigma - (F sigma_k - sigma_ij)||/||rho^sigma|| = 3.9e-16; max ||rho^sigma + sigma_ij||/||sigma_ij|| = 1.38
+
+runtime 0.5 s

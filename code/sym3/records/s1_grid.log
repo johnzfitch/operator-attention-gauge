@@ -1,0 +1,1107 @@
+552 runs, device cuda
+[1/552] sampled/sym3/wedge_lin/s0/sgd
+  sampled__sym3__wedge_lin__s0__sgd                    R2=-0.019215 cos=+0.00014 (10s, 4.61M)
+[2/552] sampled/sym3/wedge12_lin/s0/sgd
+  sampled__sym3__wedge12_lin__s0__sgd                  R2=-0.010868 cos=+0.00017 (7s, 2.31M)
+[3/552] sampled/sym3/sym12_lin/s0/sgd
+  sampled__sym3__sym12_lin__s0__sgd                    R2=+0.999999 cos=+1.00000 (7s, 2.49M)
+[4/552] sampled/sym3/sym_lin/s0/sgd
+  sampled__sym3__sym_lin__s0__sgd                      R2=+0.999998 cos=+1.00000 (8s, 4.98M)
+[5/552] sampled/sym3/both_lin/s0/sgd
+  sampled__sym3__both_lin__s0__sgd                     R2=+1.000000 cos=+1.00000 (11s, 9.60M)
+[6/552] sampled/sym3/full_lin/s0/sgd
+  sampled__sym3__full_lin__s0__sgd                     R2=+0.999999 cos=+1.00000 (6s, 4.80M)
+[7/552] sampled/sym3/wedge_pad_lin/s0/sgd
+  sampled__sym3__wedge_pad_lin__s0__sgd                R2=-0.026828 cos=-0.00013 (10s, 9.60M)
+[8/552] sampled/sym3/wedge_mlp/s0/sgd
+  sampled__sym3__wedge_mlp__s0__sgd                    R2=-0.002561 cos=-0.00060 (11s, 18.64M)
+[9/552] sampled/sym3/sym_mlp/s0/sgd
+  sampled__sym3__sym_mlp__s0__sgd                      R2=+0.095081 cos=+0.47873 (12s, 20.02M)
+[10/552] sampled/sym3/wedge_mlp_res/s0/sgd
+  sampled__sym3__wedge_mlp_res__s0__sgd                R2=-0.002416 cos=+0.00101 (11s, 18.72M)
+[11/552] sampled/sym3/mlp_raw/s0/sgd
+  sampled__sym3__mlp_raw__s0__sgd                      R2=-0.000340 cos=+0.00003 (7s, 9.11M)
+[12/552] sampled/lam3/wedge_lin/s0/sgd
+  sampled__lam3__wedge_lin__s0__sgd                    R2=+0.999998 cos=+1.00000 (8s, 4.61M)
+[13/552] sampled/lam3/wedge12_lin/s0/sgd
+  sampled__lam3__wedge12_lin__s0__sgd                  R2=+0.999999 cos=+1.00000 (7s, 2.31M)
+[14/552] sampled/lam3/sym12_lin/s0/sgd
+  sampled__lam3__sym12_lin__s0__sgd                    R2=-0.011831 cos=+0.00080 (7s, 2.49M)
+[15/552] sampled/lam3/sym_lin/s0/sgd
+  sampled__lam3__sym_lin__s0__sgd                      R2=-0.020706 cos=+0.00088 (8s, 4.98M)
+[16/552] sampled/lam3/both_lin/s0/sgd
+  sampled__lam3__both_lin__s0__sgd                     R2=+1.000000 cos=+1.00000 (11s, 9.60M)
+[17/552] sampled/lam3/full_lin/s0/sgd
+  sampled__lam3__full_lin__s0__sgd                     R2=+0.999999 cos=+1.00000 (6s, 4.80M)
+[18/552] sampled/lam3/wedge_pad_lin/s0/sgd
+  sampled__lam3__wedge_pad_lin__s0__sgd                R2=+0.999999 cos=+1.00000 (10s, 9.60M)
+[19/552] sampled/lam3/wedge_mlp/s0/sgd
+  sampled__lam3__wedge_mlp__s0__sgd                    R2=+0.094873 cos=+0.47595 (11s, 18.64M)
+[20/552] sampled/lam3/sym_mlp/s0/sgd
+  sampled__lam3__sym_mlp__s0__sgd                      R2=-0.002728 cos=-0.00145 (12s, 20.02M)
+[21/552] sampled/lam3/wedge_mlp_res/s0/sgd
+  sampled__lam3__wedge_mlp_res__s0__sgd                R2=+0.094249 cos=+0.47534 (12s, 18.72M)
+[22/552] sampled/lam3/mlp_raw/s0/sgd
+  sampled__lam3__mlp_raw__s0__sgd                      R2=-0.000352 cos=-0.00010 (7s, 9.11M)
+[23/552] sampled/delta273/wedge_lin/s0/sgd
+  sampled__delta273__wedge_lin__s0__sgd                R2=+0.999949 cos=+0.99998 (8s, 4.61M)
+[24/552] sampled/delta273/wedge12_lin/s0/sgd
+  sampled__delta273__wedge12_lin__s0__sgd              R2=+0.748685 cos=+0.86172 (7s, 2.31M)
+[25/552] sampled/delta273/sym12_lin/s0/sgd
+  sampled__delta273__sym12_lin__s0__sgd                R2=+0.244858 cos=+0.49176 (7s, 2.49M)
+[26/552] sampled/delta273/sym_lin/s0/sgd
+  sampled__delta273__sym_lin__s0__sgd                  R2=+0.324027 cos=+0.56223 (8s, 4.98M)
+[27/552] sampled/delta273/both_lin/s0/sgd
+  sampled__delta273__both_lin__s0__sgd                 R2=+1.000000 cos=+1.00000 (11s, 9.60M)
+[28/552] sampled/delta273/full_lin/s0/sgd
+  sampled__delta273__full_lin__s0__sgd                 R2=+0.999999 cos=+1.00000 (6s, 4.80M)
+[29/552] sampled/delta273/wedge_pad_lin/s0/sgd
+  sampled__delta273__wedge_pad_lin__s0__sgd            R2=+0.999994 cos=+1.00000 (10s, 9.60M)
+[30/552] sampled/delta273/wedge_mlp/s0/sgd
+  sampled__delta273__wedge_mlp__s0__sgd                R2=+0.074694 cos=+0.42720 (11s, 18.64M)
+[31/552] sampled/delta273/sym_mlp/s0/sgd
+  sampled__delta273__sym_mlp__s0__sgd                  R2=+0.003784 cos=+0.06437 (12s, 20.02M)
+[32/552] sampled/delta273/wedge_mlp_res/s0/sgd
+  sampled__delta273__wedge_mlp_res__s0__sgd            R2=+0.073931 cos=+0.42591 (12s, 18.72M)
+[33/552] sampled/delta273/mlp_raw/s0/sgd
+  sampled__delta273__mlp_raw__s0__sgd                  R2=-0.000331 cos=+0.00078 (7s, 9.11M)
+[34/552] sampled/f4xV273/wedge_lin/s0/sgd
+  sampled__f4xV273__wedge_lin__s0__sgd                 R2=+0.999949 cos=+0.99998 (8s, 4.61M)
+[35/552] sampled/f4xV273/wedge12_lin/s0/sgd
+  sampled__f4xV273__wedge12_lin__s0__sgd               R2=+0.748685 cos=+0.86172 (7s, 2.31M)
+[36/552] sampled/f4xV273/sym12_lin/s0/sgd
+  sampled__f4xV273__sym12_lin__s0__sgd                 R2=+0.244858 cos=+0.49176 (7s, 2.49M)
+[37/552] sampled/f4xV273/sym_lin/s0/sgd
+  sampled__f4xV273__sym_lin__s0__sgd                   R2=+0.324027 cos=+0.56223 (8s, 4.98M)
+[38/552] sampled/f4xV273/both_lin/s0/sgd
+  sampled__f4xV273__both_lin__s0__sgd                  R2=+1.000000 cos=+1.00000 (11s, 9.60M)
+[39/552] sampled/f4xV273/full_lin/s0/sgd
+  sampled__f4xV273__full_lin__s0__sgd                  R2=+0.999999 cos=+1.00000 (6s, 4.80M)
+[40/552] sampled/f4xV273/wedge_pad_lin/s0/sgd
+  sampled__f4xV273__wedge_pad_lin__s0__sgd             R2=+0.999994 cos=+1.00000 (10s, 9.60M)
+[41/552] sampled/f4xV273/wedge_mlp/s0/sgd
+  sampled__f4xV273__wedge_mlp__s0__sgd                 R2=+0.074459 cos=+0.42685 (11s, 18.64M)
+[42/552] sampled/f4xV273/sym_mlp/s0/sgd
+  sampled__f4xV273__sym_mlp__s0__sgd                   R2=+0.003781 cos=+0.06434 (12s, 20.02M)
+[43/552] sampled/f4xV273/wedge_mlp_res/s0/sgd
+  sampled__f4xV273__wedge_mlp_res__s0__sgd             R2=+0.073768 cos=+0.42584 (12s, 18.72M)
+[44/552] sampled/f4xV273/mlp_raw/s0/sgd
+  sampled__f4xV273__mlp_raw__s0__sgd                   R2=-0.000362 cos=-0.00009 (8s, 9.11M)
+[45/552] sampled/rand273/wedge_lin/s0/sgd
+  sampled__rand273__wedge_lin__s0__sgd                 R2=+0.809235 cos=+0.89935 (8s, 4.61M)
+[46/552] sampled/rand273/wedge12_lin/s0/sgd
+  sampled__rand273__wedge12_lin__s0__sgd               R2=+0.475293 cos=+0.68883 (8s, 2.31M)
+[47/552] sampled/rand273/sym12_lin/s0/sgd
+  sampled__rand273__sym12_lin__s0__sgd                 R2=+0.513492 cos=+0.71535 (7s, 2.49M)
+[48/552] sampled/rand273/sym_lin/s0/sgd
+  sampled__rand273__sym_lin__s0__sgd                   R2=+0.848523 cos=+0.92081 (8s, 4.98M)
+[49/552] sampled/rand273/both_lin/s0/sgd
+  sampled__rand273__both_lin__s0__sgd                  R2=+1.000000 cos=+1.00000 (11s, 9.60M)
+[50/552] sampled/rand273/full_lin/s0/sgd
+  sampled__rand273__full_lin__s0__sgd                  R2=+0.999999 cos=+1.00000 (6s, 4.80M)
+[51/552] sampled/rand273/wedge_pad_lin/s0/sgd
+  sampled__rand273__wedge_pad_lin__s0__sgd             R2=+0.808040 cos=+0.89868 (10s, 9.60M)
+[52/552] sampled/rand273/wedge_mlp/s0/sgd
+  sampled__rand273__wedge_mlp__s0__sgd                 R2=+0.028383 cos=+0.24402 (11s, 18.64M)
+[53/552] sampled/rand273/sym_mlp/s0/sgd
+  sampled__rand273__sym_mlp__s0__sgd                   R2=+0.032300 cos=+0.26522 (12s, 20.02M)
+[54/552] sampled/rand273/wedge_mlp_res/s0/sgd
+  sampled__rand273__wedge_mlp_res__s0__sgd             R2=+0.028376 cos=+0.24409 (11s, 18.72M)
+[55/552] sampled/rand273/mlp_raw/s0/sgd
+  sampled__rand273__mlp_raw__s0__sgd                   R2=-0.000322 cos=+0.00063 (8s, 9.11M)
+[56/552] sampled/symfull273/wedge_lin/s0/sgd
+  sampled__symfull273__wedge_lin__s0__sgd              R2=-0.019477 cos=-0.00074 (8s, 4.61M)
+[57/552] sampled/symfull273/wedge12_lin/s0/sgd
+  sampled__symfull273__wedge12_lin__s0__sgd            R2=-0.010953 cos=-0.00022 (7s, 2.31M)
+[58/552] sampled/symfull273/sym12_lin/s0/sgd
+  sampled__symfull273__sym12_lin__s0__sgd              R2=+0.999999 cos=+1.00000 (7s, 2.49M)
+[59/552] sampled/symfull273/sym_lin/s0/sgd
+  sampled__symfull273__sym_lin__s0__sgd                R2=+0.999998 cos=+1.00000 (8s, 4.98M)
+[60/552] sampled/symfull273/both_lin/s0/sgd
+  sampled__symfull273__both_lin__s0__sgd               R2=+1.000000 cos=+1.00000 (11s, 9.60M)
+[61/552] sampled/symfull273/full_lin/s0/sgd
+  sampled__symfull273__full_lin__s0__sgd               R2=+0.999999 cos=+1.00000 (6s, 4.80M)
+[62/552] sampled/symfull273/wedge_pad_lin/s0/sgd
+  sampled__symfull273__wedge_pad_lin__s0__sgd          R2=-0.027029 cos=-0.00095 (10s, 9.60M)
+[63/552] sampled/symfull273/wedge_mlp/s0/sgd
+  sampled__symfull273__wedge_mlp__s0__sgd              R2=-0.002545 cos=+0.00032 (11s, 18.64M)
+[64/552] sampled/symfull273/sym_mlp/s0/sgd
+  sampled__symfull273__sym_mlp__s0__sgd                R2=+0.094914 cos=+0.48005 (12s, 20.02M)
+[65/552] sampled/symfull273/wedge_mlp_res/s0/sgd
+  sampled__symfull273__wedge_mlp_res__s0__sgd          R2=-0.002492 cos=-0.00044 (11s, 18.72M)
+[66/552] sampled/symfull273/mlp_raw/s0/sgd
+  sampled__symfull273__mlp_raw__s0__sgd                R2=-0.000297 cos=+0.00103 (8s, 9.11M)
+[67/552] sampled/antifull273/wedge_lin/s0/sgd
+  sampled__antifull273__wedge_lin__s0__sgd             R2=+0.999998 cos=+1.00000 (8s, 4.61M)
+[68/552] sampled/antifull273/wedge12_lin/s0/sgd
+  sampled__antifull273__wedge12_lin__s0__sgd           R2=+1.000000 cos=+1.00000 (7s, 2.31M)
+[69/552] sampled/antifull273/sym12_lin/s0/sgd
+  sampled__antifull273__sym12_lin__s0__sgd             R2=-0.012364 cos=-0.00116 (7s, 2.49M)
+[70/552] sampled/antifull273/sym_lin/s0/sgd
+  sampled__antifull273__sym_lin__s0__sgd               R2=-0.021167 cos=-0.00058 (8s, 4.98M)
+[71/552] sampled/antifull273/both_lin/s0/sgd
+  sampled__antifull273__both_lin__s0__sgd              R2=+1.000000 cos=+1.00000 (12s, 9.60M)
+[72/552] sampled/antifull273/full_lin/s0/sgd
+  sampled__antifull273__full_lin__s0__sgd              R2=+0.999999 cos=+1.00000 (6s, 4.80M)
+[73/552] sampled/antifull273/wedge_pad_lin/s0/sgd
+  sampled__antifull273__wedge_pad_lin__s0__sgd         R2=+0.999999 cos=+1.00000 (10s, 9.60M)
+[74/552] sampled/antifull273/wedge_mlp/s0/sgd
+  sampled__antifull273__wedge_mlp__s0__sgd             R2=+0.095108 cos=+0.47924 (11s, 18.64M)
+[75/552] sampled/antifull273/sym_mlp/s0/sgd
+  sampled__antifull273__sym_mlp__s0__sgd               R2=-0.002583 cos=+0.00008 (12s, 20.02M)
+[76/552] sampled/antifull273/wedge_mlp_res/s0/sgd
+  sampled__antifull273__wedge_mlp_res__s0__sgd         R2=+0.095063 cos=+0.48039 (11s, 18.72M)
+[77/552] sampled/antifull273/mlp_raw/s0/sgd
+  sampled__antifull273__mlp_raw__s0__sgd               R2=-0.000315 cos=+0.00064 (7s, 9.11M)
+[78/552] learned/sym3/wedge_lin/s0/sgd
+  learned__sym3__wedge_lin__s0__sgd                    R2=-0.015261 cos=-0.00099 (21s, 4.63M)
+[79/552] learned/sym3/wedge12_lin/s0/sgd
+  learned__sym3__wedge12_lin__s0__sgd                  R2=-0.008703 cos=-0.00097 (15s, 2.32M)
+[80/552] learned/sym3/sym12_lin/s0/sgd
+  learned__sym3__sym12_lin__s0__sgd                    R2=-0.009268 cos=+0.00056 (15s, 2.50M)
+[81/552] learned/sym3/sym_lin/s0/sgd
+  learned__sym3__sym_lin__s0__sgd                      R2=-0.016247 cos=-0.00007 (20s, 5.00M)
+[82/552] learned/sym3/both_lin/s0/sgd
+  learned__sym3__both_lin__s0__sgd                     R2=-0.025741 cos=-0.00027 (32s, 9.61M)
+[83/552] learned/sym3/full_lin/s0/sgd
+  learned__sym3__full_lin__s0__sgd                     R2=-0.018146 cos=-0.00011 (12s, 4.81M)
+[84/552] learned/sym3/wedge_pad_lin/s0/sgd
+  learned__sym3__wedge_pad_lin__s0__sgd                R2=-0.021250 cos=-0.00073 (28s, 9.61M)
+[85/552] learned/sym3/wedge_mlp/s0/sgd
+  learned__sym3__wedge_mlp__s0__sgd                    R2=-39.344872 cos=-0.00055 (21s, 18.65M)
+[86/552] learned/sym3/sym_mlp/s0/sgd
+  learned__sym3__sym_mlp__s0__sgd                      R2=-39.843845 cos=-0.00036 (21s, 20.03M)
+[87/552] learned/sym3/wedge_mlp_res/s0/sgd
+  learned__sym3__wedge_mlp_res__s0__sgd                R2=-39.449265 cos=+0.00013 (21s, 18.73M)
+[88/552] learned/sym3/mlp_raw/s0/sgd
+  learned__sym3__mlp_raw__s0__sgd                      R2=-3.706600 cos=-0.00021 (10s, 9.13M)
+[89/552] learned/lam3/wedge_lin/s0/sgd
+  learned__lam3__wedge_lin__s0__sgd                    R2=-0.015205 cos=+0.00062 (20s, 4.63M)
+[90/552] learned/lam3/wedge12_lin/s0/sgd
+  learned__lam3__wedge12_lin__s0__sgd                  R2=-0.008408 cos=+0.00184 (15s, 2.32M)
+[91/552] learned/lam3/sym12_lin/s0/sgd
+  learned__lam3__sym12_lin__s0__sgd                    R2=-0.009750 cos=-0.00214 (16s, 2.50M)
+[92/552] learned/lam3/sym_lin/s0/sgd
+  learned__lam3__sym_lin__s0__sgd                      R2=-0.016532 cos=-0.00144 (20s, 5.00M)
+[93/552] learned/lam3/both_lin/s0/sgd
+  learned__lam3__both_lin__s0__sgd                     R2=-0.026137 cos=-0.00086 (32s, 9.61M)
+[94/552] learned/lam3/full_lin/s0/sgd
+  learned__lam3__full_lin__s0__sgd                     R2=-0.018346 cos=-0.00023 (12s, 4.81M)
+[95/552] learned/lam3/wedge_pad_lin/s0/sgd
+  learned__lam3__wedge_pad_lin__s0__sgd                R2=-0.021274 cos=+0.00035 (28s, 9.61M)
+[96/552] learned/lam3/wedge_mlp/s0/sgd
+  learned__lam3__wedge_mlp__s0__sgd                    R2=-40.363899 cos=+0.00066 (21s, 18.65M)
+[97/552] learned/lam3/sym_mlp/s0/sgd
+  learned__lam3__sym_mlp__s0__sgd                      R2=-40.884235 cos=-0.00008 (21s, 20.03M)
+[98/552] learned/lam3/wedge_mlp_res/s0/sgd
+  learned__lam3__wedge_mlp_res__s0__sgd                R2=-40.453590 cos=+0.00203 (21s, 18.73M)
+[99/552] learned/lam3/mlp_raw/s0/sgd
+  learned__lam3__mlp_raw__s0__sgd                      R2=-3.805039 cos=-0.00076 (10s, 9.13M)
+[100/552] learned/delta273/wedge_lin/s0/sgd
+  learned__delta273__wedge_lin__s0__sgd                R2=-0.015093 cos=+0.00069 (21s, 4.63M)
+[101/552] learned/delta273/wedge12_lin/s0/sgd
+  learned__delta273__wedge12_lin__s0__sgd              R2=-0.008423 cos=+0.00135 (16s, 2.32M)
+[102/552] learned/delta273/sym12_lin/s0/sgd
+  learned__delta273__sym12_lin__s0__sgd                R2=-0.009643 cos=-0.00169 (16s, 2.50M)
+[103/552] learned/delta273/sym_lin/s0/sgd
+  learned__delta273__sym_lin__s0__sgd                  R2=-0.016496 cos=-0.00147 (20s, 5.00M)
+[104/552] learned/delta273/both_lin/s0/sgd
+  learned__delta273__both_lin__s0__sgd                 R2=-0.025975 cos=-0.00084 (33s, 9.61M)
+[105/552] learned/delta273/full_lin/s0/sgd
+  learned__delta273__full_lin__s0__sgd                 R2=-0.018252 cos=-0.00027 (13s, 4.81M)
+[106/552] learned/delta273/wedge_pad_lin/s0/sgd
+  learned__delta273__wedge_pad_lin__s0__sgd            R2=-0.021118 cos=+0.00033 (27s, 9.61M)
+[107/552] learned/delta273/wedge_mlp/s0/sgd
+  learned__delta273__wedge_mlp__s0__sgd                R2=-40.036804 cos=+0.00076 (21s, 18.65M)
+[108/552] learned/delta273/sym_mlp/s0/sgd
+  learned__delta273__sym_mlp__s0__sgd                  R2=-40.554890 cos=+0.00030 (21s, 20.03M)
+[109/552] learned/delta273/wedge_mlp_res/s0/sgd
+  learned__delta273__wedge_mlp_res__s0__sgd            R2=-40.161003 cos=-0.00001 (24s, 18.73M)
+[110/552] learned/delta273/mlp_raw/s0/sgd
+  learned__delta273__mlp_raw__s0__sgd                  R2=-3.774972 cos=-0.00070 (10s, 9.13M)
+[111/552] learned/f4xV273/wedge_lin/s0/sgd
+  learned__f4xV273__wedge_lin__s0__sgd                 R2=-0.015094 cos=+0.00069 (20s, 4.63M)
+[112/552] learned/f4xV273/wedge12_lin/s0/sgd
+  learned__f4xV273__wedge12_lin__s0__sgd               R2=-0.008423 cos=+0.00134 (15s, 2.32M)
+[113/552] learned/f4xV273/sym12_lin/s0/sgd
+  learned__f4xV273__sym12_lin__s0__sgd                 R2=-0.009643 cos=-0.00162 (14s, 2.50M)
+[114/552] learned/f4xV273/sym_lin/s0/sgd
+  learned__f4xV273__sym_lin__s0__sgd                   R2=-0.016496 cos=-0.00142 (19s, 5.00M)
+[115/552] learned/f4xV273/both_lin/s0/sgd
+  learned__f4xV273__both_lin__s0__sgd                  R2=-0.025975 cos=-0.00080 (31s, 9.61M)
+[116/552] learned/f4xV273/full_lin/s0/sgd
+  learned__f4xV273__full_lin__s0__sgd                  R2=-0.018252 cos=-0.00024 (12s, 4.81M)
+[117/552] learned/f4xV273/wedge_pad_lin/s0/sgd
+  learned__f4xV273__wedge_pad_lin__s0__sgd             R2=-0.021118 cos=+0.00033 (28s, 9.61M)
+[118/552] learned/f4xV273/wedge_mlp/s0/sgd
+  learned__f4xV273__wedge_mlp__s0__sgd                 R2=-40.044968 cos=+0.00036 (21s, 18.65M)
+[119/552] learned/f4xV273/sym_mlp/s0/sgd
+  learned__f4xV273__sym_mlp__s0__sgd                   R2=-40.573944 cos=-0.00089 (22s, 20.03M)
+[120/552] learned/f4xV273/wedge_mlp_res/s0/sgd
+  learned__f4xV273__wedge_mlp_res__s0__sgd             R2=-40.158730 cos=+0.00041 (23s, 18.73M)
+[121/552] learned/f4xV273/mlp_raw/s0/sgd
+  learned__f4xV273__mlp_raw__s0__sgd                   R2=-3.774184 cos=-0.00040 (11s, 9.13M)
+[122/552] learned/rand273/wedge_lin/s0/sgd
+  learned__rand273__wedge_lin__s0__sgd                 R2=-0.015294 cos=-0.00004 (19s, 4.63M)
+[123/552] learned/rand273/wedge12_lin/s0/sgd
+  learned__rand273__wedge12_lin__s0__sgd               R2=-0.008727 cos=-0.00019 (16s, 2.32M)
+[124/552] learned/rand273/sym12_lin/s0/sgd
+  learned__rand273__sym12_lin__s0__sgd                 R2=-0.009181 cos=+0.00111 (15s, 2.50M)
+[125/552] learned/rand273/sym_lin/s0/sgd
+  learned__rand273__sym_lin__s0__sgd                   R2=-0.016175 cos=+0.00051 (19s, 5.00M)
+[126/552] learned/rand273/both_lin/s0/sgd
+  learned__rand273__both_lin__s0__sgd                  R2=-0.025798 cos=+0.00007 (32s, 9.61M)
+[127/552] learned/rand273/full_lin/s0/sgd
+  learned__rand273__full_lin__s0__sgd                  R2=-0.018142 cos=+0.00056 (12s, 4.81M)
+[128/552] learned/rand273/wedge_pad_lin/s0/sgd
+  learned__rand273__wedge_pad_lin__s0__sgd             R2=-0.021435 cos=-0.00050 (27s, 9.61M)
+[129/552] learned/rand273/wedge_mlp/s0/sgd
+  learned__rand273__wedge_mlp__s0__sgd                 R2=-39.725018 cos=+0.00070 (21s, 18.65M)
+[130/552] learned/rand273/sym_mlp/s0/sgd
+  learned__rand273__sym_mlp__s0__sgd                   R2=-40.246349 cos=-0.00029 (22s, 20.03M)
+[131/552] learned/rand273/wedge_mlp_res/s0/sgd
+  learned__rand273__wedge_mlp_res__s0__sgd             R2=-39.831696 cos=+0.00109 (22s, 18.73M)
+[132/552] learned/rand273/mlp_raw/s0/sgd
+  learned__rand273__mlp_raw__s0__sgd                   R2=-3.739518 cos=+0.00082 (11s, 9.13M)
+[133/552] learned/symfull273/wedge_lin/s0/sgd
+  learned__symfull273__wedge_lin__s0__sgd              R2=-0.014970 cos=+0.00012 (19s, 4.63M)
+[134/552] learned/symfull273/wedge12_lin/s0/sgd
+  learned__symfull273__wedge12_lin__s0__sgd            R2=-0.008486 cos=+0.00018 (15s, 2.32M)
+[135/552] learned/symfull273/sym12_lin/s0/sgd
+  learned__symfull273__sym12_lin__s0__sgd              R2=-0.009044 cos=+0.00176 (15s, 2.50M)
+[136/552] learned/symfull273/sym_lin/s0/sgd
+  learned__symfull273__sym_lin__s0__sgd                R2=-0.015802 cos=+0.00164 (19s, 5.00M)
+[137/552] learned/symfull273/both_lin/s0/sgd
+  learned__symfull273__both_lin__s0__sgd               R2=-0.025238 cos=+0.00127 (32s, 9.61M)
+[138/552] learned/symfull273/full_lin/s0/sgd
+  learned__symfull273__full_lin__s0__sgd               R2=-0.017750 cos=+0.00141 (12s, 4.81M)
+[139/552] learned/symfull273/wedge_pad_lin/s0/sgd
+  learned__symfull273__wedge_pad_lin__s0__sgd          R2=-0.020832 cos=+0.00041 (28s, 9.61M)
+[140/552] learned/symfull273/wedge_mlp/s0/sgd
+  learned__symfull273__wedge_mlp__s0__sgd              R2=-39.411716 cos=+0.00023 (21s, 18.65M)
+[141/552] learned/symfull273/sym_mlp/s0/sgd
+  learned__symfull273__sym_mlp__s0__sgd                R2=-39.924137 cos=-0.00032 (21s, 20.03M)
+[142/552] learned/symfull273/wedge_mlp_res/s0/sgd
+  learned__symfull273__wedge_mlp_res__s0__sgd          R2=-39.535492 cos=-0.00076 (21s, 18.73M)
+[143/552] learned/symfull273/mlp_raw/s0/sgd
+  learned__symfull273__mlp_raw__s0__sgd                R2=-3.712891 cos=-0.00001 (10s, 9.13M)
+[144/552] learned/antifull273/wedge_lin/s0/sgd
+  learned__antifull273__wedge_lin__s0__sgd             R2=-0.015140 cos=+0.00065 (19s, 4.63M)
+[145/552] learned/antifull273/wedge12_lin/s0/sgd
+  learned__antifull273__wedge12_lin__s0__sgd           R2=-0.008564 cos=+0.00094 (15s, 2.32M)
+[146/552] learned/antifull273/sym12_lin/s0/sgd
+  learned__antifull273__sym12_lin__s0__sgd             R2=-0.009220 cos=+0.00016 (15s, 2.50M)
+[147/552] learned/antifull273/sym_lin/s0/sgd
+  learned__antifull273__sym_lin__s0__sgd               R2=-0.016048 cos=+0.00030 (19s, 5.00M)
+[148/552] learned/antifull273/both_lin/s0/sgd
+  learned__antifull273__both_lin__s0__sgd              R2=-0.025496 cos=+0.00069 (31s, 9.61M)
+[149/552] learned/antifull273/full_lin/s0/sgd
+  learned__antifull273__full_lin__s0__sgd              R2=-0.018015 cos=+0.00065 (11s, 4.81M)
+[150/552] learned/antifull273/wedge_pad_lin/s0/sgd
+  learned__antifull273__wedge_pad_lin__s0__sgd         R2=-0.021062 cos=+0.00073 (27s, 9.61M)
+[151/552] learned/antifull273/wedge_mlp/s0/sgd
+  learned__antifull273__wedge_mlp__s0__sgd             R2=-39.988670 cos=+0.00066 (21s, 18.65M)
+[152/552] learned/antifull273/sym_mlp/s0/sgd
+  learned__antifull273__sym_mlp__s0__sgd               R2=-40.523758 cos=-0.00124 (21s, 20.03M)
+[153/552] learned/antifull273/wedge_mlp_res/s0/sgd
+  learned__antifull273__wedge_mlp_res__s0__sgd         R2=-40.087891 cos=+0.00096 (22s, 18.73M)
+[154/552] learned/antifull273/mlp_raw/s0/sgd
+  learned__antifull273__mlp_raw__s0__sgd               R2=-3.770628 cos=-0.00096 (11s, 9.13M)
+[155/552] learned64/sym3/wedge_lin/s0/sgd
+  learned64__sym3__wedge_lin__s0__sgd                  R2=-0.015505 cos=-0.00099 (25s, 4.74M)
+[156/552] learned64/sym3/sym_lin/s0/sgd
+  learned64__sym3__sym_lin__s0__sgd                    R2=-0.016437 cos=+0.00000 (23s, 5.11M)
+[157/552] learned64/sym3/both_lin/s0/sgd
+  learned64__sym3__both_lin__s0__sgd                   R2=-0.026193 cos=-0.00057 (35s, 9.72M)
+[158/552] learned64/sym3/wedge_mlp/s0/sgd
+  learned64__sym3__wedge_mlp__s0__sgd                  R2=-17.175558 cos=-0.00028 (25s, 18.76M)
+[159/552] learned64/sym3/wedge_mlp_res/s0/sgd
+  learned64__sym3__wedge_mlp_res__s0__sgd              R2=-17.365412 cos=+0.00028 (25s, 18.84M)
+[160/552] learned64/lam3/wedge_lin/s0/sgd
+  learned64__lam3__wedge_lin__s0__sgd                  R2=-0.015778 cos=-0.00078 (25s, 4.74M)
+[161/552] learned64/lam3/sym_lin/s0/sgd
+  learned64__lam3__sym_lin__s0__sgd                    R2=-0.016715 cos=-0.00135 (23s, 5.11M)
+[162/552] learned64/lam3/both_lin/s0/sgd
+  learned64__lam3__both_lin__s0__sgd                   R2=-0.026348 cos=-0.00064 (35s, 9.72M)
+[163/552] learned64/lam3/wedge_mlp/s0/sgd
+  learned64__lam3__wedge_mlp__s0__sgd                  R2=-17.618490 cos=+0.00025 (25s, 18.76M)
+[164/552] learned64/lam3/wedge_mlp_res/s0/sgd
+  learned64__lam3__wedge_mlp_res__s0__sgd              R2=-17.826704 cos=-0.00087 (25s, 18.84M)
+[165/552] learned64/delta273/wedge_lin/s0/sgd
+  learned64__delta273__wedge_lin__s0__sgd              R2=-0.015574 cos=-0.00026 (23s, 4.74M)
+[166/552] learned64/delta273/sym_lin/s0/sgd
+  learned64__delta273__sym_lin__s0__sgd                R2=-0.016529 cos=-0.00074 (24s, 5.11M)
+[167/552] learned64/delta273/both_lin/s0/sgd
+  learned64__delta273__both_lin__s0__sgd               R2=-0.026192 cos=-0.00051 (35s, 9.72M)
+[168/552] learned64/delta273/wedge_mlp/s0/sgd
+  learned64__delta273__wedge_mlp__s0__sgd              R2=-17.478142 cos=+0.00050 (24s, 18.76M)
+[169/552] learned64/delta273/wedge_mlp_res/s0/sgd
+  learned64__delta273__wedge_mlp_res__s0__sgd          R2=-17.680334 cos=+0.00024 (26s, 18.84M)
+[170/552] learned64/f4xV273/wedge_lin/s0/sgd
+  learned64__f4xV273__wedge_lin__s0__sgd               R2=-0.015574 cos=-0.00030 (23s, 4.74M)
+[171/552] learned64/f4xV273/sym_lin/s0/sgd
+  learned64__f4xV273__sym_lin__s0__sgd                 R2=-0.016529 cos=-0.00075 (24s, 5.11M)
+[172/552] learned64/f4xV273/both_lin/s0/sgd
+  learned64__f4xV273__both_lin__s0__sgd                R2=-0.026192 cos=-0.00053 (35s, 9.72M)
+[173/552] learned64/f4xV273/wedge_mlp/s0/sgd
+  learned64__f4xV273__wedge_mlp__s0__sgd               R2=-17.473606 cos=+0.00097 (25s, 18.76M)
+[174/552] learned64/f4xV273/wedge_mlp_res/s0/sgd
+  learned64__f4xV273__wedge_mlp_res__s0__sgd           R2=-17.693363 cos=-0.00091 (25s, 18.84M)
+[175/552] learned64/rand273/wedge_lin/s0/sgd
+  learned64__rand273__wedge_lin__s0__sgd               R2=-0.015477 cos=-0.00009 (25s, 4.74M)
+[176/552] learned64/rand273/sym_lin/s0/sgd
+  learned64__rand273__sym_lin__s0__sgd                 R2=-0.016147 cos=+0.00102 (24s, 5.11M)
+[177/552] learned64/rand273/both_lin/s0/sgd
+  learned64__rand273__both_lin__s0__sgd                R2=-0.025764 cos=+0.00075 (34s, 9.72M)
+[178/552] learned64/rand273/wedge_mlp/s0/sgd
+  learned64__rand273__wedge_mlp__s0__sgd               R2=-17.344978 cos=+0.00010 (25s, 18.76M)
+[179/552] learned64/rand273/wedge_mlp_res/s0/sgd
+  learned64__rand273__wedge_mlp_res__s0__sgd           R2=-17.544060 cos=-0.00025 (25s, 18.84M)
+[180/552] learned64/symfull273/wedge_lin/s0/sgd
+  learned64__symfull273__wedge_lin__s0__sgd            R2=-0.015635 cos=-0.00158 (24s, 4.74M)
+[181/552] learned64/symfull273/sym_lin/s0/sgd
+  learned64__symfull273__sym_lin__s0__sgd              R2=-0.016588 cos=-0.00072 (23s, 5.11M)
+[182/552] learned64/symfull273/both_lin/s0/sgd
+  learned64__symfull273__both_lin__s0__sgd             R2=-0.026308 cos=-0.00111 (35s, 9.72M)
+[183/552] learned64/symfull273/wedge_mlp/s0/sgd
+  learned64__symfull273__wedge_mlp__s0__sgd            R2=-17.201023 cos=+0.00061 (24s, 18.76M)
+[184/552] learned64/symfull273/wedge_mlp_res/s0/sgd
+  learned64__symfull273__wedge_mlp_res__s0__sgd        R2=-17.399761 cos=+0.00047 (25s, 18.84M)
+[185/552] learned64/antifull273/wedge_lin/s0/sgd
+  learned64__antifull273__wedge_lin__s0__sgd           R2=-0.015448 cos=+0.00009 (23s, 4.74M)
+[186/552] learned64/antifull273/sym_lin/s0/sgd
+  learned64__antifull273__sym_lin__s0__sgd             R2=-0.016415 cos=-0.00033 (24s, 5.11M)
+[187/552] learned64/antifull273/both_lin/s0/sgd
+  learned64__antifull273__both_lin__s0__sgd            R2=-0.025896 cos=+0.00041 (35s, 9.72M)
+[188/552] learned64/antifull273/wedge_mlp/s0/sgd
+  learned64__antifull273__wedge_mlp__s0__sgd           R2=-17.451794 cos=+0.00070 (24s, 18.76M)
+[189/552] learned64/antifull273/wedge_mlp_res/s0/sgd
+  learned64__antifull273__wedge_mlp_res__s0__sgd       R2=-17.658476 cos=-0.00003 (25s, 18.84M)
+[190/552] learnedwide/sym3/wedge_lin/s0/sgd
+  learnedwide__sym3__wedge_lin__s0__sgd                R2=-0.055045 cos=-0.00131 (29s, 15.80M)
+[191/552] learnedwide/sym3/sym_lin/s0/sgd
+  learnedwide__sym3__sym_lin__s0__sgd                  R2=-0.057878 cos=-0.00097 (29s, 16.63M)
+[192/552] learnedwide/sym3/both_lin/s0/sgd
+  learnedwide__sym3__both_lin__s0__sgd                 R2=-0.098308 cos=-0.00064 (58s, 32.41M)
+[193/552] learnedwide/sym3/wedge_mlp/s0/sgd
+  learnedwide__sym3__wedge_mlp__s0__sgd                R2=-39.281559 cos=-0.00091 (46s, 60.54M)
+[194/552] learnedwide/lam3/wedge_lin/s0/sgd
+  learnedwide__lam3__wedge_lin__s0__sgd                R2=-0.055307 cos=+0.00076 (29s, 15.80M)
+[195/552] learnedwide/lam3/sym_lin/s0/sgd
+  learnedwide__lam3__sym_lin__s0__sgd                  R2=-0.057885 cos=-0.00007 (29s, 16.63M)
+[196/552] learnedwide/lam3/both_lin/s0/sgd
+  learnedwide__lam3__both_lin__s0__sgd                 R2=-0.098449 cos=+0.00116 (58s, 32.41M)
+[197/552] learnedwide/lam3/wedge_mlp/s0/sgd
+  learnedwide__lam3__wedge_mlp__s0__sgd                R2=-40.297253 cos=-0.00015 (46s, 60.54M)
+[198/552] learnedwide/delta273/wedge_lin/s0/sgd
+  learnedwide__delta273__wedge_lin__s0__sgd            R2=-0.055593 cos=-0.00037 (29s, 15.80M)
+[199/552] learnedwide/delta273/sym_lin/s0/sgd
+  learnedwide__delta273__sym_lin__s0__sgd              R2=-0.057971 cos=-0.00074 (30s, 16.63M)
+[200/552] learnedwide/delta273/both_lin/s0/sgd
+  learnedwide__delta273__both_lin__s0__sgd             R2=-0.099039 cos=-0.00046 (58s, 32.41M)
+[201/552] learnedwide/delta273/wedge_mlp/s0/sgd
+  learnedwide__delta273__wedge_mlp__s0__sgd            R2=-39.986710 cos=-0.00026 (45s, 60.54M)
+[202/552] learnedwide/f4xV273/wedge_lin/s0/sgd
+  learnedwide__f4xV273__wedge_lin__s0__sgd             R2=-0.055593 cos=-0.00040 (28s, 15.80M)
+[203/552] learnedwide/f4xV273/sym_lin/s0/sgd
+  learnedwide__f4xV273__sym_lin__s0__sgd               R2=-0.057971 cos=-0.00076 (30s, 16.63M)
+[204/552] learnedwide/f4xV273/both_lin/s0/sgd
+  learnedwide__f4xV273__both_lin__s0__sgd              R2=-0.099039 cos=-0.00050 (58s, 32.41M)
+[205/552] learnedwide/f4xV273/wedge_mlp/s0/sgd
+  learnedwide__f4xV273__wedge_mlp__s0__sgd             R2=-39.977173 cos=+0.00021 (45s, 60.54M)
+[206/552] learnedwide/rand273/wedge_lin/s0/sgd
+  learnedwide__rand273__wedge_lin__s0__sgd             R2=-0.055275 cos=+0.00007 (28s, 15.80M)
+[207/552] learnedwide/rand273/sym_lin/s0/sgd
+  learnedwide__rand273__sym_lin__s0__sgd               R2=-0.057898 cos=-0.00042 (30s, 16.63M)
+[208/552] learnedwide/rand273/both_lin/s0/sgd
+  learnedwide__rand273__both_lin__s0__sgd              R2=-0.099000 cos=-0.00026 (58s, 32.41M)
+[209/552] learnedwide/rand273/wedge_mlp/s0/sgd
+  learnedwide__rand273__wedge_mlp__s0__sgd             R2=-39.660728 cos=+0.00032 (45s, 60.54M)
+[210/552] learnedwide/symfull273/wedge_lin/s0/sgd
+  learnedwide__symfull273__wedge_lin__s0__sgd          R2=-0.055816 cos=-0.00255 (28s, 15.80M)
+[211/552] learnedwide/symfull273/sym_lin/s0/sgd
+  learnedwide__symfull273__sym_lin__s0__sgd            R2=-0.058012 cos=-0.00095 (29s, 16.63M)
+[212/552] learnedwide/symfull273/both_lin/s0/sgd
+  learnedwide__symfull273__both_lin__s0__sgd           R2=-0.098948 cos=-0.00117 (57s, 32.41M)
+[213/552] learnedwide/symfull273/wedge_mlp/s0/sgd
+  learnedwide__symfull273__wedge_mlp__s0__sgd          R2=-39.350460 cos=-0.00064 (45s, 60.54M)
+[214/552] learnedwide/antifull273/wedge_lin/s0/sgd
+  learnedwide__antifull273__wedge_lin__s0__sgd         R2=-0.055903 cos=-0.00107 (28s, 15.80M)
+[215/552] learnedwide/antifull273/sym_lin/s0/sgd
+  learnedwide__antifull273__sym_lin__s0__sgd           R2=-0.058070 cos=-0.00138 (29s, 16.63M)
+[216/552] learnedwide/antifull273/both_lin/s0/sgd
+  learnedwide__antifull273__both_lin__s0__sgd          R2=-0.099033 cos=-0.00075 (57s, 32.41M)
+[217/552] learnedwide/antifull273/wedge_mlp/s0/sgd
+  learnedwide__antifull273__wedge_mlp__s0__sgd         R2=-39.925720 cos=+0.00004 (45s, 60.54M)
+[218/552] fixed_true/sym3/wedge_lin/s0/sgd
+  fixed_true__sym3__wedge_lin__s0__sgd                 R2=-0.015514 cos=-0.00212 (11s, 4.61M)
+[219/552] fixed_true/sym3/sym_lin/s0/sgd
+  fixed_true__sym3__sym_lin__s0__sgd                   R2=+0.999995 cos=+1.00000 (12s, 4.98M)
+[220/552] fixed_true/sym3/both_lin/s0/sgd
+  fixed_true__sym3__both_lin__s0__sgd                  R2=+1.000000 cos=+1.00000 (15s, 9.60M)
+[221/552] fixed_true/sym3/wedge_mlp/s0/sgd
+  fixed_true__sym3__wedge_mlp__s0__sgd                 R2=-40.925236 cos=-0.00017 (14s, 18.64M)
+[222/552] fixed_true/sym3/wedge_mlp_res/s0/sgd
+  fixed_true__sym3__wedge_mlp_res__s0__sgd             R2=-40.976753 cos=-0.00084 (14s, 18.72M)
+[223/552] fixed_true/lam3/wedge_lin/s0/sgd
+  fixed_true__lam3__wedge_lin__s0__sgd                 R2=+0.999995 cos=+0.99452 (11s, 4.61M)
+[224/552] fixed_true/lam3/sym_lin/s0/sgd
+  fixed_true__lam3__sym_lin__s0__sgd                   R2=-0.016636 cos=-0.00222 (11s, 4.98M)
+[225/552] fixed_true/lam3/both_lin/s0/sgd
+  fixed_true__lam3__both_lin__s0__sgd                  R2=+1.000000 cos=+0.99460 (15s, 9.60M)
+[226/552] fixed_true/lam3/wedge_mlp/s0/sgd
+  fixed_true__lam3__wedge_mlp__s0__sgd                 R2=-41.956696 cos=+0.00270 (14s, 18.64M)
+[227/552] fixed_true/lam3/wedge_mlp_res/s0/sgd
+  fixed_true__lam3__wedge_mlp_res__s0__sgd             R2=-41.997925 cos=+0.00301 (14s, 18.72M)
+[228/552] fixed_true/delta273/wedge_lin/s0/sgd
+  fixed_true__delta273__wedge_lin__s0__sgd             R2=+0.999743 cos=+0.99797 (12s, 4.61M)
+[229/552] fixed_true/delta273/sym_lin/s0/sgd
+  fixed_true__delta273__sym_lin__s0__sgd               R2=+0.326780 cos=+0.56481 (12s, 4.98M)
+[230/552] fixed_true/delta273/both_lin/s0/sgd
+  fixed_true__delta273__both_lin__s0__sgd              R2=+1.000000 cos=+0.99805 (14s, 9.60M)
+[231/552] fixed_true/delta273/wedge_mlp/s0/sgd
+  fixed_true__delta273__wedge_mlp__s0__sgd             R2=-41.621010 cos=+0.00342 (14s, 18.64M)
+[232/552] fixed_true/delta273/wedge_mlp_res/s0/sgd
+  fixed_true__delta273__wedge_mlp_res__s0__sgd         R2=-41.677708 cos=+0.00235 (14s, 18.72M)
+[233/552] fixed_true/f4xV273/wedge_lin/s0/sgd
+  fixed_true__f4xV273__wedge_lin__s0__sgd              R2=+0.999743 cos=+0.99790 (11s, 4.61M)
+[234/552] fixed_true/f4xV273/sym_lin/s0/sgd
+  fixed_true__f4xV273__sym_lin__s0__sgd                R2=+0.326780 cos=+0.56472 (10s, 4.98M)
+[235/552] fixed_true/f4xV273/both_lin/s0/sgd
+  fixed_true__f4xV273__both_lin__s0__sgd               R2=+1.000000 cos=+0.99805 (14s, 9.60M)
+[236/552] fixed_true/f4xV273/wedge_mlp/s0/sgd
+  fixed_true__f4xV273__wedge_mlp__s0__sgd              R2=-41.609688 cos=+0.00422 (14s, 18.64M)
+[237/552] fixed_true/f4xV273/wedge_mlp_res/s0/sgd
+  fixed_true__f4xV273__wedge_mlp_res__s0__sgd          R2=-41.657639 cos=+0.00390 (14s, 18.72M)
+[238/552] fixed_true/rand273/wedge_lin/s0/sgd
+  fixed_true__rand273__wedge_lin__s0__sgd              R2=+0.808384 cos=+0.89875 (11s, 4.61M)
+[239/552] fixed_true/rand273/sym_lin/s0/sgd
+  fixed_true__rand273__sym_lin__s0__sgd                R2=+0.849331 cos=+0.92135 (12s, 4.98M)
+[240/552] fixed_true/rand273/both_lin/s0/sgd
+  fixed_true__rand273__both_lin__s0__sgd               R2=+1.000000 cos=+1.00000 (15s, 9.60M)
+[241/552] fixed_true/rand273/wedge_mlp/s0/sgd
+  fixed_true__rand273__wedge_mlp__s0__sgd              R2=-41.294823 cos=+0.00309 (14s, 18.64M)
+[242/552] fixed_true/rand273/wedge_mlp_res/s0/sgd
+  fixed_true__rand273__wedge_mlp_res__s0__sgd          R2=-41.355194 cos=+0.00173 (14s, 18.72M)
+[243/552] fixed_true/symfull273/wedge_lin/s0/sgd
+  fixed_true__symfull273__wedge_lin__s0__sgd           R2=-0.015264 cos=-0.00101 (11s, 4.61M)
+[244/552] fixed_true/symfull273/sym_lin/s0/sgd
+  fixed_true__symfull273__sym_lin__s0__sgd             R2=+0.999995 cos=+1.00000 (11s, 4.98M)
+[245/552] fixed_true/symfull273/both_lin/s0/sgd
+  fixed_true__symfull273__both_lin__s0__sgd            R2=+1.000000 cos=+1.00000 (14s, 9.60M)
+[246/552] fixed_true/symfull273/wedge_mlp/s0/sgd
+  fixed_true__symfull273__wedge_mlp__s0__sgd           R2=-41.006809 cos=-0.00040 (14s, 18.64M)
+[247/552] fixed_true/symfull273/wedge_mlp_res/s0/sgd
+  fixed_true__symfull273__wedge_mlp_res__s0__sgd       R2=-41.042187 cos=+0.00020 (14s, 18.72M)
+[248/552] fixed_true/antifull273/wedge_lin/s0/sgd
+  fixed_true__antifull273__wedge_lin__s0__sgd          R2=+0.999995 cos=+0.99453 (11s, 4.61M)
+[249/552] fixed_true/antifull273/sym_lin/s0/sgd
+  fixed_true__antifull273__sym_lin__s0__sgd            R2=-0.016327 cos=-0.00114 (12s, 4.98M)
+[250/552] fixed_true/antifull273/both_lin/s0/sgd
+  fixed_true__antifull273__both_lin__s0__sgd           R2=+1.000000 cos=+0.99448 (15s, 9.60M)
+[251/552] fixed_true/antifull273/wedge_mlp/s0/sgd
+  fixed_true__antifull273__wedge_mlp__s0__sgd          R2=-41.557594 cos=+0.00378 (14s, 18.64M)
+[252/552] fixed_true/antifull273/wedge_mlp_res/s0/sgd
+  fixed_true__antifull273__wedge_mlp_res__s0__sgd      R2=-41.581577 cos=+0.00541 (14s, 18.72M)
+[253/552] sampled/sym3/wedge_lin/s1/sgd
+  sampled__sym3__wedge_lin__s1__sgd                    R2=-0.019475 cos=-0.00055 (9s, 4.61M)
+[254/552] sampled/sym3/wedge_lin/s2/sgd
+  sampled__sym3__wedge_lin__s2__sgd                    R2=-0.019032 cos=+0.00080 (8s, 4.61M)
+[255/552] sampled/sym3/sym_lin/s1/sgd
+  sampled__sym3__sym_lin__s1__sgd                      R2=+0.999998 cos=+1.00000 (8s, 4.98M)
+[256/552] sampled/sym3/sym_lin/s2/sgd
+  sampled__sym3__sym_lin__s2__sgd                      R2=+0.999998 cos=+1.00000 (8s, 4.98M)
+[257/552] sampled/sym3/both_lin/s1/sgd
+  sampled__sym3__both_lin__s1__sgd                     R2=+1.000000 cos=+1.00000 (11s, 9.60M)
+[258/552] sampled/sym3/both_lin/s2/sgd
+  sampled__sym3__both_lin__s2__sgd                     R2=+1.000000 cos=+1.00000 (11s, 9.60M)
+[259/552] sampled/lam3/wedge_lin/s1/sgd
+  sampled__lam3__wedge_lin__s1__sgd                    R2=+0.999998 cos=+1.00000 (8s, 4.61M)
+[260/552] sampled/lam3/wedge_lin/s2/sgd
+  sampled__lam3__wedge_lin__s2__sgd                    R2=+0.999998 cos=+1.00000 (8s, 4.61M)
+[261/552] sampled/lam3/sym_lin/s1/sgd
+  sampled__lam3__sym_lin__s1__sgd                      R2=-0.020666 cos=-0.00009 (9s, 4.98M)
+[262/552] sampled/lam3/sym_lin/s2/sgd
+  sampled__lam3__sym_lin__s2__sgd                      R2=-0.020238 cos=+0.00175 (9s, 4.98M)
+[263/552] sampled/lam3/both_lin/s1/sgd
+  sampled__lam3__both_lin__s1__sgd                     R2=+1.000000 cos=+1.00000 (11s, 9.60M)
+[264/552] sampled/lam3/both_lin/s2/sgd
+  sampled__lam3__both_lin__s2__sgd                     R2=+1.000000 cos=+1.00000 (11s, 9.60M)
+[265/552] learned/sym3/wedge_lin/s1/sgd
+  learned__sym3__wedge_lin__s1__sgd                    R2=-0.015769 cos=-0.00160 (21s, 4.63M)
+[266/552] learned/sym3/wedge_lin/s2/sgd
+  learned__sym3__wedge_lin__s2__sgd                    R2=-0.015224 cos=-0.00048 (20s, 4.63M)
+[267/552] learned/sym3/sym_lin/s1/sgd
+  learned__sym3__sym_lin__s1__sgd                      R2=-0.016643 cos=-0.00056 (20s, 5.00M)
+[268/552] learned/sym3/sym_lin/s2/sgd
+  learned__sym3__sym_lin__s2__sgd                      R2=-0.016205 cos=+0.00004 (21s, 5.00M)
+[269/552] learned/sym3/both_lin/s1/sgd
+  learned__sym3__both_lin__s1__sgd                     R2=-0.026371 cos=-0.00066 (31s, 9.61M)
+[270/552] learned/sym3/both_lin/s2/sgd
+  learned__sym3__both_lin__s2__sgd                     R2=-0.025753 cos=-0.00007 (31s, 9.61M)
+[271/552] learned/lam3/wedge_lin/s1/sgd
+  learned__lam3__wedge_lin__s1__sgd                    R2=-0.015239 cos=+0.00017 (20s, 4.63M)
+[272/552] learned/lam3/wedge_lin/s2/sgd
+  learned__lam3__wedge_lin__s2__sgd                    R2=-0.015370 cos=-0.00055 (21s, 4.63M)
+[273/552] learned/lam3/sym_lin/s1/sgd
+  learned__lam3__sym_lin__s1__sgd                      R2=-0.016201 cos=-0.00028 (19s, 5.00M)
+[274/552] learned/lam3/sym_lin/s2/sgd
+  learned__lam3__sym_lin__s2__sgd                      R2=-0.016659 cos=-0.00256 (21s, 5.00M)
+[275/552] learned/lam3/both_lin/s1/sgd
+  learned__lam3__both_lin__s1__sgd                     R2=-0.025835 cos=-0.00011 (31s, 9.61M)
+[276/552] learned/lam3/both_lin/s2/sgd
+  learned__lam3__both_lin__s2__sgd                     R2=-0.026220 cos=-0.00160 (31s, 9.61M)
+[277/552] sampled/sym3/wedge_lin/s0/adam
+  sampled__sym3__wedge_lin__s0__adam                   R2=-0.057441 cos=-0.00090 (10s, 4.61M)
+[278/552] sampled/sym3/wedge12_lin/s0/adam
+  sampled__sym3__wedge12_lin__s0__adam                 R2=-0.031547 cos=-0.00030 (8s, 2.31M)
+[279/552] sampled/sym3/sym12_lin/s0/adam
+  sampled__sym3__sym12_lin__s0__adam                   R2=+1.000000 cos=+1.00000 (9s, 2.49M)
+[280/552] sampled/sym3/sym_lin/s0/adam
+  sampled__sym3__sym_lin__s0__adam                     R2=+0.999990 cos=+0.99999 (9s, 4.98M)
+[281/552] sampled/sym3/both_lin/s0/adam
+  sampled__sym3__both_lin__s0__adam                    R2=+0.999957 cos=+0.99998 (13s, 9.60M)
+[282/552] sampled/sym3/full_lin/s0/adam
+  sampled__sym3__full_lin__s0__adam                    R2=+0.999989 cos=+0.99999 (7s, 4.80M)
+[283/552] sampled/sym3/wedge_pad_lin/s0/adam
+  sampled__sym3__wedge_pad_lin__s0__adam               R2=-0.074838 cos=-0.00066 (12s, 9.60M)
+[284/552] sampled/sym3/wedge_mlp/s0/adam
+  sampled__sym3__wedge_mlp__s0__adam                   R2=-0.000121 cos=+0.00035 (16s, 18.64M)
+[285/552] sampled/sym3/sym_mlp/s0/adam
+  sampled__sym3__sym_mlp__s0__adam                     R2=+0.958208 cos=+0.97961 (17s, 20.02M)
+[286/552] sampled/sym3/wedge_mlp_res/s0/adam
+  sampled__sym3__wedge_mlp_res__s0__adam               R2=-0.000121 cos=+0.00034 (16s, 18.72M)
+[287/552] sampled/sym3/mlp_raw/s0/adam
+  sampled__sym3__mlp_raw__s0__adam                     R2=-0.000131 cos=-0.00022 (8s, 9.11M)
+[288/552] sampled/lam3/wedge_lin/s0/adam
+  sampled__lam3__wedge_lin__s0__adam                   R2=+0.999993 cos=+1.00000 (8s, 4.61M)
+[289/552] sampled/lam3/wedge12_lin/s0/adam
+  sampled__lam3__wedge12_lin__s0__adam                 R2=+1.000000 cos=+1.00000 (9s, 2.31M)
+[290/552] sampled/lam3/sym12_lin/s0/adam
+  sampled__lam3__sym12_lin__s0__adam                   R2=-0.033975 cos=+0.00068 (8s, 2.49M)
+[291/552] sampled/lam3/sym_lin/s0/adam
+  sampled__lam3__sym_lin__s0__adam                     R2=-0.060274 cos=+0.00087 (10s, 4.98M)
+[292/552] sampled/lam3/both_lin/s0/adam
+  sampled__lam3__both_lin__s0__adam                    R2=+0.999957 cos=+0.99998 (12s, 9.60M)
+[293/552] sampled/lam3/full_lin/s0/adam
+  sampled__lam3__full_lin__s0__adam                    R2=+0.999989 cos=+0.99999 (8s, 4.80M)
+[294/552] sampled/lam3/wedge_pad_lin/s0/adam
+  sampled__lam3__wedge_pad_lin__s0__adam               R2=+0.999957 cos=+0.99998 (12s, 9.60M)
+[295/552] sampled/lam3/wedge_mlp/s0/adam
+  sampled__lam3__wedge_mlp__s0__adam                   R2=+0.966380 cos=+0.98359 (16s, 18.64M)
+[296/552] sampled/lam3/sym_mlp/s0/adam
+  sampled__lam3__sym_mlp__s0__adam                     R2=-0.000123 cos=+0.00080 (17s, 20.02M)
+[297/552] sampled/lam3/wedge_mlp_res/s0/adam
+  sampled__lam3__wedge_mlp_res__s0__adam               R2=+0.964544 cos=+0.98268 (16s, 18.72M)
+[298/552] sampled/lam3/mlp_raw/s0/adam
+  sampled__lam3__mlp_raw__s0__adam                     R2=-0.000131 cos=+0.00018 (8s, 9.11M)
+[299/552] sampled/delta273/wedge_lin/s0/adam
+  sampled__delta273__wedge_lin__s0__adam               R2=+0.999993 cos=+1.00000 (9s, 4.61M)
+[300/552] sampled/delta273/wedge12_lin/s0/adam
+  sampled__delta273__wedge12_lin__s0__adam             R2=+0.741282 cos=+0.85733 (7s, 2.31M)
+[301/552] sampled/delta273/sym12_lin/s0/adam
+  sampled__delta273__sym12_lin__s0__adam               R2=+0.226995 cos=+0.47520 (9s, 2.49M)
+[302/552] sampled/delta273/sym_lin/s0/adam
+  sampled__delta273__sym_lin__s0__adam                 R2=+0.294945 cos=+0.54005 (9s, 4.98M)
+[303/552] sampled/delta273/both_lin/s0/adam
+  sampled__delta273__both_lin__s0__adam                R2=+0.999957 cos=+0.99998 (12s, 9.60M)
+[304/552] sampled/delta273/full_lin/s0/adam
+  sampled__delta273__full_lin__s0__adam                R2=+0.999989 cos=+0.99999 (8s, 4.80M)
+[305/552] sampled/delta273/wedge_pad_lin/s0/adam
+  sampled__delta273__wedge_pad_lin__s0__adam           R2=+0.999958 cos=+0.99998 (12s, 9.60M)
+[306/552] sampled/delta273/wedge_mlp/s0/adam
+  sampled__delta273__wedge_mlp__s0__adam               R2=+0.948359 cos=+0.97498 (16s, 18.64M)
+[307/552] sampled/delta273/sym_mlp/s0/adam
+  sampled__delta273__sym_mlp__s0__adam                 R2=+0.095162 cos=+0.30432 (17s, 20.02M)
+[308/552] sampled/delta273/wedge_mlp_res/s0/adam
+  sampled__delta273__wedge_mlp_res__s0__adam           R2=+0.949468 cos=+0.97550 (16s, 18.72M)
+[309/552] sampled/delta273/mlp_raw/s0/adam
+  sampled__delta273__mlp_raw__s0__adam                 R2=-0.000144 cos=-0.00007 (8s, 9.11M)
+[310/552] sampled/f4xV273/wedge_lin/s0/adam
+  sampled__f4xV273__wedge_lin__s0__adam                R2=+0.999993 cos=+1.00000 (8s, 4.61M)
+[311/552] sampled/f4xV273/wedge12_lin/s0/adam
+  sampled__f4xV273__wedge12_lin__s0__adam              R2=+0.741283 cos=+0.85733 (8s, 2.31M)
+[312/552] sampled/f4xV273/sym12_lin/s0/adam
+  sampled__f4xV273__sym12_lin__s0__adam                R2=+0.226983 cos=+0.47520 (7s, 2.49M)
+[313/552] sampled/f4xV273/sym_lin/s0/adam
+  sampled__f4xV273__sym_lin__s0__adam                  R2=+0.294919 cos=+0.54003 (10s, 4.98M)
+[314/552] sampled/f4xV273/both_lin/s0/adam
+  sampled__f4xV273__both_lin__s0__adam                 R2=+0.999957 cos=+0.99998 (12s, 9.60M)
+[315/552] sampled/f4xV273/full_lin/s0/adam
+  sampled__f4xV273__full_lin__s0__adam                 R2=+0.999989 cos=+0.99999 (7s, 4.80M)
+[316/552] sampled/f4xV273/wedge_pad_lin/s0/adam
+  sampled__f4xV273__wedge_pad_lin__s0__adam            R2=+0.999958 cos=+0.99998 (12s, 9.60M)
+[317/552] sampled/f4xV273/wedge_mlp/s0/adam
+  sampled__f4xV273__wedge_mlp__s0__adam                R2=+0.949223 cos=+0.97538 (16s, 18.64M)
+[318/552] sampled/f4xV273/sym_mlp/s0/adam
+  sampled__f4xV273__sym_mlp__s0__adam                  R2=+0.092948 cos=+0.30064 (17s, 20.02M)
+[319/552] sampled/f4xV273/wedge_mlp_res/s0/adam
+  sampled__f4xV273__wedge_mlp_res__s0__adam            R2=+0.948716 cos=+0.97514 (16s, 18.72M)
+[320/552] sampled/f4xV273/mlp_raw/s0/adam
+  sampled__f4xV273__mlp_raw__s0__adam                  R2=-0.000146 cos=-0.00025 (7s, 9.11M)
+[321/552] sampled/rand273/wedge_lin/s0/adam
+  sampled__rand273__wedge_lin__s0__adam                R2=+0.798232 cos=+0.89337 (9s, 4.61M)
+[322/552] sampled/rand273/wedge12_lin/s0/adam
+  sampled__rand273__wedge12_lin__s0__adam              R2=+0.462343 cos=+0.67985 (7s, 2.31M)
+[323/552] sampled/rand273/sym12_lin/s0/adam
+  sampled__rand273__sym12_lin__s0__adam                R2=+0.500308 cos=+0.70645 (7s, 2.49M)
+[324/552] sampled/rand273/sym_lin/s0/adam
+  sampled__rand273__sym_lin__s0__adam                  R2=+0.838629 cos=+0.91553 (8s, 4.98M)
+[325/552] sampled/rand273/both_lin/s0/adam
+  sampled__rand273__both_lin__s0__adam                 R2=+0.999956 cos=+0.99998 (12s, 9.60M)
+[326/552] sampled/rand273/full_lin/s0/adam
+  sampled__rand273__full_lin__s0__adam                 R2=+0.999989 cos=+0.99999 (7s, 4.80M)
+[327/552] sampled/rand273/wedge_pad_lin/s0/adam
+  sampled__rand273__wedge_pad_lin__s0__adam            R2=+0.793321 cos=+0.89072 (12s, 9.60M)
+[328/552] sampled/rand273/wedge_mlp/s0/adam
+  sampled__rand273__wedge_mlp__s0__adam                R2=+0.738324 cos=+0.86044 (16s, 18.64M)
+[329/552] sampled/rand273/sym_mlp/s0/adam
+  sampled__rand273__sym_mlp__s0__adam                  R2=+0.775367 cos=+0.88168 (17s, 20.02M)
+[330/552] sampled/rand273/wedge_mlp_res/s0/adam
+  sampled__rand273__wedge_mlp_res__s0__adam            R2=+0.738032 cos=+0.86037 (16s, 18.72M)
+[331/552] sampled/rand273/mlp_raw/s0/adam
+  sampled__rand273__mlp_raw__s0__adam                  R2=-0.000126 cos=+0.00043 (8s, 9.11M)
+[332/552] sampled/symfull273/wedge_lin/s0/adam
+  sampled__symfull273__wedge_lin__s0__adam             R2=-0.057165 cos=-0.00091 (9s, 4.61M)
+[333/552] sampled/symfull273/wedge12_lin/s0/adam
+  sampled__symfull273__wedge12_lin__s0__adam           R2=-0.031491 cos=-0.00089 (8s, 2.31M)
+[334/552] sampled/symfull273/sym12_lin/s0/adam
+  sampled__symfull273__sym12_lin__s0__adam             R2=+1.000000 cos=+1.00000 (7s, 2.49M)
+[335/552] sampled/symfull273/sym_lin/s0/adam
+  sampled__symfull273__sym_lin__s0__adam               R2=+0.999990 cos=+0.99999 (9s, 4.98M)
+[336/552] sampled/symfull273/both_lin/s0/adam
+  sampled__symfull273__both_lin__s0__adam              R2=+0.999957 cos=+0.99998 (12s, 9.60M)
+[337/552] sampled/symfull273/full_lin/s0/adam
+  sampled__symfull273__full_lin__s0__adam              R2=+0.999989 cos=+0.99999 (7s, 4.80M)
+[338/552] sampled/symfull273/wedge_pad_lin/s0/adam
+  sampled__symfull273__wedge_pad_lin__s0__adam         R2=-0.074388 cos=-0.00075 (12s, 9.60M)
+[339/552] sampled/symfull273/wedge_mlp/s0/adam
+  sampled__symfull273__wedge_mlp__s0__adam             R2=-0.000114 cos=-0.00049 (16s, 18.64M)
+[340/552] sampled/symfull273/sym_mlp/s0/adam
+  sampled__symfull273__sym_mlp__s0__adam               R2=+0.959322 cos=+0.98018 (17s, 20.02M)
+[341/552] sampled/symfull273/wedge_mlp_res/s0/adam
+  sampled__symfull273__wedge_mlp_res__s0__adam         R2=-0.000114 cos=-0.00046 (16s, 18.72M)
+[342/552] sampled/symfull273/mlp_raw/s0/adam
+  sampled__symfull273__mlp_raw__s0__adam               R2=-0.000120 cos=+0.00027 (7s, 9.11M)
+[343/552] sampled/antifull273/wedge_lin/s0/adam
+  sampled__antifull273__wedge_lin__s0__adam            R2=+0.999993 cos=+1.00000 (9s, 4.61M)
+[344/552] sampled/antifull273/wedge12_lin/s0/adam
+  sampled__antifull273__wedge12_lin__s0__adam          R2=+1.000000 cos=+1.00000 (8s, 2.31M)
+[345/552] sampled/antifull273/sym12_lin/s0/adam
+  sampled__antifull273__sym12_lin__s0__adam            R2=-0.034727 cos=+0.00012 (7s, 2.49M)
+[346/552] sampled/antifull273/sym_lin/s0/adam
+  sampled__antifull273__sym_lin__s0__adam              R2=-0.061222 cos=+0.00024 (9s, 4.98M)
+[347/552] sampled/antifull273/both_lin/s0/adam
+  sampled__antifull273__both_lin__s0__adam             R2=+0.999957 cos=+0.99998 (12s, 9.60M)
+[348/552] sampled/antifull273/full_lin/s0/adam
+  sampled__antifull273__full_lin__s0__adam             R2=+0.999989 cos=+0.99999 (7s, 4.80M)
+[349/552] sampled/antifull273/wedge_pad_lin/s0/adam
+  sampled__antifull273__wedge_pad_lin__s0__adam        R2=+0.999958 cos=+0.99998 (12s, 9.60M)
+[350/552] sampled/antifull273/wedge_mlp/s0/adam
+  sampled__antifull273__wedge_mlp__s0__adam            R2=+0.969999 cos=+0.98544 (16s, 18.64M)
+[351/552] sampled/antifull273/sym_mlp/s0/adam
+  sampled__antifull273__sym_mlp__s0__adam              R2=-0.000116 cos=+0.00052 (17s, 20.02M)
+[352/552] sampled/antifull273/wedge_mlp_res/s0/adam
+  sampled__antifull273__wedge_mlp_res__s0__adam        R2=+0.965831 cos=+0.98340 (16s, 18.72M)
+[353/552] sampled/antifull273/mlp_raw/s0/adam
+  sampled__antifull273__mlp_raw__s0__adam              R2=-0.000126 cos=+0.00023 (7s, 9.11M)
+[354/552] learned/sym3/wedge_lin/s0/adam
+  learned__sym3__wedge_lin__s0__adam                   R2=-0.000150 cos=-0.00066 (20s, 4.63M)
+[355/552] learned/sym3/wedge12_lin/s0/adam
+  learned__sym3__wedge12_lin__s0__adam                 R2=-0.000149 cos=-0.00074 (15s, 2.32M)
+[356/552] learned/sym3/sym12_lin/s0/adam
+  learned__sym3__sym12_lin__s0__adam                   R2=+1.000000 cos=+1.00000 (15s, 2.50M)
+[357/552] learned/sym3/sym_lin/s0/adam
+  learned__sym3__sym_lin__s0__adam                     R2=+0.999999 cos=+1.00000 (20s, 5.00M)
+[358/552] learned/sym3/both_lin/s0/adam
+  learned__sym3__both_lin__s0__adam                    R2=+0.999999 cos=+1.00000 (32s, 9.61M)
+[359/552] learned/sym3/full_lin/s0/adam
+  learned__sym3__full_lin__s0__adam                    R2=+1.000000 cos=+1.00000 (13s, 4.81M)
+[360/552] learned/sym3/wedge_pad_lin/s0/adam
+  learned__sym3__wedge_pad_lin__s0__adam               R2=-0.000152 cos=-0.00064 (29s, 9.61M)
+[361/552] learned/sym3/wedge_mlp/s0/adam
+  learned__sym3__wedge_mlp__s0__adam                   R2=-0.000174 cos=-0.00088 (25s, 18.65M)
+[362/552] learned/sym3/sym_mlp/s0/adam
+  learned__sym3__sym_mlp__s0__adam                     R2=-0.000133 cos=+0.00183 (26s, 20.03M)
+[363/552] learned/sym3/wedge_mlp_res/s0/adam
+  learned__sym3__wedge_mlp_res__s0__adam               R2=-0.000184 cos=-0.00037 (25s, 18.73M)
+[364/552] learned/sym3/mlp_raw/s0/adam
+  learned__sym3__mlp_raw__s0__adam                     R2=-0.000216 cos=-0.00023 (12s, 9.13M)
+[365/552] learned/lam3/wedge_lin/s0/adam
+  learned__lam3__wedge_lin__s0__adam                   R2=+0.999999 cos=+0.99448 (20s, 4.63M)
+[366/552] learned/lam3/wedge12_lin/s0/adam
+  learned__lam3__wedge12_lin__s0__adam                 R2=+1.000000 cos=+0.99448 (15s, 2.32M)
+[367/552] learned/lam3/sym12_lin/s0/adam
+  learned__lam3__sym12_lin__s0__adam                   R2=-0.000167 cos=-0.00128 (15s, 2.50M)
+[368/552] learned/lam3/sym_lin/s0/adam
+  learned__lam3__sym_lin__s0__adam                     R2=-0.000168 cos=-0.00122 (20s, 5.00M)
+[369/552] learned/lam3/both_lin/s0/adam
+  learned__lam3__both_lin__s0__adam                    R2=-0.000175 cos=-0.00161 (32s, 9.61M)
+[370/552] learned/lam3/full_lin/s0/adam
+  learned__lam3__full_lin__s0__adam                    R2=+1.000000 cos=+0.99448 (13s, 4.81M)
+[371/552] learned/lam3/wedge_pad_lin/s0/adam
+  learned__lam3__wedge_pad_lin__s0__adam               R2=+0.999997 cos=+0.99455 (29s, 9.61M)
+[372/552] learned/lam3/wedge_mlp/s0/adam
+  learned__lam3__wedge_mlp__s0__adam                   R2=-0.000166 cos=+0.00194 (25s, 18.65M)
+[373/552] learned/lam3/sym_mlp/s0/adam
+  learned__lam3__sym_mlp__s0__adam                     R2=-0.000160 cos=+0.00131 (26s, 20.03M)
+[374/552] learned/lam3/wedge_mlp_res/s0/adam
+  learned__lam3__wedge_mlp_res__s0__adam               R2=-0.000169 cos=+0.00124 (25s, 18.73M)
+[375/552] learned/lam3/mlp_raw/s0/adam
+  learned__lam3__mlp_raw__s0__adam                     R2=-0.000208 cos=+0.00063 (12s, 9.13M)
+[376/552] learned/delta273/wedge_lin/s0/adam
+  learned__delta273__wedge_lin__s0__adam               R2=+0.999999 cos=+0.99806 (20s, 4.63M)
+[377/552] learned/delta273/wedge12_lin/s0/adam
+  learned__delta273__wedge12_lin__s0__adam             R2=+0.744252 cos=+0.85648 (16s, 2.32M)
+[378/552] learned/delta273/sym12_lin/s0/adam
+  learned__delta273__sym12_lin__s0__adam               R2=-0.000154 cos=-0.00042 (15s, 2.50M)
+[379/552] learned/delta273/sym_lin/s0/adam
+  learned__delta273__sym_lin__s0__adam                 R2=-0.000150 cos=-0.00002 (21s, 5.00M)
+[380/552] learned/delta273/both_lin/s0/adam
+  learned__delta273__both_lin__s0__adam                R2=-0.000148 cos=+0.00003 (32s, 9.61M)
+[381/552] learned/delta273/full_lin/s0/adam
+  learned__delta273__full_lin__s0__adam                R2=+1.000000 cos=+0.99801 (12s, 4.81M)
+[382/552] learned/delta273/wedge_pad_lin/s0/adam
+  learned__delta273__wedge_pad_lin__s0__adam           R2=+0.999998 cos=+0.99802 (29s, 9.61M)
+[383/552] learned/delta273/wedge_mlp/s0/adam
+  learned__delta273__wedge_mlp__s0__adam               R2=-0.000167 cos=+0.00030 (25s, 18.65M)
+[384/552] learned/delta273/sym_mlp/s0/adam
+  learned__delta273__sym_mlp__s0__adam                 R2=-0.000153 cos=+0.00091 (26s, 20.03M)
+[385/552] learned/delta273/wedge_mlp_res/s0/adam
+  learned__delta273__wedge_mlp_res__s0__adam           R2=-0.000179 cos=+0.00054 (25s, 18.73M)
+[386/552] learned/delta273/mlp_raw/s0/adam
+  learned__delta273__mlp_raw__s0__adam                 R2=-0.000215 cos=-0.00003 (12s, 9.13M)
+[387/552] learned/f4xV273/wedge_lin/s0/adam
+  learned__f4xV273__wedge_lin__s0__adam                R2=+0.999999 cos=+0.99800 (20s, 4.63M)
+[388/552] learned/f4xV273/wedge12_lin/s0/adam
+  learned__f4xV273__wedge12_lin__s0__adam              R2=+0.744252 cos=+0.85645 (15s, 2.32M)
+[389/552] learned/f4xV273/sym12_lin/s0/adam
+  learned__f4xV273__sym12_lin__s0__adam                R2=-0.000149 cos=-0.00003 (15s, 2.50M)
+[390/552] learned/f4xV273/sym_lin/s0/adam
+  learned__f4xV273__sym_lin__s0__adam                  R2=-0.000144 cos=+0.00043 (20s, 5.00M)
+[391/552] learned/f4xV273/both_lin/s0/adam
+  learned__f4xV273__both_lin__s0__adam                 R2=-0.000148 cos=+0.00007 (32s, 9.61M)
+[392/552] learned/f4xV273/full_lin/s0/adam
+  learned__f4xV273__full_lin__s0__adam                 R2=+1.000000 cos=+0.99807 (12s, 4.81M)
+[393/552] learned/f4xV273/wedge_pad_lin/s0/adam
+  learned__f4xV273__wedge_pad_lin__s0__adam            R2=+0.999998 cos=+0.99805 (29s, 9.61M)
+[394/552] learned/f4xV273/wedge_mlp/s0/adam
+  learned__f4xV273__wedge_mlp__s0__adam                R2=-0.000159 cos=+0.00096 (25s, 18.65M)
+[395/552] learned/f4xV273/sym_mlp/s0/adam
+  learned__f4xV273__sym_mlp__s0__adam                  R2=-0.000174 cos=-0.00042 (26s, 20.03M)
+[396/552] learned/f4xV273/wedge_mlp_res/s0/adam
+  learned__f4xV273__wedge_mlp_res__s0__adam            R2=-0.000164 cos=+0.00115 (25s, 18.73M)
+[397/552] learned/f4xV273/mlp_raw/s0/adam
+  learned__f4xV273__mlp_raw__s0__adam                  R2=-0.000209 cos=+0.00035 (12s, 9.13M)
+[398/552] learned/rand273/wedge_lin/s0/adam
+  learned__rand273__wedge_lin__s0__adam                R2=+0.807695 cos=+0.89832 (20s, 4.63M)
+[399/552] learned/rand273/wedge12_lin/s0/adam
+  learned__rand273__wedge12_lin__s0__adam              R2=+0.474351 cos=+0.68735 (15s, 2.32M)
+[400/552] learned/rand273/sym12_lin/s0/adam
+  learned__rand273__sym12_lin__s0__adam                R2=+0.513635 cos=+0.71579 (15s, 2.50M)
+[401/552] learned/rand273/sym_lin/s0/adam
+  learned__rand273__sym_lin__s0__adam                  R2=+0.848869 cos=+0.92106 (20s, 5.00M)
+[402/552] learned/rand273/both_lin/s0/adam
+  learned__rand273__both_lin__s0__adam                 R2=+1.000000 cos=+1.00000 (32s, 9.61M)
+[403/552] learned/rand273/full_lin/s0/adam
+  learned__rand273__full_lin__s0__adam                 R2=+1.000000 cos=+1.00000 (13s, 4.81M)
+[404/552] learned/rand273/wedge_pad_lin/s0/adam
+  learned__rand273__wedge_pad_lin__s0__adam            R2=-0.000148 cos=+0.00079 (29s, 9.61M)
+[405/552] learned/rand273/wedge_mlp/s0/adam
+  learned__rand273__wedge_mlp__s0__adam                R2=-0.000177 cos=+0.00011 (25s, 18.65M)
+[406/552] learned/rand273/sym_mlp/s0/adam
+  learned__rand273__sym_mlp__s0__adam                  R2=-0.000175 cos=-0.00016 (26s, 20.03M)
+[407/552] learned/rand273/wedge_mlp_res/s0/adam
+  learned__rand273__wedge_mlp_res__s0__adam            R2=-0.000171 cos=+0.00111 (25s, 18.73M)
+[408/552] learned/rand273/mlp_raw/s0/adam
+  learned__rand273__mlp_raw__s0__adam                  R2=-0.000208 cos=+0.00071 (12s, 9.13M)
+[409/552] learned/symfull273/wedge_lin/s0/adam
+  learned__symfull273__wedge_lin__s0__adam             R2=-0.000137 cos=-0.00012 (20s, 4.63M)
+[410/552] learned/symfull273/wedge12_lin/s0/adam
+  learned__symfull273__wedge12_lin__s0__adam           R2=-0.000138 cos=-0.00025 (15s, 2.32M)
+[411/552] learned/symfull273/sym12_lin/s0/adam
+  learned__symfull273__sym12_lin__s0__adam             R2=+1.000000 cos=+1.00000 (15s, 2.50M)
+[412/552] learned/symfull273/sym_lin/s0/adam
+  learned__symfull273__sym_lin__s0__adam               R2=+0.999999 cos=+1.00000 (20s, 5.00M)
+[413/552] learned/symfull273/both_lin/s0/adam
+  learned__symfull273__both_lin__s0__adam              R2=+0.999999 cos=+1.00000 (32s, 9.61M)
+[414/552] learned/symfull273/full_lin/s0/adam
+  learned__symfull273__full_lin__s0__adam              R2=+1.000000 cos=+1.00000 (12s, 4.81M)
+[415/552] learned/symfull273/wedge_pad_lin/s0/adam
+  learned__symfull273__wedge_pad_lin__s0__adam         R2=-0.000141 cos=-0.00028 (29s, 9.61M)
+[416/552] learned/symfull273/wedge_mlp/s0/adam
+  learned__symfull273__wedge_mlp__s0__adam             R2=-0.000160 cos=+0.00042 (25s, 18.65M)
+[417/552] learned/symfull273/sym_mlp/s0/adam
+  learned__symfull273__sym_mlp__s0__adam               R2=-0.000134 cos=+0.00208 (26s, 20.03M)
+[418/552] learned/symfull273/wedge_mlp_res/s0/adam
+  learned__symfull273__wedge_mlp_res__s0__adam         R2=-0.000172 cos=+0.00024 (25s, 18.73M)
+[419/552] learned/symfull273/mlp_raw/s0/adam
+  learned__symfull273__mlp_raw__s0__adam               R2=-0.000202 cos=+0.00016 (12s, 9.13M)
+[420/552] learned/antifull273/wedge_lin/s0/adam
+  learned__antifull273__wedge_lin__s0__adam            R2=+0.999999 cos=+0.99449 (20s, 4.63M)
+[421/552] learned/antifull273/wedge12_lin/s0/adam
+  learned__antifull273__wedge12_lin__s0__adam          R2=+1.000000 cos=+0.99456 (16s, 2.32M)
+[422/552] learned/antifull273/sym12_lin/s0/adam
+  learned__antifull273__sym12_lin__s0__adam            R2=-0.000142 cos=+0.00091 (15s, 2.50M)
+[423/552] learned/antifull273/sym_lin/s0/adam
+  learned__antifull273__sym_lin__s0__adam              R2=-0.000133 cos=+0.00175 (20s, 5.00M)
+[424/552] learned/antifull273/both_lin/s0/adam
+  learned__antifull273__both_lin__s0__adam             R2=+1.000000 cos=+0.99451 (32s, 9.61M)
+[425/552] learned/antifull273/full_lin/s0/adam
+  learned__antifull273__full_lin__s0__adam             R2=+1.000000 cos=+0.99445 (12s, 4.81M)
+[426/552] learned/antifull273/wedge_pad_lin/s0/adam
+  learned__antifull273__wedge_pad_lin__s0__adam        R2=+0.999998 cos=+0.99449 (29s, 9.61M)
+[427/552] learned/antifull273/wedge_mlp/s0/adam
+  learned__antifull273__wedge_mlp__s0__adam            R2=-0.000144 cos=+0.00254 (25s, 18.65M)
+[428/552] learned/antifull273/sym_mlp/s0/adam
+  learned__antifull273__sym_mlp__s0__adam              R2=-0.000148 cos=+0.00178 (26s, 20.03M)
+[429/552] learned/antifull273/wedge_mlp_res/s0/adam
+  learned__antifull273__wedge_mlp_res__s0__adam        R2=-0.000180 cos=+0.00048 (25s, 18.73M)
+[430/552] learned/antifull273/mlp_raw/s0/adam
+  learned__antifull273__mlp_raw__s0__adam              R2=-0.000202 cos=+0.00096 (12s, 9.13M)
+[431/552] learned64/sym3/wedge_lin/s0/adam
+  learned64__sym3__wedge_lin__s0__adam                 R2=-0.000136 cos=+0.00010 (24s, 4.74M)
+[432/552] learned64/sym3/sym_lin/s0/adam
+  learned64__sym3__sym_lin__s0__adam                   R2=-0.000144 cos=-0.00016 (24s, 5.11M)
+[433/552] learned64/sym3/both_lin/s0/adam
+  learned64__sym3__both_lin__s0__adam                  R2=-0.000144 cos=-0.00034 (36s, 9.72M)
+[434/552] learned64/sym3/wedge_mlp/s0/adam
+  learned64__sym3__wedge_mlp__s0__adam                 R2=-0.000138 cos=-0.00066 (28s, 18.76M)
+[435/552] learned64/sym3/wedge_mlp_res/s0/adam
+  learned64__sym3__wedge_mlp_res__s0__adam             R2=-0.000169 cos=-0.00100 (28s, 18.84M)
+[436/552] learned64/lam3/wedge_lin/s0/adam
+  learned64__lam3__wedge_lin__s0__adam                 R2=-0.000158 cos=-0.00109 (24s, 4.74M)
+[437/552] learned64/lam3/sym_lin/s0/adam
+  learned64__lam3__sym_lin__s0__adam                   R2=-0.000170 cos=-0.00190 (24s, 5.11M)
+[438/552] learned64/lam3/both_lin/s0/adam
+  learned64__lam3__both_lin__s0__adam                  R2=-0.000174 cos=-0.00166 (36s, 9.72M)
+[439/552] learned64/lam3/wedge_mlp/s0/adam
+  learned64__lam3__wedge_mlp__s0__adam                 R2=-0.000133 cos=+0.00130 (28s, 18.76M)
+[440/552] learned64/lam3/wedge_mlp_res/s0/adam
+  learned64__lam3__wedge_mlp_res__s0__adam             R2=-0.000154 cos=+0.00087 (28s, 18.84M)
+[441/552] learned64/delta273/wedge_lin/s0/adam
+  learned64__delta273__wedge_lin__s0__adam             R2=-0.000140 cos=+0.00005 (24s, 4.74M)
+[442/552] learned64/delta273/sym_lin/s0/adam
+  learned64__delta273__sym_lin__s0__adam               R2=-0.000152 cos=-0.00031 (25s, 5.11M)
+[443/552] learned64/delta273/both_lin/s0/adam
+  learned64__delta273__both_lin__s0__adam              R2=-0.000151 cos=-0.00030 (36s, 9.72M)
+[444/552] learned64/delta273/wedge_mlp/s0/adam
+  learned64__delta273__wedge_mlp__s0__adam             R2=-0.000139 cos=-0.00044 (28s, 18.76M)
+[445/552] learned64/delta273/wedge_mlp_res/s0/adam
+  learned64__delta273__wedge_mlp_res__s0__adam         R2=-0.000158 cos=-0.00018 (29s, 18.84M)
+[446/552] learned64/f4xV273/wedge_lin/s0/adam
+  learned64__f4xV273__wedge_lin__s0__adam              R2=-0.000141 cos=-0.00001 (24s, 4.74M)
+[447/552] learned64/f4xV273/sym_lin/s0/adam
+  learned64__f4xV273__sym_lin__s0__adam                R2=-0.000142 cos=+0.00077 (24s, 5.11M)
+[448/552] learned64/f4xV273/both_lin/s0/adam
+  learned64__f4xV273__both_lin__s0__adam               R2=-0.000145 cos=-0.00002 (36s, 9.72M)
+[449/552] learned64/f4xV273/wedge_mlp/s0/adam
+  learned64__f4xV273__wedge_mlp__s0__adam              R2=-0.000137 cos=-0.00017 (28s, 18.76M)
+[450/552] learned64/f4xV273/wedge_mlp_res/s0/adam
+  learned64__f4xV273__wedge_mlp_res__s0__adam          R2=-0.000166 cos=-0.00033 (28s, 18.84M)
+[451/552] learned64/rand273/wedge_lin/s0/adam
+  learned64__rand273__wedge_lin__s0__adam              R2=-0.000142 cos=+0.00052 (24s, 4.74M)
+[452/552] learned64/rand273/sym_lin/s0/adam
+  learned64__rand273__sym_lin__s0__adam                R2=-0.000146 cos=+0.00033 (24s, 5.11M)
+[453/552] learned64/rand273/both_lin/s0/adam
+  learned64__rand273__both_lin__s0__adam               R2=-0.000145 cos=+0.00076 (36s, 9.72M)
+[454/552] learned64/rand273/wedge_mlp/s0/adam
+  learned64__rand273__wedge_mlp__s0__adam              R2=-0.000142 cos=+0.00020 (28s, 18.76M)
+[455/552] learned64/rand273/wedge_mlp_res/s0/adam
+  learned64__rand273__wedge_mlp_res__s0__adam          R2=-0.000165 cos=+0.00021 (28s, 18.84M)
+[456/552] learned64/symfull273/wedge_lin/s0/adam
+  learned64__symfull273__wedge_lin__s0__adam           R2=-0.000127 cos=+0.00011 (24s, 4.74M)
+[457/552] learned64/symfull273/sym_lin/s0/adam
+  learned64__symfull273__sym_lin__s0__adam             R2=-0.000125 cos=+0.00099 (24s, 5.11M)
+[458/552] learned64/symfull273/both_lin/s0/adam
+  learned64__symfull273__both_lin__s0__adam            R2=-0.000124 cos=+0.00072 (36s, 9.72M)
+[459/552] learned64/symfull273/wedge_mlp/s0/adam
+  learned64__symfull273__wedge_mlp__s0__adam           R2=-0.000126 cos=-0.00017 (28s, 18.76M)
+[460/552] learned64/symfull273/wedge_mlp_res/s0/adam
+  learned64__symfull273__wedge_mlp_res__s0__adam       R2=-0.000137 cos=+0.00066 (28s, 18.84M)
+[461/552] learned64/antifull273/wedge_lin/s0/adam
+  learned64__antifull273__wedge_lin__s0__adam          R2=-0.000127 cos=+0.00190 (24s, 4.74M)
+[462/552] learned64/antifull273/sym_lin/s0/adam
+  learned64__antifull273__sym_lin__s0__adam            R2=-0.000134 cos=+0.00137 (24s, 5.11M)
+[463/552] learned64/antifull273/both_lin/s0/adam
+  learned64__antifull273__both_lin__s0__adam           R2=-0.000127 cos=+0.00191 (36s, 9.72M)
+[464/552] learned64/antifull273/wedge_mlp/s0/adam
+  learned64__antifull273__wedge_mlp__s0__adam          R2=-0.000129 cos=+0.00118 (28s, 18.76M)
+[465/552] learned64/antifull273/wedge_mlp_res/s0/adam
+  learned64__antifull273__wedge_mlp_res__s0__adam      R2=-0.000167 cos=+0.00040 (29s, 18.84M)
+[466/552] learnedwide/sym3/wedge_lin/s0/adam
+  learnedwide__sym3__wedge_lin__s0__adam               R2=-0.000160 cos=-0.00070 (33s, 15.80M)
+[467/552] learnedwide/sym3/sym_lin/s0/adam
+  learnedwide__sym3__sym_lin__s0__adam                 R2=+0.999995 cos=+1.00000 (34s, 16.63M)
+[468/552] learnedwide/sym3/both_lin/s0/adam
+  learnedwide__sym3__both_lin__s0__adam                R2=-0.000146 cos=+0.00059 (69s, 32.41M)
+[469/552] learnedwide/sym3/wedge_mlp/s0/adam
+  learnedwide__sym3__wedge_mlp__s0__adam               R2=-0.000680 cos=-0.00048 (61s, 60.54M)
+[470/552] learnedwide/lam3/wedge_lin/s0/adam
+  learnedwide__lam3__wedge_lin__s0__adam               R2=+0.999995 cos=+0.99446 (32s, 15.80M)
+[471/552] learnedwide/lam3/sym_lin/s0/adam
+  learnedwide__lam3__sym_lin__s0__adam                 R2=-0.000171 cos=-0.00084 (34s, 16.63M)
+[472/552] learnedwide/lam3/both_lin/s0/adam
+  learnedwide__lam3__both_lin__s0__adam                R2=-0.000170 cos=-0.00019 (69s, 32.41M)
+[473/552] learnedwide/lam3/wedge_mlp/s0/adam
+  learnedwide__lam3__wedge_mlp__s0__adam               R2=-0.000242 cos=+0.00115 (62s, 60.54M)
+[474/552] learnedwide/delta273/wedge_lin/s0/adam
+  learnedwide__delta273__wedge_lin__s0__adam           R2=+0.999996 cos=+0.99809 (33s, 15.80M)
+[475/552] learnedwide/delta273/sym_lin/s0/adam
+  learnedwide__delta273__sym_lin__s0__adam             R2=-0.000162 cos=-0.00042 (34s, 16.63M)
+[476/552] learnedwide/delta273/both_lin/s0/adam
+  learnedwide__delta273__both_lin__s0__adam            R2=-0.000165 cos=-0.00038 (68s, 32.41M)
+[477/552] learnedwide/delta273/wedge_mlp/s0/adam
+  learnedwide__delta273__wedge_mlp__s0__adam           R2=-0.000443 cos=-0.00029 (61s, 60.54M)
+[478/552] learnedwide/f4xV273/wedge_lin/s0/adam
+  learnedwide__f4xV273__wedge_lin__s0__adam            R2=+0.999996 cos=+0.99802 (33s, 15.80M)
+[479/552] learnedwide/f4xV273/sym_lin/s0/adam
+  learnedwide__f4xV273__sym_lin__s0__adam              R2=-0.000150 cos=+0.00059 (34s, 16.63M)
+[480/552] learnedwide/f4xV273/both_lin/s0/adam
+  learnedwide__f4xV273__both_lin__s0__adam             R2=-0.000152 cos=+0.00057 (68s, 32.41M)
+[481/552] learnedwide/f4xV273/wedge_mlp/s0/adam
+  learnedwide__f4xV273__wedge_mlp__s0__adam            R2=-0.000187 cos=-0.00028 (61s, 60.54M)
+[482/552] learnedwide/rand273/wedge_lin/s0/adam
+  learnedwide__rand273__wedge_lin__s0__adam            R2=-0.000168 cos=-0.00051 (33s, 15.80M)
+[483/552] learnedwide/rand273/sym_lin/s0/adam
+  learnedwide__rand273__sym_lin__s0__adam              R2=+0.848840 cos=+0.92104 (34s, 16.63M)
+[484/552] learnedwide/rand273/both_lin/s0/adam
+  learnedwide__rand273__both_lin__s0__adam             R2=-0.000160 cos=+0.00030 (68s, 32.41M)
+[485/552] learnedwide/rand273/wedge_mlp/s0/adam
+  learnedwide__rand273__wedge_mlp__s0__adam            R2=-0.000281 cos=-0.00015 (61s, 60.54M)
+[486/552] learnedwide/symfull273/wedge_lin/s0/adam
+  learnedwide__symfull273__wedge_lin__s0__adam         R2=-0.000148 cos=-0.00022 (32s, 15.80M)
+[487/552] learnedwide/symfull273/sym_lin/s0/adam
+  learnedwide__symfull273__sym_lin__s0__adam           R2=+0.999996 cos=+1.00000 (34s, 16.63M)
+[488/552] learnedwide/symfull273/both_lin/s0/adam
+  learnedwide__symfull273__both_lin__s0__adam          R2=-0.000146 cos=-0.00003 (68s, 32.41M)
+[489/552] learnedwide/symfull273/wedge_mlp/s0/adam
+  learnedwide__symfull273__wedge_mlp__s0__adam         R2=-0.000461 cos=-0.00022 (61s, 60.54M)
+[490/552] learnedwide/antifull273/wedge_lin/s0/adam
+  learnedwide__antifull273__wedge_lin__s0__adam        R2=+0.999997 cos=+0.99448 (33s, 15.80M)
+[491/552] learnedwide/antifull273/sym_lin/s0/adam
+  learnedwide__antifull273__sym_lin__s0__adam          R2=-0.000139 cos=+0.00170 (34s, 16.63M)
+[492/552] learnedwide/antifull273/both_lin/s0/adam
+  learnedwide__antifull273__both_lin__s0__adam         R2=-0.000140 cos=+0.00183 (68s, 32.41M)
+[493/552] learnedwide/antifull273/wedge_mlp/s0/adam
+  learnedwide__antifull273__wedge_mlp__s0__adam        R2=-0.000226 cos=+0.00080 (61s, 60.54M)
+[494/552] fixed_true/sym3/wedge_lin/s0/adam
+  fixed_true__sym3__wedge_lin__s0__adam                R2=-0.379947 cos=+0.00121 (12s, 4.61M)
+[495/552] fixed_true/sym3/sym_lin/s0/adam
+  fixed_true__sym3__sym_lin__s0__adam                  R2=+0.921324 cos=+0.96196 (13s, 4.98M)
+[496/552] fixed_true/sym3/both_lin/s0/adam
+  fixed_true__sym3__both_lin__s0__adam                 R2=+0.686589 cos=+0.87070 (16s, 9.60M)
+[497/552] fixed_true/sym3/wedge_mlp/s0/adam
+  fixed_true__sym3__wedge_mlp__s0__adam                R2=-0.000140 cos=-0.00054 (19s, 18.64M)
+[498/552] fixed_true/sym3/wedge_mlp_res/s0/adam
+  fixed_true__sym3__wedge_mlp_res__s0__adam            R2=-0.004110 cos=-0.00048 (19s, 18.72M)
+[499/552] fixed_true/lam3/wedge_lin/s0/adam
+  fixed_true__lam3__wedge_lin__s0__adam                R2=+0.942705 cos=+0.96598 (12s, 4.61M)
+[500/552] fixed_true/lam3/sym_lin/s0/adam
+  fixed_true__lam3__sym_lin__s0__adam                  R2=-0.430830 cos=+0.00053 (13s, 4.98M)
+[501/552] fixed_true/lam3/both_lin/s0/adam
+  fixed_true__lam3__both_lin__s0__adam                 R2=+0.678626 cos=+0.86168 (15s, 9.60M)
+[502/552] fixed_true/lam3/wedge_mlp/s0/adam
+  fixed_true__lam3__wedge_mlp__s0__adam                R2=+0.851525 cos=+0.91976 (19s, 18.64M)
+[503/552] fixed_true/lam3/wedge_mlp_res/s0/adam
+  fixed_true__lam3__wedge_mlp_res__s0__adam            R2=+0.852074 cos=+0.92044 (19s, 18.72M)
+[504/552] fixed_true/delta273/wedge_lin/s0/adam
+  fixed_true__delta273__wedge_lin__s0__adam            R2=+0.943175 cos=+0.96967 (12s, 4.61M)
+[505/552] fixed_true/delta273/sym_lin/s0/adam
+  fixed_true__delta273__sym_lin__s0__adam              R2=+0.012991 cos=+0.41171 (12s, 4.98M)
+[506/552] fixed_true/delta273/both_lin/s0/adam
+  fixed_true__delta273__both_lin__s0__adam             R2=+0.680237 cos=+0.86536 (15s, 9.60M)
+[507/552] fixed_true/delta273/wedge_mlp/s0/adam
+  fixed_true__delta273__wedge_mlp__s0__adam            R2=+0.866913 cos=+0.93051 (19s, 18.64M)
+[508/552] fixed_true/delta273/wedge_mlp_res/s0/adam
+  fixed_true__delta273__wedge_mlp_res__s0__adam        R2=+0.863697 cos=+0.92951 (19s, 18.72M)
+[509/552] fixed_true/f4xV273/wedge_lin/s0/adam
+  fixed_true__f4xV273__wedge_lin__s0__adam             R2=+0.943311 cos=+0.96979 (13s, 4.61M)
+[510/552] fixed_true/f4xV273/sym_lin/s0/adam
+  fixed_true__f4xV273__sym_lin__s0__adam               R2=+0.012655 cos=+0.41155 (12s, 4.98M)
+[511/552] fixed_true/f4xV273/both_lin/s0/adam
+  fixed_true__f4xV273__both_lin__s0__adam              R2=+0.681551 cos=+0.86562 (17s, 9.60M)
+[512/552] fixed_true/f4xV273/wedge_mlp/s0/adam
+  fixed_true__f4xV273__wedge_mlp__s0__adam             R2=+0.860165 cos=+0.92757 (19s, 18.64M)
+[513/552] fixed_true/f4xV273/wedge_mlp_res/s0/adam
+  fixed_true__f4xV273__wedge_mlp_res__s0__adam         R2=+0.849171 cos=+0.92175 (19s, 18.72M)
+[514/552] fixed_true/rand273/wedge_lin/s0/adam
+  fixed_true__rand273__wedge_lin__s0__adam             R2=+0.681519 cos=+0.83610 (12s, 4.61M)
+[515/552] fixed_true/rand273/sym_lin/s0/adam
+  fixed_true__rand273__sym_lin__s0__adam               R2=+0.710612 cos=+0.85472 (12s, 4.98M)
+[516/552] fixed_true/rand273/both_lin/s0/adam
+  fixed_true__rand273__both_lin__s0__adam              R2=+0.683005 cos=+0.87170 (15s, 9.60M)
+[517/552] fixed_true/rand273/wedge_mlp/s0/adam
+  fixed_true__rand273__wedge_mlp__s0__adam             R2=+0.726562 cos=+0.85240 (18s, 18.64M)
+[518/552] fixed_true/rand273/wedge_mlp_res/s0/adam
+  fixed_true__rand273__wedge_mlp_res__s0__adam         R2=+0.720372 cos=+0.85378 (19s, 18.72M)
+[519/552] fixed_true/symfull273/wedge_lin/s0/adam
+  fixed_true__symfull273__wedge_lin__s0__adam          R2=-0.380318 cos=+0.00098 (13s, 4.61M)
+[520/552] fixed_true/symfull273/sym_lin/s0/adam
+  fixed_true__symfull273__sym_lin__s0__adam            R2=+0.921152 cos=+0.96246 (12s, 4.98M)
+[521/552] fixed_true/symfull273/both_lin/s0/adam
+  fixed_true__symfull273__both_lin__s0__adam           R2=+0.685809 cos=+0.87183 (17s, 9.60M)
+[522/552] fixed_true/symfull273/wedge_mlp/s0/adam
+  fixed_true__symfull273__wedge_mlp__s0__adam          R2=-0.000165 cos=-0.00026 (19s, 18.64M)
+[523/552] fixed_true/symfull273/wedge_mlp_res/s0/adam
+  fixed_true__symfull273__wedge_mlp_res__s0__adam      R2=-0.000166 cos=-0.00025 (19s, 18.72M)
+[524/552] fixed_true/antifull273/wedge_lin/s0/adam
+  fixed_true__antifull273__wedge_lin__s0__adam         R2=+0.943232 cos=+0.96729 (11s, 4.61M)
+[525/552] fixed_true/antifull273/sym_lin/s0/adam
+  fixed_true__antifull273__sym_lin__s0__adam           R2=-0.426753 cos=+0.00067 (12s, 4.98M)
+[526/552] fixed_true/antifull273/both_lin/s0/adam
+  fixed_true__antifull273__both_lin__s0__adam          R2=+0.681934 cos=+0.86644 (15s, 9.60M)
+[527/552] fixed_true/antifull273/wedge_mlp/s0/adam
+  fixed_true__antifull273__wedge_mlp__s0__adam         R2=+0.849042 cos=+0.91903 (19s, 18.64M)
+[528/552] fixed_true/antifull273/wedge_mlp_res/s0/adam
+  fixed_true__antifull273__wedge_mlp_res__s0__adam     R2=+0.852887 cos=+0.92054 (19s, 18.72M)
+[529/552] sampled/sym3/wedge_lin/s1/adam
+  sampled__sym3__wedge_lin__s1__adam                   R2=-0.057112 cos=+0.00121 (10s, 4.61M)
+[530/552] sampled/sym3/wedge_lin/s2/adam
+  sampled__sym3__wedge_lin__s2__adam                   R2=-0.056648 cos=+0.00144 (9s, 4.61M)
+[531/552] sampled/sym3/sym_lin/s1/adam
+  sampled__sym3__sym_lin__s1__adam                     R2=+0.999990 cos=+0.99999 (10s, 4.98M)
+[532/552] sampled/sym3/sym_lin/s2/adam
+  sampled__sym3__sym_lin__s2__adam                     R2=+0.999990 cos=+0.99999 (9s, 4.98M)
+[533/552] sampled/sym3/both_lin/s1/adam
+  sampled__sym3__both_lin__s1__adam                    R2=+0.999958 cos=+0.99998 (13s, 9.60M)
+[534/552] sampled/sym3/both_lin/s2/adam
+  sampled__sym3__both_lin__s2__adam                    R2=+0.999958 cos=+0.99998 (12s, 9.60M)
+[535/552] sampled/lam3/wedge_lin/s1/adam
+  sampled__lam3__wedge_lin__s1__adam                   R2=+0.999993 cos=+1.00000 (10s, 4.61M)
+[536/552] sampled/lam3/wedge_lin/s2/adam
+  sampled__lam3__wedge_lin__s2__adam                   R2=+0.999993 cos=+1.00000 (9s, 4.61M)
+[537/552] sampled/lam3/sym_lin/s1/adam
+  sampled__lam3__sym_lin__s1__adam                     R2=-0.061042 cos=-0.00106 (9s, 4.98M)
+[538/552] sampled/lam3/sym_lin/s2/adam
+  sampled__lam3__sym_lin__s2__adam                     R2=-0.060179 cos=+0.00113 (9s, 4.98M)
+[539/552] sampled/lam3/both_lin/s1/adam
+  sampled__lam3__both_lin__s1__adam                    R2=+0.999958 cos=+0.99998 (12s, 9.60M)
+[540/552] sampled/lam3/both_lin/s2/adam
+  sampled__lam3__both_lin__s2__adam                    R2=+0.999958 cos=+0.99998 (12s, 9.60M)
+[541/552] learned/sym3/wedge_lin/s1/adam
+  learned__sym3__wedge_lin__s1__adam                   R2=-0.000161 cos=+0.00055 (20s, 4.63M)
+[542/552] learned/sym3/wedge_lin/s2/adam
+  learned__sym3__wedge_lin__s2__adam                   R2=-0.000138 cos=+0.00047 (20s, 4.63M)
+[543/552] learned/sym3/sym_lin/s1/adam
+  learned__sym3__sym_lin__s1__adam                     R2=+0.999999 cos=+1.00000 (21s, 5.00M)
+[544/552] learned/sym3/sym_lin/s2/adam
+  learned__sym3__sym_lin__s2__adam                     R2=+0.999999 cos=+1.00000 (23s, 5.00M)
+[545/552] learned/sym3/both_lin/s1/adam
+  learned__sym3__both_lin__s1__adam                    R2=+0.999999 cos=+1.00000 (41s, 9.61M)
+[546/552] learned/sym3/both_lin/s2/adam
+  learned__sym3__both_lin__s2__adam                    R2=+0.999999 cos=+1.00000 (32s, 9.61M)
+[547/552] learned/lam3/wedge_lin/s1/adam
+  learned__lam3__wedge_lin__s1__adam                   R2=+0.999999 cos=+0.99444 (22s, 4.63M)
+[548/552] learned/lam3/wedge_lin/s2/adam
+  learned__lam3__wedge_lin__s2__adam                   R2=+0.999999 cos=+0.99448 (22s, 4.63M)
+[549/552] learned/lam3/sym_lin/s1/adam
+  learned__lam3__sym_lin__s1__adam                     R2=-0.000157 cos=-0.00110 (22s, 5.00M)
+[550/552] learned/lam3/sym_lin/s2/adam
+  learned__lam3__sym_lin__s2__adam                     R2=-0.000149 cos=-0.00040 (22s, 5.00M)
+[551/552] learned/lam3/both_lin/s1/adam
+  learned__lam3__both_lin__s1__adam                    R2=+0.999999 cos=+0.99448 (34s, 9.61M)
+[552/552] learned/lam3/both_lin/s2/adam
+  learned__lam3__both_lin__s2__adam                    R2=-0.000137 cos=+0.00068 (34s, 9.61M)
+
+done: 552 runs in 186.3 min

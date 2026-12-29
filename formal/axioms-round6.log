@@ -1,0 +1,389 @@
+'OAG.residual_eq_pathCurv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.pathCurv_eq_holonomy' depends on axioms: [propext, Quot.sound]
+'OAG.residual_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.flat_of_factor' depends on axioms: [propext, Quot.sound]
+'OAG.flat_iff_holonomy' depends on axioms: [propext, Quot.sound]
+'OAG.keyResidual_eq' depends on axioms: [propext, Quot.sound]
+'OAG.keyResidual_flat' depends on axioms: [propext, Quot.sound]
+'OAG.pathCurv_vertexGauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.flat_vertexGauge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.holonomy_vertexGauge' depends on axioms: [propext, Quot.sound]
+'OAG.vertexGauge_direct' depends on axioms: [propext, Quot.sound]
+'OAG.pathCurv_leftOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.pathCurv_leftOnly_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.leftOnly_curved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.twoVertex_not_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.fourCycle_not_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.complete_graph_factor' depends on axioms: [propext, Quot.sound]
+'OAG.gauge_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.factor_reciprocal_flat' depends on axioms: [propext, Quot.sound]
+'OAG.roleHol_biGauge' depends on axioms: [propext, Quot.sound]
+'OAG.starflat_tfae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.starflat_explicit' depends on axioms: [propext, Quot.sound]
+'OAG.starflat_scalar_attention' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.starproj_tfae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.starproj_scalar_attention' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.collapsedHol_biGauge' depends on axioms: [propext, Quot.sound]
+'OAG.collapsedHol_not_covariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.selfEdge_curvature' depends on axioms: [propext, Quot.sound]
+'OAG.ordinary_role_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.ordinary_single_fiber_curvature' depends on axioms: [propext, Quot.sound]
+'OAG.ordinary_factor_only_identity' depends on axioms: [propext, Quot.sound]
+'OAG.roleHol_leftOnly' depends on axioms: [propext, Quot.sound]
+'OAG.roleHol_leftOnly_flat' depends on axioms: [propext, Quot.sound]
+'OAG.roleHol_vertexGauge' depends on axioms: [propext, Quot.sound]
+'OAG.role_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.exp_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.quartic_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.base_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.alternating_access' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.symmetric_access' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.alt_feature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.readout_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.no_symmetric_from_alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.no_alternating_from_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.Albert.sc_comm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ OAG.Albert.sc_comm._native.native_decide.ax_1_1]
+'OAG.Albert.sc_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ OAG.Albert.sc_unit._native.native_decide.ax_1_1]
+'OAG.Albert.Lmat_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.Albert.rank_beta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ OAG.Albert.Lmat_eq_LTab._native.native_decide.ax_1_1,
+ OAG.Albert.betaMat_eq_betaTab._native.native_decide.ax_1_2,
+ OAG.Albert.cert_factor._native.native_decide.ax_1_1,
+ OAG.Albert.cert_minor._native.native_decide.ax_1_1]
+'OAG.Albert.ker_beta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ OAG.Albert.Lmat_eq_LTab._native.native_decide.ax_1_1,
+ OAG.Albert.betaMat_eq_betaTab._native.native_decide.ax_1_2,
+ OAG.Albert.card_pair._native.native_decide.ax_1_1,
+ OAG.Albert.cert_factor._native.native_decide.ax_1_1,
+ OAG.Albert.cert_minor._native.native_decide.ax_1_1]
+'OAG.Albert.jordan_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ OAG.Albert.Lprod_eq_tab._native.native_decide.ax_1_1,
+ OAG.Albert.jordanT_0._native.native_decide.ax_1_1,
+ OAG.Albert.jordanT_1._native.native_decide.ax_1_1,
+ OAG.Albert.jordanT_10._native.native_decide.ax_1_1,
+ OAG.Albert.jordanT_11._native.native_decide.ax_1_1,
+ OAG.Albert.jordanT_12._native.native_decide.ax_1_1,
+ OAG.Albert.jordanT_13._native.native_decide.ax_1_1,
+ OAG.Albert.jordanT_14._native.native_decide.ax_1_1,
+ OAG.Albert.jordanT_15._native.native_decide.ax_1_1,
+ OAG.Albert.jordanT_16._native.native_decide.ax_1_1,
+ OAG.Albert.jordanT_17._native.native_decide.ax_1_1,
+ OAG.Albert.jordanT_18._native.native_decide.ax_1_1,
+ OAG.Albert.jordanT_19._native.native_decide.ax_1_1,
+ OAG.Albert.jordanT_2._native.native_decide.ax_1_1,
+ OAG.Albert.jordanT_20._native.native_decide.ax_1_1,
+ OAG.Albert.jordanT_21._native.native_decide.ax_1_1,
+ OAG.Albert.jordanT_22._native.native_decide.ax_1_1,
+ OAG.Albert.jordanT_23._native.native_decide.ax_1_1,
+ OAG.Albert.jordanT_24._native.native_decide.ax_1_1,
+ OAG.Albert.jordanT_25._native.native_decide.ax_1_1,
+ OAG.Albert.jordanT_26._native.native_decide.ax_1_1,
+ OAG.Albert.jordanT_3._native.native_decide.ax_1_1,
+ OAG.Albert.jordanT_4._native.native_decide.ax_1_1,
+ OAG.Albert.jordanT_5._native.native_decide.ax_1_1,
+ OAG.Albert.jordanT_6._native.native_decide.ax_1_1,
+ OAG.Albert.jordanT_7._native.native_decide.ax_1_1,
+ OAG.Albert.jordanT_8._native.native_decide.ax_1_1,
+ OAG.Albert.jordanT_9._native.native_decide.ax_1_1,
+ OAG.Albert.sc_comm._native.native_decide.ax_1_1]
+'OAG.Albert.beta_der' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ OAG.Albert.Lmat_eq_LTab._native.native_decide.ax_1_1,
+ OAG.Albert.betaMat_eq_betaTab._native.native_decide.ax_1_2,
+ OAG.Albert.certRows_der._native.native_decide.ax_1_1,
+ OAG.Albert.cert_factor._native.native_decide.ax_1_1]
+'OAG.linaccess_dims' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.finrank_symT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.finrank_altT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.finrank_range_dm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.finrank_symT_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.TwoHead.loop_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.TwoHead.not_scalar_attention' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.Albert.finrank_der' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ OAG.Albert.Lmat_eq_LTab._native.native_decide.ax_1_1,
+ OAG.Albert.betaMat_eq_betaTab._native.native_decide.ax_1_2,
+ OAG.Albert.card_pair._native.native_decide.ax_1_1,
+ OAG.Albert.certRows_der._native.native_decide.ax_1_1,
+ OAG.Albert.cert_dense._native.native_decide.ax_1_1,
+ OAG.Albert.cert_diag._native.native_decide.ax_1_1,
+ OAG.Albert.cert_factor._native.native_decide.ax_1_1,
+ OAG.Albert.cert_minor._native.native_decide.ax_1_1,
+ OAG.Albert.cert_tri._native.native_decide.ax_1_1,
+ OAG.Albert.cert_upper._native.native_decide.ax_1_1]
+'OAG.Albert.sc_eq_H3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ OAG.Albert.sc_eq_H3._native.native_decide.ax_1_1]
+'OAG.Albert.oct_alternative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ OAG.Albert.oct_alternative._native.native_decide.ax_1_1]
+'OAG.Albert.oct_not_assoc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ OAG.Albert.oct_not_assoc._native.native_decide.ax_1_1]
+'OAG.Albert.jmul_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ OAG.Albert.sc_eq_H3._native.native_decide.ax_1_1]
+'OAG.flat_of_factor_routed' depends on axioms: [propext, Quot.sound]
+'OAG.nfLoop_eq_roleHol' depends on axioms: [propext, Quot.sound]
+'OAG.nfLoop_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.nfLoop_self' depends on axioms: [propext, Quot.sound]
+'OAG.nf_factor' depends on axioms: [propext, Quot.sound]
+'OAG.nfQ_biGauge' depends on axioms: [propext, Quot.sound]
+'OAG.nfK_biGauge' depends on axioms: [propext, Quot.sound]
+'OAG.nfLoop_biGauge' depends on axioms: [propext, Quot.sound]
+'OAG.nf_complete_explicit' depends on axioms: [propext, Quot.sound]
+'OAG.nf_complete' depends on axioms: [propext, Quot.sound]
+'OAG.nf_complete_routed' depends on axioms: [propext, Quot.sound]
+'OAG.symm_apply_of_smul₀' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.roleHol_of_smulFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.starpos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.negEdge_loop' depends on axioms: [propext, Quot.sound]
+'OAG.negEdge_not_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.ThreeHead.det_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.ThreeHead.det_E_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.ThreeHead.Hh_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.ThreeHead.Hh_31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.ThreeHead.Hh_32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.ThreeHead.det_comm_Hh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.ThreeHead.det_commutator_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.ThreeHead.no_common_eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.ThreeHead.no_common_eigenvector_Hh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.HeadWidth.inv_ODP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.HeadWidth.headWidth_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.HeadWidth.headWidth_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.HeadWidth.headWidth_transported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.exists_equiv_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.IsDirectSumOn.congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.IsSumOfTwo.congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.IsScalarSum.congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.isDirectSumOn_iff_fiberSplitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.classify_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.classify_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.classify_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.classify_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.isSumOfTwo_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.not_isSumOfTwo_of_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.not_isSumOfTwo_complexify_of_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.isScalarSum_iff_bases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.scalarSum_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.IsScalarSum.isSumOfTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.nfLoop_complexify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.irreducible_of_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.not_split_of_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.not_isSumOfTwo_of_unipotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.not_isSumOfTwo_complexify_of_unipotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.classify_root_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.HeadSum.edge_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.HeadSum.bijective_of_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.HeadSum.headSum_directSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.HeadSum.headSum_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.HeadSum.headSum_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.HeadSum.headSum_loops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.HeadSum.finrank_le_sum_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.HeadSum.isScalarSum_of_sum_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.HeadSum.lt_sum_rank_of_not_isScalarSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.nfLoop_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.not_split_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.not_split_of_disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.isScalarSum_complexify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.RankOne.E_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.RankOne.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.RankOne.loop_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.RankOne.not_scalar_attention' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.RankOne.directSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.TwoHead.matLoop_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.TwoHead.fullWidth_not_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.TwoHead.layer_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.TwoHead.loop_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.TwoHead.fullWidth_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.TwoHead.fullWidth_nearby' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.TwoHead.fullWidth_positive_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.ThreeHead.Hh_eq_matLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.ThreeHead.Hh_eq_nfLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.ThreeHead.threeHead_not_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.ThreeHead.threeHead_nearby' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.TwoHeadGeneral.twoHead_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.TwoHeadGeneral.twoHead_adjoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.TwoHeadGeneral.twoHead_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.TwoHeadGeneral.twoHead_eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.TwoHeadGeneral.twoHead_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.TwoHeadGeneral.twoHead_scalarSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.TwoHeadGeneral.twoHead_scalarSum_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.TwoHeadGeneral.threeToken_loops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.TwoHeadGeneral.threeToken_eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.TwoHeadGeneral.threeToken_scalarSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.TwoHeadGeneral.threeToken_scalarSum_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.TwoHeadGeneral.uniform_nilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.TwoHeadGeneral.jordan_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.TwoHeadGeneral.needs_four_tokens_three_heads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.generic_invertible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.generic_twoHead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.loop_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.generic_threeToken' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.softmax_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.softmax_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.positive_iff_softmax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.scalar_loop_biGauge' depends on axioms: [propext, Quot.sound]
+'OAG.not_softmax_of_neg_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.negEdge_not_softmax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.scalarHeads_factor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.scalarHeads_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.scalarHeads_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.exp_logOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.logOne_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.logOne_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.exp2_iff_logOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.role_leading_pq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.role_leading_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.role_leading_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.leading_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.base_twist_bilin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.base_twist_wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.role_twist_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.frobenius_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.ker_proj0_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.projScore_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.projScore_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.score_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.idScore_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.idScore_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.projScore_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.projScore_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.invariant_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.dil_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.invariant_shear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.no_invariant_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.scores_not_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.rooted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.roleHol_of_flat' depends on axioms: [propext, Quot.sound]
+'OAG.gauge_reduction_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.complete_graph_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.cycle_removable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.threeCycle_triangle' does not depend on any axioms
+'OAG.twoToken_removable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.ker_pathCurv' depends on axioms: [propext, Quot.sound]
+'OAG.residual_of_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.residual_eq_iff_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.determined_iff_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.keyTest_iff' depends on axioms: [propext, Quot.sound]
+'OAG.keyTest_iff_self' depends on axioms: [propext, Quot.sound]
+'OAG.range_dm_eq_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.range_dp_eq_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.range_dm_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.range_dp_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.placements_26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.alternating_determines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.alternating_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.gauge_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.ordinary_factor' depends on axioms: [propext, Quot.sound]
+'OAG.roleHol_frames' depends on axioms: [propext, Quot.sound]
+'OAG.roleHol_biGauge_iff' depends on axioms: [propext, Quot.sound]
+'OAG.collapsedHol_covariant_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.flat_of_factor_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.vertexGauge_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.holonomy_vertexGauge_eq' depends on axioms: [propext, Quot.sound]
+'OAG.vertexGauge_eq_biGauge' depends on axioms: [propext, Quot.sound]
+'OAG.nfLoop_root_dep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.rotary_flat' depends on axioms: [propext, Quot.sound]
+'OAG.rotary_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.isSumOfTwo_iff_directSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.loopsDiagonalizable_root_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.softmax_common_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.score_similarity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.generic_of_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.generic_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.generic_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.hasDerivAt_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.conjTangent_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.scalar_of_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.exists_injective_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.generic_conj_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.generic_commutant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.generic_conj_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.nfLoop_of_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.gaugeTangent_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.card_freeEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.generic_gauge_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.generic_layer_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.generic_invertible_of_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.det_eq_zero_of_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.ext_prodT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.dm_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.dp_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.realized_alt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.realized_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.realized_alt_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.realized_sym_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.permOn_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.trace_permOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.finrank_map_dm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.finrank_range_dm_s23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.dm_isotypes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.mem_stdT_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.two_mul_finrank_map_dm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.finrank_map_dm_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.permT_mem_stdT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.range_dm_eq_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.inner_permT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.ceiling_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.starProjection_dm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.starProjection_dp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.starProjection_altT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.ceilings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.only_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.frames_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.orthonormal_fin_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.skew_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.skew_canonical_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.skew_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.antisymmetric_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.canonical_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.canonical_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.antisymmetric_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.integral_sub_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.integral_sub_const_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.tri_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.continuous_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.tri_memLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.integral_tri_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.integral_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.tri_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.rSq_white' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.white_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.stdGaussian_white' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.gaussian_ceilings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.integral_even_mul_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.rSq_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.rSq_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.zero_ceiling_alt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.zero_ceiling_no_intercept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.zero_ceiling_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.Albert.oNorm_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.Albert.oReal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.Albert.oct_norm_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.Albert.oct_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.Albert.oct_norm_mul_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.Albert.oct_norm_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.Albert.oNorm_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.Albert.oct_no_zero_divisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.Albert.tr27_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAG.Albert.vbasis_traceless' depends on axioms: [propext, Classical.choice, Quot.sound]

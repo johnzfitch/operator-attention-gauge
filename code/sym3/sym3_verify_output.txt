@@ -1,0 +1,36 @@
+run records: 552
+designs: ['fixed_true', 'learned', 'learned64', 'learnedwide', 'sampled']
+arms: ['both_lin', 'full_lin', 'mlp_raw', 'sym12_lin', 'sym_lin', 'sym_mlp', 'wedge12_lin', 'wedge_lin', 'wedge_mlp', 'wedge_mlp_res', 'wedge_pad_lin']
+controlled combinations: 92; failing their control: 45; passing: 47
+   fail: design fixed_true   opt adam 3 combination(s): ['both_lin', 'wedge_mlp', 'wedge_mlp_res']
+   fail: design fixed_true   opt sgd  2 combination(s): ['wedge_mlp', 'wedge_mlp_res']
+   fail: design learned      opt adam 5 combination(s): ['both_lin', 'sym_mlp', 'wedge_mlp', 'wedge_mlp_res']
+   fail: design learned      opt sgd  16 combination(s): ['both_lin', 'full_lin', 'sym12_lin', 'sym_lin', 'sym_mlp', 'wedge12_lin', 'wedge_lin', 'wedge_mlp', 'wedge_mlp_res', 'wedge_pad_lin']
+   fail: design learned64    opt adam 5 combination(s): ['both_lin', 'sym_lin', 'wedge_lin', 'wedge_mlp', 'wedge_mlp_res']
+   fail: design learned64    opt sgd  5 combination(s): ['both_lin', 'sym_lin', 'wedge_lin', 'wedge_mlp', 'wedge_mlp_res']
+   fail: design learnedwide  opt adam 2 combination(s): ['both_lin', 'wedge_mlp']
+   fail: design learnedwide  opt sgd  4 combination(s): ['both_lin', 'sym_lin', 'wedge_lin', 'wedge_mlp']
+   fail: design sampled      opt sgd  3 combination(s): ['sym_mlp', 'wedge_mlp', 'wedge_mlp_res']
+sampled design, readable linear cells (duplicate target counted once): n = 84, max |measured - ceiling| = 0.0748, median 4.3e-05, 78 within 0.05
+Table 2 (sampled, SGD, seed 0): measured R^2 (ceiling)
+   wedge_lin      -0.019 (0.000)  +1.000 (1.000)  +1.000 (1.000)  +0.809 (0.814)
+   wedge12_lin    -0.011 (0.000)  +1.000 (1.000)  +0.749 (0.750)  +0.475 (0.481)
+   sym12_lin      +1.000 (1.000)  -0.012 (0.000)  +0.245 (0.250)  +0.513 (0.519)
+   sym_lin        +1.000 (1.000)  -0.021 (0.000)  +0.324 (0.333)  +0.849 (0.852)
+   both_lin       +1.000 (1.000)  +1.000 (1.000)  +1.000 (1.000)  +1.000 (1.000)
+   full_lin       +1.000 (1.000)  +1.000 (1.000)  +1.000 (1.000)  +1.000 (1.000)
+   wedge_pad_lin  -0.027 (0.000)  +1.000 (1.000)  +1.000 (1.000)  +0.808 (0.814)
+V(x)f4 target isotype fractions: sym 0.000000, sign 0.666667, standard 0.333333
+projector identities (prop:linaccess): max residual 6.7e-16
+six largest gaps (sampled, readable): adam wedge_pad_lin/sym3 ceiling 0 R^2 -0.075; adam wedge_pad_lin/symfull273 ceiling 0 R^2 -0.074; adam sym_lin/antifull273 ceiling 0 R^2 -0.061; adam sym_lin/lam3 ceiling 0 R^2 -0.060; adam wedge_lin/sym3 ceiling 0 R^2 -0.057; adam wedge_lin/symfull273 ceiling 0 R^2 -0.057
+seed spread over seeds 0,1,2: 16 readable cells, max 0.0009
+design learned     adam, seed 0: wedge_lin: control lam3 +1.0000, opposite sym3 -0.0002; sym_lin: control sym3 +1.0000, opposite lam3 -0.0002
+design learnedwide adam, seed 0: wedge_lin: control lam3 +1.0000, opposite sym3 -0.0002; sym_lin: control sym3 +1.0000, opposite lam3 -0.0002
+sampled wedge_mlp adam: control lam3 +0.9664, symmetric target sym3 -0.0001
+saved readouts: 272 runs, arms ['both_lin', 'full_lin', 'sym_lin', 'wedge_lin', 'wedge_pad_lin'], designs ['fixed_true', 'learned', 'learned64', 'sampled']
+   max sym_frac on alternating arms 1.5e-40 (100 runs); max anti_frac on symmetric arms 0.0e+00 (72 runs)
+split audit: 8161 of 8192 test triples (99.62%) have a permutation in the train split
+decoder certificate: max relative tensor error 1.6e-15 over 100 Gaussian triples
+fixed_true adam wedge_lin: control lam3 +0.9427; sym3 -0.3799 (algebraic value 0)
+fixed_true adam sym_lin: control sym3 +0.9213; lam3 -0.4308 (algebraic value 0)
+pilot sampled/sym3/wedge_lin, lr 0.01, 8000 steps: lowest R^2 -37.22 at step 500; R^2 -32.27 at step 1500; final -0.092 (ceiling 0)

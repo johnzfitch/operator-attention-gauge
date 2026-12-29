@@ -1,0 +1,1944 @@
+% =============================================================================
+% When is operator-valued attention more than scalar attention?
+% =============================================================================
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{etch-schematic}
+\usepackage{array}
+% ragged-right paragraph column for narrow table cells
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\numberwithin{equation}{section}
+\definecolor{figInk}{HTML}{2C3E50}
+\definecolor{figGrey}{HTML}{6A7986}
+\definecolor{figAmber}{HTML}{C97D2C}
+\definecolor{figWine}{HTML}{8C3A3A}
+\definecolor{figBlue}{HTML}{4A6E8A}
+\renewcommand{\esheadkeep}{8}
+\renewcommand{\essubheadkeep}{8}
+\renewcommand{\esboxlines}{6}
+
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Der}{Der}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Fix}{Fix}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\softmax}{softmax}
+\newcommand{\J}{J}
+\newcommand{\Oc}{\mathbb{O}}
+\newcommand{\ff}{\mathfrak{f}_4}
+\newcommand{\Uc}{\mathcal{U}}
+\newcommand{\Tp}{\mathrm{T}}
+\newcommand{\Hh}{\widehat H}
+\newcommand{\tf}[2]{\langle #1,#2\rangle_{\J}}
+\newcommand{\Rss}{\mathbf{26}}
+\newcommand{\Rfz}{\mathbf{52}}
+\newcommand{\Rst}{\mathbf{273}}
+\newcommand{\Rtf}{\mathbf{324}}
+
+% --- result environments the kit does not ship, in the kit's own tiers
+\makeatletter
+\theoremstyle{esmath-tier2}
+\newaliascnt{construction}{tcb@cnt@theorem}
+\newtheorem{construction}[construction]{Construction}
+\aliascntresetthe{construction}
+% unboxed proposition in the same tier as the kit's plain lemma and corollary
+\newaliascnt{plainprop}{tcb@cnt@theorem}
+\newtheorem{plainprop}[plainprop]{Proposition}
+\aliascntresetthe{plainprop}
+% the kit numbers definitions, remarks and examples on their own per-section
+% counters; here they share the theorem counter, so that no two printed labels
+% carry the same number
+\let\c@definition\c@tcb@cnt@theorem
+\let\c@remark\c@tcb@cnt@theorem
+\let\c@example\c@tcb@cnt@theorem
+% proof-step anchors: the kit resets the step counter in every proof, so give
+% each step a per-proof hyperref name and avoid duplicate PDF destinations
+\newcounter{esproofno}
+\AtBeginEnvironment{proof}{\stepcounter{esproofno}}
+\def\theHesstep{\arabic{esproofno}.\arabic{esstep}}
+\def\theHescase{\arabic{esproofno}.\arabic{escase}}
+\makeatother
+% lettered headline statements of the introduction, in the kit's tier-1 box
+\newtcbtheorem[auto counter, number format=\Alph,
+               crefname={theorem}{theorems},
+               Crefname={Theorem}{Theorems}]
+  {introtheorem}{Theorem}
+  {esmath-thmbox, separator sign={\enspace\textemdash\enspace}}
+  {intro}
+\crefname{construction}{construction}{constructions}
+\Crefname{construction}{Construction}{Constructions}
+\crefname{plainprop}{proposition}{propositions}
+\Crefname{plainprop}{Proposition}{Propositions}
+
+\hypersetup{
+  pdfauthor={John Zachary Fitch},
+  pdftitle={When is operator-valued attention more than scalar attention?},
+  pdfsubject={Role-complete holonomy and gauge removability for attention with
+              operator-valued edges; a normal form up to independent query and
+              key gauges; vertex gauges; linear access to the symmetric and
+              alternating parts of a triple tensor},
+  pdfkeywords={attention, operator-valued attention, gauge, holonomy, curvature,
+               synchronization, vector bundle, graph, transformer, symmetric group}}
+
+\begin{document}
+
+\begin{center}
+\estitle{When is operator-valued attention more than scalar attention?}\\[10pt]
+{\normalsize John Zachary Fitch}\\[3pt]
+{\footnotesize Independent Researcher \,\textperiodcentered\, \texttt{zack@internetuniverse.org} \,\textperiodcentered\, ORCID \href{https://orcid.org/0009-0007-7953-1531}{0009-0007-7953-1531}}\\[3pt]
+{\eshead\footnotesize October 2026, revised December 2026}
+\end{center}
+
+\esrule
+
+\noindent\textit{Abstract.}
+Attention with operator-valued edges sends each value vector through a linear map that
+belongs to the edge, from the source's coordinates into the receiver's, before the messages
+are summed. When is such a layer ordinary scalar attention, written in other coordinates?
+Give each token a key fiber, the vector space from which it sends, and a query fiber, in
+which it receives. An edge map runs from the key fiber of its source to the query fiber of
+its receiver. Suppose that every token is routed to itself and that one root token is routed
+to every receiver, as under full causal self-attention with the first token as root.
+
+The test is a closed route: go back from a receiver to the root along the direct edge, and
+return through a second token, whose self-edge is undone on the way. This is a role-complete
+triangle loop through the root. A family of invertible edge maps factors through independent
+query and key gauges, that is, changes of coordinates, if and only if every such loop is the
+identity. It factors up to nonzero edge scalars if and only if every such loop is a scalar
+multiple of the identity. In that case the layer is scalar attention with signed
+coefficients. When the weights are a softmax, it is softmax attention with shifted logits
+exactly when the loop scalars are positive. Neither statement needs reciprocity or simple
+connectivity.
+
+More generally, transport these loops to the root. Up to independent gauges they determine
+the layer, and they themselves are determined up to one simultaneous conjugation. So the
+layer is a direct sum of real scalar attentions exactly when the transported root loops are
+simultaneously diagonalizable over the reals. Standard multi-head attention, whose head
+value widths sum to the model width, is such a direct sum as soon as one edge map is
+invertible. Three overlapping heads on four tokens already give a layer that does not split at all.
+
+The usual triangle loop gives each token a single fiber. It is not covariant under
+independent gauges, and it reads a single ordinary head as curved. A per-token context
+operator inserted on both sides of every edge is a vertex gauge and conjugates curvature.
+Inserted on the receiver side only, it creates single-fiber curvature from a flat family,
+while the role-complete loops stay flat. This makes it a control for curvature
+measurements. Finally, for every finite-dimensional inner-product space $V$, linear readouts
+of alternating pair features in both placements, on the first two slots and on the last two,
+reach exactly the trilinear functionals orthogonal to the totally symmetric tensors in
+$V\otimes V\otimes V$, and symmetric pair features exactly those orthogonal to the totally
+alternating ones.
+
+\esrule
+
+% =============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Ordinary attention~\cite{vaswani} compares the query of a receiver with the key of a
+source and gets one number for each receiver--source pair, in each head. This scalar logit
+controls how much the source contributes to the receiver, through a value projection that is
+the same for every pair. Operator-valued attention keeps the scalar selection and puts a
+linear map on every edge:
+\[
+  y_i=\sum_j\alpha_{ij}\,\Tp_{i\leftarrow j}w_j .
+\]
+The scalar $\alpha_{ij}$ selects the source. The operator $\Tp_{i\leftarrow j}$ takes
+the payload $w_j$, the vector that the source sends, from the source's coordinates into the
+receiver's, and then the messages are summed. Operators can be composed and inverted. So
+there are two ways from a token $k$ to a token $i$, along the direct edge or through a
+third token $j$, and they need not agree.
+
+Some families of operators do nothing that a change of coordinates could not do.
+Suppose that $\Tp_{i\leftarrow j}=C^Q_i(C^K_j)^{-1}$ for invertible maps attached to the
+tokens. Write each payload as $\tilde w_j=(C^K_j)^{-1}w_j$ and each output as
+$\tilde y_i=(C^Q_i)^{-1}y_i$. Then $\tilde y_i=\sum_j\alpha_{ij}\tilde w_j$, which is
+ordinary attention in other coordinates. We need two maps per token because an edge joins
+the \emph{key} side of its source to the \emph{query} side of its receiver, and each side
+has its own coordinates. The title asks for the converse: when is an operator family not of
+this form, even after moving a scalar between each weight and its edge map?
+
+To answer it, take a token $r$ that sends to every token, and carry a vector from $r$ to
+$i$ in both ways. The direct edge gives $\Tp_{i\leftarrow r}$. The way through $j$
+arrives on the query side of $j$, but it has to leave from the key side. The self-edge
+$\Gamma_j=\Tp_{j\leftarrow j}$ joins the two sides, so we go backwards along it and get
+$\Tp_{i\leftarrow j}\Gamma_j^{-1}\Tp_{j\leftarrow r}$. The way back along the direct edge
+closes the loop. We call it \emph{role-complete}, because it uses both roles of $j$. A
+mismatch between the two ways is \emph{curvature}.
+
+Below, a \emph{fiber} is a vector space attached to a token, $j$ is \emph{routed} to $i$
+when $i$ receives from $j$, and a \emph{gauge change} changes the coordinates of every fiber
+independently.
+
+\begin{introtheorem}{When operator-valued attention is scalar attention}{starflat}
+Give each token $t$ a query fiber $W^Q_t$ and a key fiber $W^K_t$, and read each
+edge map as $\Tp_{i\leftarrow j}:W^K_j\to W^Q_i$. Suppose every token is routed to
+itself, so that the role bridges $\Gamma_t=\Tp_{t\leftarrow t}$ exist, and some
+token $r$ is routed as a source to every token (under full causal self-attention,
+the first token). For invertible edge maps the following three conditions are
+equivalent. First, the role-complete loop
+$\Tp_{i\leftarrow j}\Gamma_j^{-1}\Tp_{j\leftarrow r}\Tp_{i\leftarrow r}^{-1}$ is
+the identity for every routed edge $j\to i$. Second, every routed role-complete
+triangle loop is the identity. Third, there are invertible maps $C^Q_i$, $C^K_j$
+with $\Tp_{i\leftarrow j}=C^Q_i(C^K_j)^{-1}$, which makes the layer ordinary scalar
+attention after the gauge changes $\tilde w_j=(C^K_j)^{-1}w_j$, $\tilde
+y_i=(C^Q_i)^{-1}y_i$. In the same way, every such loop is a scalar multiple of the
+identity if and only if $\Tp_{i\leftarrow j}=\mu_{ij}C^Q_i(C^K_j)^{-1}$ for nonzero
+scalars $\mu_{ij}$, which makes the layer scalar attention with coefficients
+$\alpha_{ij}\mu_{ij}$; the scalars can be taken positive exactly when every loop is
+a positive multiple of the identity. No reciprocity and no simple connectivity is
+assumed. \textup{(\Cref{thm:starflat,cor:starproj,cor:positive})}
+\end{introtheorem}
+
+Reciprocity would mean that the map from $i$ back to $j$ is the inverse of the map from
+$j$ to $i$, and simple connectivity that every closed path of edges can be filled in with
+triangles.
+
+A scalar can always move between a weight and its edge map, so the second half of the
+theorem, the one with scalars, answers the title. It is also the first step of a finer
+answer. In the gauges of Theorem~A every root edge and every role bridge becomes the
+identity, and every other edge map becomes a single operator on the key fiber of the
+root, its \emph{transported root loop}. Up to independent query and key gauges, a layer
+is exactly this family of operators up to one simultaneous conjugation, that is, one change
+of basis for all of them (\Cref{prop:normalform}). So we can read off what the layer is
+(\Cref{cor:classify}):
+\begin{itemize}[itemsep=1pt]
+\item If the loops are scalars, the layer is scalar attention.
+\item If they are simultaneously diagonalizable over $\mathbb R$, it is a direct sum of
+  real scalar attentions, one for each coordinate.
+\item If they have no common invariant subspace, it does not split into smaller layers at
+  all.
+\end{itemize}
+In standard multi-head attention the value widths of the heads add up to the model
+width. Such a layer is a direct sum of scalar attentions, one per head, as soon as one
+edge map is invertible (\Cref{prop:headwidth}). A multi-head layer with an invertible
+edge map exceeds that only when head maps overlap, that is, when their ranks add up to
+more than the model width. Three heads of full width on four tokens are enough for a
+layer with no splitting even over $\mathbb C$ (\Cref{ex:threehead}).
+
+The usual triangle loop has a single fiber at each token, so it leaves out the step
+through the self-edge, and it gets the simplest case wrong. Take a single head whose value
+map doubles every vector. The direct edge from $k$ to $i$ gives $2$, and the way through $j$
+gives $2\cdot2=4$. So this loop reports curvature, although the layer is ordinary
+attention. The role-complete loop undoes one doubling at $j$ and gets
+$2\cdot\tfrac12\cdot2=2$. In general, a single head with a constant invertible value map
+$M$ is the constant edge family $\Tp_{i\leftarrow j}=M$. Its single-fiber triangle
+curvature $\Tp_{i\leftarrow k}-\Tp_{i\leftarrow j}\Tp_{j\leftarrow k}=M-M^2$ vanishes
+only when $M=I$, while its role-complete loops are all the identity
+(\Cref{ex:ordinary}).
+
+This difference comes from the roles, not from reciprocity or simple connectivity. When
+every token is routed to itself and one root is routed to every token, the single-fiber
+criterion does not need these two hypotheses either. Invertible edge maps then have zero
+curvature on every routed triangle, those with repeated tokens included, if and only if
+$\Tp_{i\leftarrow j}=C_iC_j^{-1}$ on every routed edge (\Cref{sec:graph}). But that
+criterion recognizes only the families whose self-edges are the identity, and the
+role-complete one recognizes every removable family.
+
+The second result concerns an operator that lives at a single token. A mechanism may
+compute a context operator $G_i$ at each receiver, from the receiver and its
+attention-weighted context, and insert it into every edge. There are two ways to do
+this. Inserted on both sides, $G_i\Tp_{i\leftarrow j}G_j^{-1}$, it is a change of
+coordinates at the tokens, a \emph{vertex gauge}. It conjugates curvature, so it can
+neither create nor destroy it (\Cref{blem:vertexgauge}). Inserted on the receiver
+side only, $G_i\Tp_{i\leftarrow j}$, it creates single-fiber curvature on a flat family,
+that is, a family without curvature. The way through the \emph{intermediate} token $j$
+picks up an extra $G_j$, and this puts a factor $I-G_j$ into the curvature
+(\Cref{prop:leftonly}). Read with query and key roles, the same family is only a
+query-side gauge transform of the original. So its role-complete loops are those of the
+original conjugated by $G_i$, and they stay the identity on a flat family
+(\Cref{rem:leftonly}). A flat family with receiver-side context therefore tests a
+curvature measurement in both directions: the single-fiber statistic must report
+curvature, and the role-complete one must not.
+
+The third result is about what a pair feature can pass to a linear readout. A model that
+forms a degree-two feature from two of three token slots, and reads a scalar off that
+feature and the remaining slot linearly, can reach only some symmetry types of trilinear
+functional. For example, an alternating feature of $a$ and $b$ changes sign when $a$ and $b$
+are exchanged, so a linear readout of it changes sign too and cannot be a nonzero symmetric
+functional. Two placements of an alternating feature reach exactly the orthogonal complement
+of the totally symmetric tensors, and dually for symmetric features
+(\Cref{prop:linaccess}). This is the three-slot form of the fact that a quadratic form
+$x^{\top}Bx$ sees only the symmetric part of $B$, which bilinear MLPs use to symmetrize
+their weights~\cite{bilinearmlp}.
+
+These statements were first worked out for an attention layer on the Albert algebra
+\cite{FitchEdgeTransport}, the $27$-dimensional algebra of Hermitian $3\times3$ matrices
+over the octonions. There the edge operators are built from the equivariant pair
+channels of that algebra, and the context operator is built from the polar factorization
+of a receiver with its attention-weighted context \cite{FitchPairChannels}. The
+\emph{carrier} of a layer is the space in which its tokens live. None of the proofs uses the
+Albert carrier. We state everything for a general bundle of fibers over a token set, and
+the facts that do depend on the Albert algebra appear as labeled examples. Every
+identity was also checked by computation, and the general results are proved in Lean;
+\Cref{sec:verification} lists what is proved and what is not.
+
+\paragraph{Related work.}
+Lin et al.~\cite{connlap} show that single-head attention is a connection propagation
+step with constant transport. They show that multi-head attention is an edge-dependent
+connection walk, whose effective transport is an attention-gated mixture of head-wise
+value--output maps. \Cref{ex:ordinary,prop:headwidth,ex:multihead} place these cases
+against the criterion above. They also propose proxies for curvature or holonomy from the
+loop consistency of transports along short cycles \cite[Sec.~6.2]{connlap}, with one
+transport per oriented edge. The \emph{holonomy} of a closed loop is the map that we get by
+going once round it. \Cref{thm:starflat} says which loop such a proxy must use to be
+\emph{covariant} under independent query and key gauges, which means that a gauge change
+only conjugates the loop.
+
+Attention has also been read as a discrete connection that transports value vectors
+across tokens~\cite{curvedspacetime}, and holonomy around small loops in input space has
+been proposed as a gauge-invariant statistic of learned
+representations~\cite{repholonomy}. In the circuits decomposition of
+attention~\cite{elhage} the value--output map of a head is its OV circuit, the constant
+edge map of \Cref{ex:ordinary}. Bilinear MLPs~\cite{bilinearmlp} write a layer as a
+third-order tensor, symmetrize each output's interaction matrix, and read features from
+the weights by eigendecomposition. The end of \Cref{sec:sym3} gives the canonical form of
+the alternating part, which contributes when the two inputs differ.
+
+Rotary position embeddings~\cite{rope} and their learned
+generalizations~\cite{liere,comrope} rotate each query and each key by a matrix $R_t$
+attached to its own position. Read as a family of edge maps, $R_i^{-1}R_j$ factors
+through per-token maps and is flat. That does not make the rotations removable from a
+model. They act inside the score, which the theorems here neither transform nor
+restrict, and
+$e_1^{\top}R(\theta_i)^{\top}R(\theta_j)e_1=\cos(\theta_j-\theta_i)$ depends on relative
+position although the family is flat.
+
+The criterion is a synchronization statement: we look for one frame, a choice of
+coordinates, at each vertex of a graph, such that these frames explain the maps on all its
+edges. Gao, Brodzki and Mukherjee~\cite{gaosync} relate the synchronizability of an edge
+potential on a graph, that is, a group element on each edge, to the triviality of its
+holonomy. Here is the graph for our case. Put a vertex for each
+query fiber and a vertex for each key fiber, and an edge carrying
+$\Tp_{i\leftarrow j}$ for each routed pair $j\to i$. The root edges and the self-edges
+form a spanning tree of this bipartite graph. Every other edge closes one cycle, a
+fundamental cycle, and the role-complete loops through the root are the holonomies of
+these cycles. So \Cref{thm:starflat,prop:normalform} are two standard facts about a
+family of invertible maps on the edges of a graph, each edge traversable in either
+direction. The family is a gauge transform of the identity family exactly when those
+holonomies are trivial, and up to gauge it is determined by them up to one conjugation.
+A graph has no faces ($2$-cells) to fill, and we traverse its edges backward by inverting.
+So neither reciprocity nor simple connectivity enters.
+
+Many constructions equip graphs with vector spaces and transports: vector diffusion maps and
+the connection Laplacian~\cite{singerwu}, angular and $O(d)$
+synchronization~\cite{singersync,cheegerconn}, the vector bundle Laplacian of a
+graph~\cite{kenyon}, cellular sheaves and their Laplacians~\cite{hansenghrist}, and
+sheaf neural networks~\cite{hansengebhart,sheaf,barbero}. \Cref{prop:gaugereduction} is
+the discrete trivialization of a flat connection that underlies their global-section
+analyses. Gauge-equivariant convolution~\cite{gauge}, gauge-equivariant mesh
+CNNs~\cite{gaugemesh} and the gauge-equivariant transformer~\cite{gaugetransformer} use
+parallel transport along edges to compare features in different local frames.
+Group-equivariant attention~\cite{se3,lietransformer,gatr} builds attention from
+equivariant bases for a given group action.
+
+This paper adds the application of these facts to attention with separate query and key
+roles, and the classification of a layer by its transported root loops. It also adds the
+observation that standard multi-head attention with an invertible edge map is a direct sum
+of scalar attentions, and the distinction between a vertex gauge and a one-sided context
+factor.
+
+\paragraph{Roadmap.}
+The main theorem, the normal form and the classification are in \Cref{sec:roledouble},
+and \Cref{sec:discussion} discusses measurement in trained models.
+\Cref{sec:verification} says how the statements were checked, \Cref{sec:history} says how
+AI tools were used, and Appendix~\ref{app:provenance} describes how the results were
+reached.
+
+% =============================================================================
+\section{The setting}
+\label{sec:setting}
+
+Let $\mathcal T$ be a finite set of tokens. A \emph{routing} says who sends to whom. It
+is a set of ordered pairs of tokens, and we write $j\to i$ when $j$ is routed as a
+source to the receiver $i$. The routed triangles are the triples $(i,j,k)$ with $j\to
+i$, $k\to j$ and $k\to i$ all routed. Full causal self-attention routes $j\to i$ exactly
+when $j\le i$, the diagonal included. On three tokens this gives six routed edges and
+ten routed triangles, and only one of the triangles, $(3,2,1)$, has three different
+tokens.
+
+Each token $t$ carries two finite-dimensional real vector spaces: a \emph{query fiber}
+$W^Q_t$, in which it receives, and a \emph{key fiber} $W^K_t$, in which it sends. The
+names stand for the receiver and source roles of value transport. The two fibers need
+not be the spaces in which queries and keys are compared to compute scores. An
+operator-valued attention layer assigns to each routed edge a linear \emph{edge map}
+$\Tp_{i\leftarrow j}:W^K_j\to W^Q_i$, to each receiver a weight vector
+$\alpha_{i\cdot}$ over its sources, and to each source a payload $w_j\in W^K_j$. It
+returns
+\[
+  y_i=\sum_{j\to i}\alpha_{ij}\,\Tp_{i\leftarrow j}w_j\ \in W^Q_i .
+\]
+When $i$ is routed to itself, the self-edge $\Gamma_i=\Tp_{i\leftarrow i}:W^K_i\to
+W^Q_i$ is the \emph{role bridge} of $i$. How $\alpha$ is computed plays no role below:
+a statement holds for every choice of weights unless it names a condition on them.
+
+A \emph{gauge change} gives every fiber new coordinates. It is a choice of invertible
+maps $g^Q_t\in GL(W^Q_t)$ and $g^K_t\in GL(W^K_t)$, acting by $\Tp_{i\leftarrow j}\mapsto
+g^Q_i\Tp_{i\leftarrow j}(g^K_j)^{-1}$, $w_j\mapsto g^K_jw_j$ and $y_i\mapsto
+g^Q_iy_i$, and the layer computes the same thing in the new coordinates. The edge family
+is \emph{removable}, or \emph{flat}, when there are invertible maps $C^Q_i:W_0\to
+W^Q_i$ and $C^K_j:W_0\to W^K_j$ from one space $W_0$ with
+\[
+  \Tp_{i\leftarrow j}=C^Q_i(C^K_j)^{-1}\quad\text{on every routed edge},
+  \qquad\text{so that}\qquad
+  (C^Q_i)^{-1}y_i=\sum_{j\to i}\alpha_{ij}\,(C^K_j)^{-1}w_j .
+\]
+This is scalar attention on the payloads $(C^K_j)^{-1}w_j$ in the single space $W_0$.
+
+Removability is a property of the edge maps with the weights held fixed. But the layer
+does not determine how a term $\alpha_{ij}\Tp_{i\leftarrow j}$ splits into a weight and
+an edge map, because a nonzero scalar can move from one to the other. For example, two
+heads with scalar value maps $M_1=I$ and $M_2=2I$ give the edge maps $c_{ij}I$ with
+$c_{ij}=\alpha^1_{ij}+2\alpha^2_{ij}$. The layer is scalar attention with weights
+$c_{ij}$. But for generic weights on three or more causal tokens the edge maps are not of
+the form $C^Q_i(C^K_j)^{-1}$ (\emph{generic} means on an open dense set). On three causal
+tokens that form would need $c_{32}\,c_{21}=c_{22}\,c_{31}$. So we call the family
+\emph{projectively flat}, and the layer \emph{scalar attention after a gauge change},
+when
+\[
+  \Tp_{i\leftarrow j}=\mu_{ij}\,C^Q_i(C^K_j)^{-1}
+  \qquad\text{for nonzero scalars }\mu_{ij},
+\]
+since then $(C^Q_i)^{-1}y_i=\sum_j\alpha_{ij}\mu_{ij}\,(C^K_j)^{-1}w_j$.
+
+Over $\mathbb R$ some $\mu_{ij}$ can be negative, and the layer is then scalar mixing but
+not a softmax distribution. Now suppose that every $\mu_{ij}$ is positive and
+$\alpha_{i\cdot}=\softmax(\ell_{i\cdot})$. Divide the coefficients
+$\alpha_{ij}\mu_{ij}$ by their row sum $Z_i=\sum_j\alpha_{ij}\mu_{ij}$. The result is
+$\softmax(\ell_{i\cdot}+\log\mu_{i\cdot})$, so an edge scalar of $2$ adds
+$\log2\approx0.69$ to the logit of that edge. The factor $Z_i$ is absorbed into the
+receiver gauge, $C^Q_i\mapsto Z_iC^Q_i$, which is independent of the source gauges.
+\Cref{sec:roledouble} gives a test for each of these notions.
+
+The results concern a given family of value-transport operators and independent changes
+of coordinates at receivers and sources. The scorer that produces $\alpha$ is neither
+transformed nor restricted. The gauges that the theorems construct are built from the
+edge maps themselves, so they may depend on the input and on context. They need not be
+token-local functions, and the learned projections of the original model need not be able
+to express them. So removability here is an equivalence of operator families. It is not
+a claim of equal parameterization, equal cost, or equal expressivity of a whole model.
+
+The \emph{single-fiber reading} identifies the two roles: $W^Q_t=W^K_t=W_t$ and
+$g^Q_t=g^K_t$. Triangle curvature is usually written in this reading, and
+\Cref{sec:graph} treats it for comparison.
+
+\begin{example}[One ordinary head]\label{ex:ordinary}
+One head of ordinary attention with an invertible value--output map $M$ is the
+constant family $\Tp_{i\leftarrow j}=M$ on one space $W$. It factors as
+$C^Q_i(C^K_j)^{-1}$ with $C^Q_i=M$ and $C^K_j=I$, so it is removable. Now read it with
+one fiber per token and with every token routed to itself. Then it is not of the form
+$C_iC_j^{-1}$ unless $M=I$, since the self-edge would give $M=C_iC_i^{-1}=I$. Its
+single-fiber triangle curvature $M-M^2$ (\Cref{def:cochain}) also vanishes only when
+$M=I$.
+
+Several heads, $y_i=\sum_h\sum_j\alpha^h_{ij}M_hw_j$, give the effective edge map
+$E_{i\leftarrow j}=\sum_h\alpha^h_{ij}M_h$. This is an attention-gated mixture of the
+head maps \cite{connlap}, and \Cref{ex:multihead} places such mixtures in the
+classification of \Cref{sec:roledouble}.
+\end{example}
+
+\begin{example}[The Albert carrier]\label{ex:albert}
+In the layer of \cite{FitchEdgeTransport} every fiber is the $27$-dimensional
+Albert algebra $\J=H_3(\Oc)$, and each token carries a query state $q_t$ and a key
+state $\kappa_t$ in the cone of positive elements. The edge operator
+$B_{i\leftarrow j}$ is built from the receiver's query state and the source's key
+state through the equivariant pair channels of $\J$ \cite{FitchPairChannels}. For
+the Albert algebra and its automorphism group $F_4$
+see~\cite{springerveldkamp,mccrimmon}. Each receiver also carries a context
+operator $G_i$. It is an element of the structure group of $\J$, built from the polar
+factorization of $q_i$ with its attention-weighted context
+$K_i=\sum_j\alpha_{ij}\kappa_j$, and the layer uses
+$E_{i\leftarrow j}=G_iB_{i\leftarrow j}G_j^{-1}$.
+
+Every factor is invertible, and the self-edge $E_{i\leftarrow i}$ is the role bridge. So
+\Cref{thm:starflat} applies to that layer with the first token as root under a causal
+mask. The examples below marked as Albert examples refer to this layer; the theorems do
+not.
+\end{example}
+
+% =============================================================================
+\section{The role-complete loop}
+\label{sec:roledouble}
+
+The role-complete loop compares the two ways from a token $k$ to a token $i$: along the
+direct edge, and through a third token $j$. FIG.~1 draws the loop, and
+\Cref{def:roledouble} writes it down. Follow the four numbers in the figure. The usual
+triangle loop leaves out step 3, which goes from the query side of $j$ to its key side,
+backwards along the self-edge.
+
+\begin{figure}[!tb]
+\begin{schemfigure}
+\begin{tikzpicture}[
+  every node/.style={font=\footnotesize, text=figInk},
+  qn/.style={circle, draw=figInk, fill=figInk, line width=0.6pt,
+             minimum size=2.2mm, inner sep=0pt},
+  kn/.style={circle, draw=figInk, fill=white, line width=0.8pt,
+             minimum size=2.2mm, inner sep=0pt},
+  ed/.style={-{Latex[length=2mm]}, line width=0.7pt, figInk},
+  bd/.style={-{Latex[length=2mm]}, line width=0.9pt, figAmber},
+  fb/.style={-{Latex[length=2mm]}, line width=0.8pt, figGrey},
+  st/.style={circle, draw=figAmber, fill=white, line width=0.6pt,
+             inner sep=0.6pt, font=\scriptsize\bfseries, text=figAmber}]
+  \node[qn, label={left:$W^Q_i$}] (Qi) at (-0.55,2.75) {};
+  \node[kn, label={right:$W^K_i$}] (Ki) at (0.55,2.75) {};
+  \node[qn, label={left:$W^Q_j$}] (Qj) at (-3.3,0) {};
+  \node[kn, label={[xshift=1pt]right:$W^K_j$}] (Kj) at (-2.2,0) {};
+  \node[qn, label={[xshift=-1pt]left:$W^Q_k$}] (Qk) at (2.2,0) {};
+  \node[kn, label={right:$W^K_k$}] (Kk) at (3.3,0) {};
+  \node[text=figGrey] at (0,3.95) {token $i$};
+  \node[text=figGrey, anchor=east] at (-4.1,0) {token $j$};
+  \node[text=figGrey, anchor=west] at (4.1,0) {token $k$};
+  \draw[ed] (Kj) -- node[left, xshift=-3pt, yshift=4pt]{$\Tp_{i\leftarrow j}$} (Qi);
+  \draw[ed] (Kk) -- node[right, xshift=3pt, yshift=4pt]{$\Tp_{i\leftarrow k}$} (Qi);
+  \draw[ed] (Kk) to[bend left=32] node[below]{$\Tp_{j\leftarrow k}$} (Qj);
+  \draw[bd] (Kj) to[bend left=80] node[below, yshift=-1pt]{$\Gamma_j$} (Qj);
+  \draw[fb] (Ki) to[bend right=75] (Qi);
+  \draw[fb] (Kk) to[bend left=75] (Qk);
+  % traversal order of the loop, starting and ending at W^Q_i
+  \node[st] at (1.25,1.15) {1};
+  \node[st] at (0,-0.55) {2};
+  \node[st] at (-3.65,-0.55) {3};
+  \node[st] at (-1.05,1.15) {4};
+\end{tikzpicture}
+\end{schemfigure}%
+\eshostcap{FIG.\ 1}%
+{The role-complete loop of \Cref{def:roledouble} at the triangle $(i,j,k)$. Each token
+carries a query fiber (filled) and a key fiber (open), and every edge map runs from a
+key fiber to a query fiber. The self-edges are the role bridges $\Gamma_t$ (grey, and
+amber at the intermediate token). Read the loop
+$H^{QK}_{ijk}=\Tp_{i\leftarrow j}\Gamma_j^{-1}\Tp_{j\leftarrow k}
+\Tp_{i\leftarrow k}^{-1}$ from right to left, and follow the numbers. It starts at
+$W^Q_i$ and runs \emph{against} the arrow of the direct edge to $W^K_k$ (step 1,
+$\Tp_{i\leftarrow k}^{-1}$). Then it goes along $\Tp_{j\leftarrow k}$ to $W^Q_j$ (step 2),
+against the bridge to $W^K_j$ (step 3, $\Gamma_j^{-1}$), and along
+$\Tp_{i\leftarrow j}$ back to $W^Q_i$ (step 4). If we drop step 3, we identify $W^Q_j$
+with $W^K_j$. The result is the single-fiber loop, which is not covariant under
+independent query and key gauges (\Cref{blem:roledouble}).}
+\end{figure}
+
+\begin{definition}\label{def:roledouble}
+For a routed triangle $(i,j,k)$ with $j$ routed to itself and
+$\Tp_{i\leftarrow k}$, $\Gamma_j$ invertible, the \emph{role-complete loop} is
+\[
+  H^{QK}_{ijk}
+   =\Tp_{i\leftarrow j}\,\Gamma_j^{-1}\,\Tp_{j\leftarrow k}\,
+    \Tp_{i\leftarrow k}^{-1}\ \in\ \End(W^Q_i).
+\]
+\end{definition}
+
+If both ways agree, the loop is the identity. A gauge change does not affect this: it only
+conjugates the loop, by the new coordinates at $i$. We say that the loop is gauge
+\emph{covariant}.
+
+\begin{lemma}[The role-complete loop is gauge covariant]\label{blem:roledouble}
+Under a gauge change $(g^Q,g^K)$, which maps $\Gamma_t$ to
+$g^Q_t\Gamma_t(g^K_t)^{-1}$,
+\[
+  H^{QK}_{ijk}\longmapsto g^Q_i\,H^{QK}_{ijk}\,(g^Q_i)^{-1}.
+\]
+The single-fiber loop $\Tp_{i\leftarrow j}\Tp_{j\leftarrow k}\Tp_{i\leftarrow
+k}^{-1}$ is covariant under gauge changes with $g^Q_j=g^K_j$, and not in general
+under others.
+\end{lemma}
+
+\begin{proof}
+Substitute the new edge maps:
+\[
+  g^Q_i\Tp_{i\leftarrow j}(g^K_j)^{-1}\cdot
+  g^K_j\Gamma_j^{-1}(g^Q_j)^{-1}\cdot
+  g^Q_j\Tp_{j\leftarrow k}(g^K_k)^{-1}\cdot
+  g^K_k\Tp_{i\leftarrow k}^{-1}(g^Q_i)^{-1}
+  =g^Q_iH^{QK}_{ijk}(g^Q_i)^{-1}.
+\]
+Without the factor $\Gamma_j^{-1}$ the product has $(g^K_j)^{-1}g^Q_j$ in the middle,
+and this does not cancel in general (\Cref{sec:verification} records an instance).
+\end{proof}
+
+So the gauge-invariant content of one role-complete loop is its conjugacy class. The same
+holds for a Wilson loop in lattice gauge theory~\cite{wilson}. In particular, a loop that
+is the identity, or a scalar, stays so in all coordinates.
+
+The next theorem is the test of the introduction. It is enough to test the loops through
+one root. If these are all the identity, the edge maps themselves give coordinates in which
+every edge map is the identity.
+
+\begin{theorem}{Role-complete flatness is removability}{starflat}
+Let $\{\Tp_{i\leftarrow j}\}$ be invertible edge maps on a routed token set in
+which every token is routed to itself, and suppose some token $r$ is routed as a
+source to every token. Then the following are equivalent.
+\begin{enumerate}
+\item $H^{QK}_{ijr}=I$ for every routed edge $j\to i$.
+\item There are invertible maps $C^Q_i:W^K_r\to W^Q_i$ and
+  $C^K_j:W^K_r\to W^K_j$ with $\Tp_{i\leftarrow j}=C^Q_i\,(C^K_j)^{-1}$ for every
+  routed edge; they may be taken to be
+  \[
+    C^Q_i=\Tp_{i\leftarrow r},
+    \qquad
+    C^K_j=\Gamma_j^{-1}\,\Tp_{j\leftarrow r}.
+  \]
+\item $H^{QK}_{ijk}=I$ for every routed triangle.
+\end{enumerate}
+The layer is then scalar attention in the single space $W^K_r$:
+$(C^Q_i)^{-1}y_i=\sum_j\alpha_{ij}(C^K_j)^{-1}w_j$.
+\end{theorem}
+
+\begin{proof}
+(1)$\Rightarrow$(2). Let $j\to i$ be a routed edge. Then the triangle $(i,j,r)$ is
+routed. Multiply $H^{QK}_{ijr}=I$ on the right by
+$\Tp_{i\leftarrow r}\Tp_{j\leftarrow r}^{-1}\Gamma_j$. This gives
+$\Tp_{i\leftarrow j}=\Tp_{i\leftarrow r}\Tp_{j\leftarrow r}^{-1}\Gamma_j
+=C^Q_i(C^K_j)^{-1}$.
+(2)$\Rightarrow$(3). Since $\Gamma_j=C^Q_j(C^K_j)^{-1}$,
+\[
+  H^{QK}_{ijk}=C^Q_i(C^K_j)^{-1}\cdot C^K_j(C^Q_j)^{-1}\cdot
+   C^Q_j(C^K_k)^{-1}\cdot C^K_k(C^Q_i)^{-1}=I .
+\]
+(3)$\Rightarrow$(1) is the case $k=r$.
+\end{proof}
+
+\Cref{thm:starflat} decides removability with the weights held fixed. The projective form
+of the same test decides whether the layer is scalar attention for \emph{some} split of
+its terms into weights and edge maps, when no weight on a routed edge is zero. A zero weight
+removes its term from the layer, whatever the edge map is.
+
+\begin{corollary}[Scalar loops are scalar attention]\label{cor:starproj}
+Under the hypotheses of \Cref{thm:starflat}, with nonzero fibers, the following
+are equivalent.
+\begin{enumerate}
+\item $H^{QK}_{ijr}$ is a scalar multiple of the identity for every routed edge
+  $j\to i$.
+\item There are invertible maps $C^Q_i:W^K_r\to W^Q_i$, $C^K_j:W^K_r\to W^K_j$ and
+  nonzero scalars $\mu_{ij}$ with
+  $\Tp_{i\leftarrow j}=\mu_{ij}\,C^Q_i(C^K_j)^{-1}$ for every routed edge.
+\item $H^{QK}_{ijk}$ is a scalar multiple of the identity for every routed
+  triangle.
+\end{enumerate}
+The layer is then scalar attention with coefficients $\alpha_{ij}\mu_{ij}$:
+$(C^Q_i)^{-1}y_i=\sum_j\alpha_{ij}\mu_{ij}\,(C^K_j)^{-1}w_j$.
+\end{corollary}
+
+\begin{proof}
+A loop is invertible, so a scalar loop is a nonzero scalar.
+(1)$\Rightarrow$(2). If $H^{QK}_{ijr}=\mu_{ij}I$, the rearrangement in the proof
+of \Cref{thm:starflat} gives $\Tp_{i\leftarrow j}=\mu_{ij}C^Q_i(C^K_j)^{-1}$ with
+the same $C^Q_i$ and $C^K_j$.
+(2)$\Rightarrow$(3). The product in the proof of \Cref{thm:starflat} now carries
+the scalars: $H^{QK}_{ijk}=\mu_{ij}\mu_{jj}^{-1}\mu_{jk}\mu_{ik}^{-1}I$.
+(3)$\Rightarrow$(1) is the case $k=r$.
+\end{proof}
+
+\begin{corollary}[Positive loops are softmax attention]\label{cor:positive}
+Under the same hypotheses, every $H^{QK}_{ijr}$ is a positive multiple of the
+identity if and only if the factorization of \Cref{cor:starproj} exists with every
+$\mu_{ij}>0$. When the weights are a softmax of logits $\ell_{ij}$, the layer is
+then softmax attention with logits $\ell_{ij}+\log\mu_{ij}$, after the receiver
+gauge absorbs the row sums as in \Cref{sec:setting}.
+\end{corollary}
+
+\begin{proof}
+If $H^{QK}_{ijr}=\mu_{ij}I$ with $\mu_{ij}>0$, the proof of \Cref{cor:starproj}
+uses these $\mu_{ij}$. Conversely, a factorization with positive scalars gives the
+loops $\mu_{ij}\mu_{jr}\mu_{jj}^{-1}\mu_{ir}^{-1}I$, and these are positive.
+\end{proof}
+
+Conjugation does not change a scalar, so the sign of a scalar loop is gauge invariant, and
+a negative loop rules out positive scalars for every choice of gauges. For example, take
+three causal tokens with every edge map $I$ except $\Tp_{3\leftarrow2}=-I$. The loop
+$H^{QK}_{321}=-I$ is scalar, and the layer is scalar mixing with a negative coefficient,
+but no gauge makes it softmax attention with shifted logits.
+
+When the loops are not scalars, they still say exactly what the layer is. To compare loops
+at different receivers, we carry them all to one place, the key fiber of the root.
+
+\begin{plainprop}[Normal form]\label{prop:normalform}
+Under the hypotheses of \Cref{thm:starflat}, let $C^Q_i=\Tp_{i\leftarrow r}$ and
+$C^K_j=\Gamma_j^{-1}\Tp_{j\leftarrow r}$, and define the \emph{transported root
+loop}
+\[
+  \Hh_{ij}=(C^Q_i)^{-1}H^{QK}_{ijr}\,C^Q_i\ \in\ \End(W^K_r)
+\]
+for every routed edge $j\to i$.
+\begin{enumerate}
+\item $(C^Q_i)^{-1}\Tp_{i\leftarrow j}C^K_j=\Hh_{ij}$. In particular every root
+  edge and every role bridge becomes the identity: $\Hh_{ir}=\Hh_{ii}=I$.
+\item A gauge change $(g^Q,g^K)$ replaces every $\Hh_{ij}$ by
+  $g^K_r\Hh_{ij}(g^K_r)^{-1}$, one simultaneous conjugation.
+\item Two edge families on the same routing are gauge transforms of each other if
+  and only if their transported root loops are simultaneously conjugate: $\Hh'_{ij}
+  =g\Hh_{ij}g^{-1}$ for one invertible $g$ and every routed edge.
+\end{enumerate}
+\end{plainprop}
+
+\begin{proof}
+(1) $(C^Q_i)^{-1}\Tp_{i\leftarrow j}C^K_j=\Tp_{i\leftarrow r}^{-1}\Tp_{i\leftarrow
+j}\Gamma_j^{-1}\Tp_{j\leftarrow r}=\Tp_{i\leftarrow r}^{-1}H^{QK}_{ijr}\Tp_{i\leftarrow
+r}$. For $j=r$ this is $\Tp_{i\leftarrow r}^{-1}\Tp_{i\leftarrow
+r}\Gamma_r^{-1}\Gamma_r=I$, and for $j=i$ it is $\Tp_{i\leftarrow
+r}^{-1}\Gamma_i\Gamma_i^{-1}\Tp_{i\leftarrow r}=I$.
+(2) The gauge change replaces $C^Q_i$ by $g^Q_iC^Q_i(g^K_r)^{-1}$ and $C^K_j$ by
+$g^K_jC^K_j(g^K_r)^{-1}$. Substitute these into (1).
+(3) One direction is (2). Conversely, let $\Hh'_{ij}=g\Hh_{ij}g^{-1}$, and put
+$g^Q_i=C'^Q_ig(C^Q_i)^{-1}$ and $g^K_j=C'^K_jg(C^K_j)^{-1}$. By (1),
+$g^Q_i\Tp_{i\leftarrow j}(g^K_j)^{-1}=C'^Q_ig\Hh_{ij}g^{-1}(C'^K_j)^{-1}
+=C'^Q_i\Hh'_{ij}(C'^K_j)^{-1}=\Tp'_{i\leftarrow j}$.
+\end{proof}
+
+So in the gauge of \Cref{prop:normalform} the layer reads
+$\tilde y_i=\sum_j\alpha_{ij}\Hh_{ij}\tilde w_j$ in the single space $W^K_r$, with
+$\Hh_{ij}=I$ on root edges and self-edges. Three causal tokens, with the first as root,
+have only one other edge, $2\to3$. There the layer is
+\[
+  \tilde y_1=\alpha_{11}\tilde w_1,\qquad
+  \tilde y_2=\alpha_{21}\tilde w_1+\alpha_{22}\tilde w_2,\qquad
+  \tilde y_3=\alpha_{31}\tilde w_1+\alpha_{32}\Hh_{32}\tilde w_2+\alpha_{33}\tilde w_3 ,
+\]
+and all that is left of the six edge maps is the one operator $\Hh_{32}$. In general, up
+to independent query and key gauges, a layer is its family of transported root loops up
+to simultaneous conjugation. \Cref{cor:starproj} is the case in which every $\Hh_{ij}$
+is a scalar.
+
+We say the layer is a \emph{direct sum of layers} on a decomposition
+$U=U_1\oplus\dots\oplus U_m$ of a single space $U$ if after some gauge change every
+fiber is $U$ and every edge map preserves each $U_a$. It is a \emph{direct sum of
+real scalar attentions} if this holds with every $U_a$ a line. Then in a common
+basis every edge map is diagonal, and each coordinate carries a scalar attention
+with its own coefficients.
+
+The normal form also counts parameters. Let there be $n$ tokens, fibers of dimension $d$
+and $E\ge2n+1$ routed edges. The $n$ root edges and $n$ self-edges share the edge
+$r\to r$. So $E-2n+1\ge2$ edges are neither, and their transported loops can be any
+invertible operators. Only the scalars commute with both of two generic operators, so
+simultaneous conjugation has generic orbits of dimension $d^2-1$. With the weights
+fixed, the generic layer therefore has $(E-2n+1)d^2-(d^2-1)=(E-2n)d^2+1$ parameters that
+no gauge change removes: this is the codimension of its gauge orbit. For example, four
+causal tokens have $E=10$. With $d=2$ the edge maps have $40$ entries, and $9$ parameters
+remain.
+
+The next corollary reads off from the loops how a layer splits. A subspace is
+\emph{invariant} under an operator if the operator maps it into itself.
+
+\begin{corollary}[Classification by transported loops]\label{cor:classify}
+Under the hypotheses of \Cref{thm:starflat}:
+\begin{enumerate}
+\item the layer is a direct sum of layers on $U_1\oplus\dots\oplus U_m$ if and only
+  if $W^K_r$ has a decomposition $W^K_r=U'_1\oplus\dots\oplus U'_m$, with $\dim
+  U'_a=\dim U_a$, in which every $U'_a$ is invariant under every $\Hh_{ij}$;
+\item in particular it is a direct sum of real scalar attentions if and only if
+  the $\Hh_{ij}$ are simultaneously diagonalizable over $\mathbb R$, and after
+  complexifying the fibers, a direct sum of complex scalar attentions if and only if
+  they are simultaneously diagonalizable over $\mathbb C$;
+\item if the $\Hh_{ij}$ have no common invariant subspace other than $0$ and
+  $W^K_r$, the layer is not a direct sum of two nonzero layers.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+If the $U'_a$ are invariant, the normal form of \Cref{prop:normalform} preserves
+each of them. Conversely, suppose that after a gauge change every edge map, on a
+single space $U$, preserves each $U_a$. The transported root loops of the gauged family
+are products of these maps and their inverses, so they preserve each $U_a$ too. By
+\Cref{prop:normalform}(2) those loops are $g\Hh_{ij}g^{-1}$ for one $g$. So the
+spaces $U'_a=g^{-1}U_a$ are invariant under the $\Hh_{ij}$. Parts (2) and (3) are
+special cases.
+\end{proof}
+
+For two $2\times2$ matrices the test in (3) is a determinant. Suppose that $A$ and $B$
+share an eigenvector, $Av=av$ and $Bv=bv$ with $v\ne0$. Then $(AB-BA)v=0$, so
+$\det(AB-BA)=0$. In other words, if the commutator of two $2\times2$ transported loops has nonzero
+determinant, the loops have no common eigenvector even over $\mathbb C$, and on a
+two-dimensional fiber the layer then does not split at all. The condition in (3) is
+sufficient and not necessary. A single loop
+$\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ preserves a line, but that
+line has no invariant complement, so the layer does not split either.
+
+The standard parameterization of multi-head attention does not reach that case when one of the
+edge maps is invertible, because its heads then fill separate blocks of coordinates.
+
+\begin{plainprop}[Heads that fill the model width]\label{prop:headwidth}
+Let $W$ have dimension $d$, and let head $h$ have weights $\alpha^h_{ij}$ and a
+value--output map $M_h=O_hP_h$ with $P_h:W\to\mathbb R^{d_h}$ and
+$O_h:\mathbb R^{d_h}\to W$, where $d_1+\dots+d_N=d$, as when $N$ heads of value
+width $d/N$ are concatenated and projected back to the model width~\cite{vaswani}.
+Then $E_{i\leftarrow j}=\sum_h\alpha^h_{ij}M_h=O\,D_{ij}\,P$ with $O=[O_1\cdots
+O_N]$ and $P$ the stacked $P_h$, both square, and
+$D_{ij}=\operatorname{diag}(\alpha^1_{ij}I_{d_1},\dots,\alpha^N_{ij}I_{d_N})$. If
+$O$ and $P$ are invertible, which holds as soon as one edge map is invertible, the
+gauge $C^Q_i=O$, $C^K_j=P^{-1}$ turns every edge map into $D_{ij}$: the layer is a
+direct sum of $N$ scalar attentions, the $h$-th on $\mathbb R^{d_h}$ with the
+weights of head $h$. When the edge maps are invertible and the weights positive,
+$P\Hh_{ij}P^{-1}$ is diagonal with the positive entries
+$\alpha^h_{ij}\alpha^h_{jr}/(\alpha^h_{jj}\alpha^h_{ir})$, so the transported root
+loops are simultaneously diagonalizable with positive eigenvalues.
+\end{plainprop}
+
+\begin{proof}
+The factorization is the block form of $\sum_hO_h\alpha^h_{ij}P_h$. In the stated
+gauge, $(C^Q_i)^{-1}E_{i\leftarrow j}C^K_j=O^{-1}OD_{ij}PP^{-1}=D_{ij}$. By
+\Cref{prop:normalform}(1), the transported root loops of the diagonal family $D$ are
+$D_{ir}^{-1}D_{ij}D_{jj}^{-1}D_{jr}$. By \Cref{prop:normalform}(2), applied to the gauge
+change with $g^K_r=P$, they equal $P\Hh_{ij}P^{-1}$.
+\end{proof}
+
+\Cref{prop:headwidth} restates how multi-head attention is defined, and we use it in the
+converse direction. A layer whose effective edge maps are invertible needs
+$\sum_h\operatorname{rank}M_h\ge d$, and it can be more than a direct sum of scalar
+attentions only when the head maps overlap, $\sum_h\operatorname{rank}M_h>d$.
+
+When the edge maps are invertible and the fiber has dimension at least two, loops with no
+common invariant subspace over $\mathbb C$ need at least three heads and at least four
+causal tokens. With two heads, every edge map lies in $\operatorname{span}(M_1,M_2)$. Let
+$E=aM_1+bM_2$ be one of them, with $b\ne0$ after exchanging the heads if necessary, and put
+$A=E^{-1}M_1$. Then
+$E^{-1}M_2=b^{-1}(I-aA)$, so the constant query gauge $C^Q_i=E$ moves every edge map into
+$\operatorname{span}(I,A)$. The transported loops are then polynomials in $A$, since the
+inverse of an invertible matrix is a polynomial in it. So they commute and share an
+eigenvector over $\mathbb C$.
+
+Three causal tokens are not enough either, however many heads there are. With the first
+token as root, the only routed edge that is neither a root edge nor a self-edge is
+$2\to3$, and a single operator always
+has a complex eigenvector.
+
+In both cases the layer is a direct sum of complex scalar attentions when $A$,
+respectively the single loop, is diagonalizable over $\mathbb C$, which holds for generic
+full-width head maps. Without that it need not split. For example, take three tokens, a
+uniform head with $M_1=I$, and a previous-token head (the first token attending to itself)
+with $M_2=N=\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)$. The six edge maps
+are invertible, and the loop on $2\to3$ is
+$(\tfrac13I+N)\cdot2\cdot(\tfrac12I+N)\cdot3=I+5N$, which has an invariant line and no
+invariant complement. Three heads on four tokens can leave no common invariant subspace
+at all (\Cref{ex:threehead}).
+
+\begin{example}[Multi-head mixtures]\label{ex:multihead}
+Both layers have three causal tokens, with the first token as root.
+
+\emph{Heads of rank one.} On $\mathbb R^2$ take $M_1=\operatorname{diag}(1,0)$
+with uniform weights and $M_2=\operatorname{diag}(0,1)$ with weights
+$(\tfrac34,\tfrac14)$ at token $2$ and $(\tfrac16,\tfrac23,\tfrac16)$ at token $3$.
+The head widths fill $\mathbb R^2$, and the loop on $2\to3$ is
+$\operatorname{diag}(1,12)$. This is not one scalar attention, but a direct sum of two, as
+\Cref{prop:headwidth} requires.
+
+\emph{Two heads of full width}\label{ex:twohead} on a two-dimensional fiber. Take a
+uniform head with $M_1=I$, and a previous-token head (the first
+token attending to itself) with $M_2=\Omega=\left(\begin{smallmatrix}0&-1\\1&0
+\end{smallmatrix}\right)$, the rotation by a right angle. Then
+\[
+  \begin{gathered}
+  E_{1\leftarrow1}=I+\Omega,\qquad
+  E_{2\leftarrow1}=\tfrac12I+\Omega,\qquad
+  E_{2\leftarrow2}=\tfrac12I,\\
+  E_{3\leftarrow1}=\tfrac13I,\qquad
+  E_{3\leftarrow2}=\tfrac13I+\Omega,\qquad
+  E_{3\leftarrow3}=\tfrac13I,
+  \end{gathered}
+\]
+and the loop on $2\to3$ is
+$E_{3\leftarrow2}E_{2\leftarrow2}^{-1}E_{2\leftarrow1}E_{3\leftarrow1}^{-1}
+=-5I+5\Omega$. It is not a scalar, so by \Cref{cor:starproj} the layer is not
+scalar attention for any weights and gauges. But every edge map lies in
+$\operatorname{span}(I,\Omega)\cong\mathbb C$, where $\Omega$ plays the part of $i$. So
+the layer is complex scalar attention on $\mathbb C\cong\mathbb R^2$ with the complex
+loop $-5+5i$. It is not a direct sum of real scalar attentions, since $\Omega$ has no real
+eigenvector. Not being a scalar is an open condition, so all of this persists for
+weights near these, and does not rest on the hard zeros of the previous-token head.
+\end{example}
+
+\begin{example}[Three heads on four tokens]\label{ex:threehead}
+Take the two heads of full width above and add a first-token head, every token attending
+only to token $1$, with $\Delta=\operatorname{diag}(1,2)$. Take four causal tokens. The ten
+edge maps are $E_{i\leftarrow j}=\tfrac1i\,I+\Omega+\Delta$ when $i=j=1$, and otherwise
+$\tfrac1i\,I$ plus $\Omega$ if $j=i-1$ plus $\Delta$ if $j=1$, and all ten are
+invertible. Three edges are neither root edges nor self-edges, and their transported root
+loops are
+\[
+  \Hh_{32}=\begin{pmatrix}-\frac34&-\frac{17}4\\[2pt]\frac{11}7&-\frac17\end{pmatrix},
+  \qquad
+  \Hh_{42}=\begin{pmatrix}\frac35&-\frac25\\[2pt]\frac29&\frac59\end{pmatrix},
+  \qquad
+  \Hh_{43}=\begin{pmatrix}\frac45&-\frac{28}5\\[2pt]\frac{16}9&\frac79\end{pmatrix},
+\]
+and the determinants of their pairwise commutators are
+\[
+  \det[\Hh_{32},\Hh_{42}]=-\tfrac{74689}{396900},\qquad
+  \det[\Hh_{32},\Hh_{43}]=-\tfrac{308587}{56700},\qquad
+  \det[\Hh_{42},\Hh_{43}]=-\tfrac{68}{225}.
+\]
+No two of them share an eigenvector even over $\mathbb C$. So by \Cref{cor:classify} this
+layer is not a direct sum of real or complex scalar attentions, nor of any two smaller
+layers, in any query and key gauge, and the same holds for nearby weights.
+\end{example}
+
+\begin{remark}\label{rem:starroot}
+Under full causal self-attention the first token is routed to every receiver and
+every token to itself, so the first token can serve as the root. In trained
+language models the first token also tends to receive large attention
+weight~\cite{attnsink}, but \Cref{thm:starflat} uses only its routing. The notions
+classified in \Cref{cor:classify} are defined without reference to a root. So its
+conclusions do not depend on which root is used, although the transported loops
+themselves do.
+\end{remark}
+
+\subsection{The loop at leading order}
+\label{sec:leading}
+
+The criterion is exact, but it says nothing about size. When the edge maps are close to
+the identity, the role-complete loop has a leading term that we can write down. In a
+measurement this is the part one should expect to see first.
+
+The picture is a rectangle. Let the fibers have dimension one, and let a receiver with
+query encoding $x$ and a source with key encoding $y$ have the edge map
+$e^{\varepsilon^2xy}$. The loop multiplies two such numbers and divides by two others. So its
+logarithm adds up $\varepsilon^2xy$ over the four corners of a rectangle, with alternating
+signs:
+\[
+  \varepsilon^2(x_iy_j-x_jy_j+x_jy_k-x_iy_k)=\varepsilon^2(x_i-x_j)(y_j-y_k),
+\]
+which is $\varepsilon^2$ times the signed area. A term that depends on $x$ alone or on $y$
+alone cancels. The proposition says the same for operators, up to terms of order
+$\varepsilon^4$.
+
+\begin{plainprop}[Leading role-complete curvature]\label{prop:roleleading}
+Let $X$ and $Y$ be real vector spaces of query and key encodings and $W$ a
+finite-dimensional real vector space. Suppose that $\Tp_{i\leftarrow
+j}=\Tp_\varepsilon(x_i,y_j)$ and $\Gamma_j=\Tp_\varepsilon(x_j,y_j)$ for encodings
+$x_t\in X$, $y_t\in Y$ and a family $\Tp_\varepsilon(x,y)\in GL(W)$ with
+\[
+  \log\Tp_\varepsilon(x,y)=\varepsilon^2\big(b(x,y)+p^Q(x)+p^K(y)\big)+O(\varepsilon^4),
+\]
+where $b:X\times Y\to\mathfrak{gl}(W)$ is bilinear and $p^Q$, $p^K$ are arbitrary. Then
+\[
+  \log H^{QK}_{ijk}
+   =\varepsilon^2\,b\big(x_i-x_j,\;y_j-y_k\big)+O(\varepsilon^4).
+\]
+Equivalently, with $\Theta_{ijk}=(x_i-x_j)\otimes(y_j-y_k)\in X\otimes Y$ and
+$\hat b:X\otimes Y\to\mathfrak{gl}(W)$ the linear map induced by $b$,
+$\log H^{QK}_{ijk}=\varepsilon^2\,\hat b(\Theta_{ijk})+O(\varepsilon^4)$, and every
+component of $\Theta_{ijk}$ in $\ker\hat b$ is invisible at this order.
+\end{plainprop}
+
+\begin{proof}
+Each of the four logarithms is $O(\varepsilon^2)$. The
+Baker--Campbell--Hausdorff formula~\cite{hall} writes the logarithm of a product as the
+sum of the logarithms plus iterated commutators, and here every commutator is
+$O(\varepsilon^4)$. So to that order $\log H^{QK}_{ijk}/\varepsilon^2$ is
+\[
+  f(x_i,y_j)-f(x_j,y_j)+f(x_j,y_k)-f(x_i,y_k),\qquad f=b+p^Q+p^K .
+\]
+The terms in $p^Q$ and $p^K$ cancel in pairs, and bilinearity turns the terms in $b$
+into $b(x_i-x_j,y_j-y_k)$.
+\end{proof}
+
+Only the absence of terms of order $\varepsilon$ and $\varepsilon^3$ in
+$\log\Tp_\varepsilon$ matters. The order-$\varepsilon^2$ term may contain anything
+that depends on the query or the key alone. For the projective question of
+\Cref{cor:starproj}, a leading term that is a multiple of the identity is also
+invisible. What the leading order can detect there is $\hat b(\Theta_{ijk})$ modulo
+$\mathbb RI$, and the leading invisible space is $\hat b^{-1}(\mathbb RI)=\ker
+(\Pi_0\circ\hat b)$. Here $\Pi_0(Z)=Z-\tfrac1{\dim W}\tr(Z)\,I$ subtracts the scalar
+part of $Z$.
+
+\begin{example}[The Albert carrier: the leading curvature sees one channel]%
+\label{ex:albertleading}
+Take the compact polar factor $\Tp_\varepsilon(x,y)=\Uc(\exp_{\J}\varepsilon x,
+\exp_{\J}\varepsilon y)$ on the traceless Albert module $X=Y=V\cong\Rss$. The
+second-order expansion of the polar factor in \cite{FitchPairChannels} gives
+$b(u,v)=\tfrac12[L_u,L_v]$, with $L_u$ the multiplication operator of $u$. This $b$ is
+antisymmetric, so $\hat b$ factors through $\Lambda^2V$. With $\Theta_{ijk}$
+read as the wedge $(x_i-x_j)\wedge(y_j-y_k)$,
+\[
+  \log H^{QK}_{ijk}
+   =\tfrac12\varepsilon^2\,\beta(\Theta_{ijk})+O(\varepsilon^4),
+  \qquad \beta(u\wedge v)=[L_u,L_v].
+\]
+On that carrier $\Lambda^2V=\Rfz\oplus\Rst$ under $F_4$, and $\beta$ is an
+isomorphism on the $\Rfz$ and zero on the $\Rst$ \cite{FitchPairChannels}. So the
+leading compact triangle curvature sees exactly the $\Rfz$ component of
+$\Theta_{ijk}$ and annihilates the $\Rst$ component. The image of $\beta$
+consists of derivations, which are traceless, so here the projective and the
+unprojected leading terms agree.
+\end{example}
+
+\begin{remark}[Scores at leading order]\label{cor:quartic}
+Here are two scores for a measured loop: one for its distance from the identity, and one
+for its distance from the scalars. Fix an inner product on $W$, of dimension $d$, and let
+$H=I+\varepsilon^2Z_2+O(\varepsilon^4)$, as for a loop in \Cref{prop:roleleading}.
+
+The identity score $c(H)=\tfrac12\|I-H\|_F^2$ satisfies
+$c(H)=\tfrac12\varepsilon^4\|Z_2\|_F^2+O(\varepsilon^6)$, since
+$I-H=-\varepsilon^2Z_2+O(\varepsilon^4)$. The question of \Cref{cor:starproj} asks
+instead for the distance from the scalars. Moving scalars between weights and edge maps
+multiplies a loop by a nonzero scalar, so this distance should be normalized. The
+projective score
+\[
+  q(H)=\frac{\|\Pi_0(H)\|_F^2}{2\|H\|_F^2}
+\]
+is defined for invertible $H$, vanishes exactly when $H$ is a scalar, and is unchanged
+by nonzero scalar multiples and by orthogonal conjugation. For example, $H=2I$ on
+$\mathbb R^2$ has $c(H)=1$ but $q(H)=0$. The expansion of the projective score is
+$q(H)=\frac{\varepsilon^4}{2d}\|\Pi_0(Z_2)\|_F^2+O(\varepsilon^6)$, because
+$\Pi_0(H)=\varepsilon^2\Pi_0(Z_2)+O(\varepsilon^4)$ and $\|H\|_F^2=d+O(\varepsilon^2)$.
+Both scores grow as $\varepsilon^4$ when the leading coefficient is nonzero. If
+$Z_2=0$, respectively $\Pi_0(Z_2)=0$, they are $O(\varepsilon^8)$.
+
+For $d\ge2$ neither score is invariant under all of $GL(W)$, and no continuous score that
+vanishes exactly on the scalars can be. To see this, note that a continuous function on
+$\End(W)$ that is invariant under conjugation by all of $GL(W)$ is constant on the
+closure of each conjugacy class. Conjugate $\left(\begin{smallmatrix}1&t\\
+0&1\end{smallmatrix}\right)$ by $\operatorname{diag}(s,1)$ and let $s\to0$: the result
+approaches $I$. So such a function cannot vanish exactly on the scalars. A
+measured distance from the scalars is covariant only under the gauges that preserve
+the chosen inner product up to a factor: if $\|gZg^{-1}\|_F=\|Z\|_F$ for every traceless
+$Z$, then $g^{\top}g$ commutes with every traceless operator and is a scalar.
+
+For a compact polar factor, the absence of a third-order term in $\log\Tp_\varepsilon$,
+and hence the $O(\varepsilon^4)$ remainder assumed in \Cref{prop:roleleading}, is the even
+Cartan parity of \cite{FitchPairChannels}.
+\end{remark}
+
+Suppose now that queries and keys are encoded in the same space. Write $m_t$ for the mean of
+the two encodings of token $t$, and $\tau_t$ for their difference. Then $\Theta_{ijk}$ is the
+sum of a part that uses only the $m_t$ and a part in which every term contains the $\tau_t$.
+
+\begin{lemma}[Base and role-twist split of the triangle tensor]\label{cor:basetwist}
+Let $X=Y$, and put $m_t=\tfrac12(x_t+y_t)$ and $\tau_t=x_t-y_t$. Then
+$\Theta_{ijk}=\Theta^{\mathrm{base}}_{ijk}+\Theta^{\mathrm{role}}_{ijk}$ with
+$\Theta^{\mathrm{base}}_{ijk}=(m_i-m_j)\otimes(m_j-m_k)$ and
+\[
+  \Theta^{\mathrm{role}}_{ijk}
+   =\tfrac12(\tau_i-\tau_j)\otimes(m_j-m_k)
+    -\tfrac12(m_i-m_j)\otimes(\tau_j-\tau_k)
+    -\tfrac14(\tau_i-\tau_j)\otimes(\tau_j-\tau_k).
+\]
+When $\hat b$ is antisymmetric, as in \Cref{ex:albertleading}, the same identity
+holds with every $\otimes$ replaced by $\wedge$.
+\end{lemma}
+
+\begin{proof}
+Substitute $x_t=m_t+\tfrac12\tau_t$ and $y_t=m_t-\tfrac12\tau_t$ and expand.
+Antisymmetrizing both sides gives the wedge form.
+\end{proof}
+
+\begin{remark}\label{rem:roletwist}
+$\Theta^{\mathrm{base}}$ is the part of the leading curvature that a shared token
+geometry produces. $\Theta^{\mathrm{role}}$ is what separate query and key
+encodings add, and it vanishes when $x_t=y_t$ for every token. The oriented path tensor
+of the triangle lift of \cite{FitchEdgeTransport} is the single-fiber form of
+$\Theta$, with the two roles identified.
+\end{remark}
+
+% =============================================================================
+\section{Single-fiber curvature, for comparison}
+\label{sec:graph}
+
+In the single-fiber reading each token carries one fiber $W_t$, edge maps are
+$\Tp_{i\leftarrow j}:W_j\to W_i$, and a gauge is one invertible map per token. In
+this section, and in \Cref{sec:vertexgauge}, \emph{flat} and \emph{removable} refer to
+this reading: $F_{ijk}=0$ on routed triangles (\Cref{def:cochain}), and
+$\Tp_{i\leftarrow j}=C_iC_j^{-1}$.
+
+For a general routing the removability criterion in this reading, flat if and only if
+removable, needs two hypotheses that attention does not satisfy in general. These are
+reciprocity, $\Tp_{j\leftarrow i}=\Tp_{i\leftarrow j}^{-1}$, and enough filled triangles.
+For example, put four tokens at the corners of a square and route the four sides in both
+directions, but not the diagonals or the self-edges. Let one side double every vector, let
+the same side in the other direction halve it, and let the other maps be the identity. There
+is no routed triangle, so there is no curvature. But going once round the square doubles a
+vector, and no choice of coordinates at the four tokens can remove that.
+
+Under the hypotheses of \Cref{thm:starflat} the criterion needs neither. Flatness on
+$(i,i,i)$ says $\Gamma_i=\Gamma_i^2$, so $\Gamma_i=I$. The single-fiber loops are then the
+role-complete ones, and the theorem gives $C^Q_i=C^K_i=\Tp_{i\leftarrow r}$. The converse is immediate. One
+difference remains: this reading calls flat only families whose role bridges are all the
+identity (\Cref{rem:selfedge}). We record it for two reasons: it is the form in which
+curvature is usually written, and it separates what the root supplies from what the second
+role supplies.
+
+The curvature in the next definition is the difference of the two ways from $k$ to $i$, and
+the holonomy is the round trip. For one head with value map $2I$, the curvature is
+$2I-4I=-2I$ and the holonomy is $2I$. A vertex field is one payload at each token, and the
+residual $\rho$ tests the curvature on these payloads.
+
+\begin{definition}\label{def:cochain}
+Let $\{\Tp_{i\leftarrow j}:W_j\to W_i\}$ be edge maps on a routed token set. The
+\emph{path curvature} of a routed triangle is
+\[
+  F_{ijk}=\Tp_{i\leftarrow k}-\Tp_{i\leftarrow j}\Tp_{j\leftarrow k}
+  \ \in\ \Hom(W_k,W_i),
+\]
+and when $\Tp_{i\leftarrow k}$ is invertible the single-fiber \emph{holonomy} is
+$H_{ijk}=\Tp_{i\leftarrow j}\Tp_{j\leftarrow k}\Tp_{i\leftarrow k}^{-1}$, so that
+$F_{ijk}=(I-H_{ijk})\Tp_{i\leftarrow k}$. For a vertex field $u$, with $u_t\in
+W_t$, the \emph{transported difference} is $d_{ij}=\Tp_{i\leftarrow j}u_j-u_i$
+and its \emph{triangle residual} is $\rho_{ijk}=d_{ik}-d_{ij}-\Tp_{i\leftarrow
+j}d_{jk}$.
+\end{definition}
+
+\begin{lemma}[The triangle residual is curvature on a payload]\label{blem:cochain}
+For every vertex field and arbitrary linear edge maps, $\rho_{ijk}=F_{ijk}\,u_k$.
+Hence $\rho_{ijk}=0$ for all vertex fields if and only if $F_{ijk}=0$; if
+$\Tp_{i\leftarrow k}$ is invertible this is $H_{ijk}=I$; and both vanish when
+$\Tp_{i\leftarrow j}=C_iC_j^{-1}$.
+\end{lemma}
+
+\begin{proof}
+The receiver terms cancel:
+\[
+  \rho_{ijk}
+  =(\Tp_{i\leftarrow k}u_k-u_i)-(\Tp_{i\leftarrow j}u_j-u_i)
+   -\Tp_{i\leftarrow j}(\Tp_{j\leftarrow k}u_k-u_j)
+  =\big(\Tp_{i\leftarrow k}-\Tp_{i\leftarrow j}\Tp_{j\leftarrow k}\big)u_k .
+\]
+The equivalence uses only that $u_k$ is arbitrary; no invertibility is needed.
+\end{proof}
+
+\begin{plainprop}[Gauge reduction: flat is removable]\label{prop:gaugereduction}
+Let $\{\Tp_{i\leftarrow j}:W_j\to W_i\}$ be invertible edge maps with
+$\Tp_{j\leftarrow i}=\Tp_{i\leftarrow j}^{-1}$ on every routed edge (so the
+routing is symmetric). Fix a token $r$ from which every token can be reached along
+routed edges, and suppose that any two edge paths with the same endpoints are
+related by a finite sequence of elementary moves, each inserting or deleting a
+backtrack $x\to y\to x$, or replacing the two-step side $k\to j\to i$ of a routed
+triangle by its direct edge $k\to i$ or the reverse. (This is the edge-path form of
+simple connectivity for the $2$-complex whose $2$-cells are the routed triangles.)
+Then $F_{ijk}=0$ on every routed triangle if and only if
+$\Tp_{i\leftarrow j}=C_iC_j^{-1}$ on every routed edge for invertible maps
+$C_i:W_r\to W_i$.
+\end{plainprop}
+
+\begin{proof}
+This is the discrete form of the trivialization of a flat connection over a simply
+connected base~\cite{kobayashinomizu}.
+
+($\Leftarrow$)
+$\Tp_{i\leftarrow k}=C_iC_k^{-1}=C_iC_j^{-1}\cdot
+C_jC_k^{-1}=\Tp_{i\leftarrow j}\Tp_{j\leftarrow k}$.
+
+($\Rightarrow$) For each token $i$, take an edge path from $r$ to $i$ and let $C_i:W_r\to
+W_i$ be the ordered product of the edge maps along it, with $C_r=I$. By flatness a triangle
+move does not change this product, and by reciprocity a backtrack does not change it. So
+$C_i$ does not depend on the path. If we append a routed edge $j\to i$ to a path to $j$, we
+get a path to $i$, so $C_i=\Tp_{i\leftarrow j}C_j$.
+\end{proof}
+
+\begin{corollary}\label{cor:completegraph}
+On a complete directed graph without self-edges and with an invertible reciprocal
+edge family, $F_{ijk}=0$ for every ordered triple of distinct tokens if and only if
+$\Tp_{i\leftarrow j}=C_iC_j^{-1}$ for all $i\ne j$.
+\end{corollary}
+
+\begin{proof}
+Every triple of distinct tokens is a routed triangle. Take an edge path whose first
+two steps are $s\to a\to b$. Either $b=s$ and the two steps are a backtrack, or
+$(b,a,s)$ is a routed triangle and we can replace the two steps by the edge $s\to
+b$. So every edge path from $s$ to $i$ reduces by elementary moves to the direct
+edge, or to the empty path when $i=s$, and \Cref{prop:gaugereduction} applies. (On
+two tokens there are no triangles, and every reciprocal family is $C_1=I$,
+$C_2=\Tp_{2\leftarrow1}$.)
+\end{proof}
+
+\begin{remark}\label{rem:simplyconnected}
+For a general routing neither hypothesis of \Cref{prop:gaugereduction} can be
+dropped.
+
+Without enough filled triangles ($2$-cells), take a reciprocal invertible family around an
+unfilled routed cycle of length $n\ge4$, like the square above. It can have a nontrivial loop product and is
+then not removable: this is the cycle holonomy that the vector bundle Laplacian of a graph
+detects~\cite{kenyon}. Length $3$ is excluded because the routing of a reciprocal family is
+symmetric, so a routed $3$-cycle has all its edges in both directions and is a routed
+triangle.
+
+Without reciprocity, backtracking need not cancel. On two tokens, the family
+$\Tp_{r\leftarrow j}=A$ and $\Tp_{j\leftarrow r}=I$ has no routed triangle and is
+removable only when $A=I$.
+\end{remark}
+
+\begin{remark}\label{rem:directed}
+Attention edge operators are directed. An edge operator built from a query of the
+receiver and a key of the source has no reason to satisfy $\Tp_{j\leftarrow
+i}=\Tp_{i\leftarrow j}^{-1}$. We can build a reciprocal family as
+$\Tp_{i\leftarrow j}=\exp(X_{ij})$ with $X_{ji}=-X_{ij}$, but then we lose any
+asymmetry between the two directions that the mechanism was built to have. The edge
+operator of the Albert layer (\Cref{ex:albert}) is not reciprocal
+\cite{FitchEdgeTransport}.
+\end{remark}
+
+\begin{remark}\label{rem:selfedge}
+With self-edges, a family that is removable in the sense of \Cref{sec:setting} looks flat
+in the single-fiber reading only if every role bridge is the identity. The reason is the
+degenerate triangle $(i,i,k)$, on which $F_{iik}=(I-\Gamma_i)\Tp_{i\leftarrow k}$. So if
+$\Gamma_i\ne I$ and $\Tp_{i\leftarrow k}$ is invertible, then $F_{iik}\ne0$ for every
+routed $k\to i$, whether or not the family is removable in the sense of
+\Cref{thm:starflat}. On random families built as in \Cref{thm:starflat}(2), the
+single-fiber loop is not the identity on triangles of distinct tokens either
+(\Cref{sec:verification}).
+\end{remark}
+
+\begin{remark}\label{cor:nottorsion}
+$F$ is operator-level curvature, and $\rho$ is its action on one payload. So one payload can
+miss the curvature: whenever $u_k\in\ker F_{ijk}$ one has $\rho_{ijk}=0$, even when
+$F_{ijk}\ne0$. For example, $F_{ijk}=\operatorname{diag}(0,1)$ does not show on the payload
+$(1,0)$. When $\Tp_{i\leftarrow k}$ is invertible,
+$\ker F_{ijk}=\Tp_{i\leftarrow k}^{-1}\Fix(H_{ijk})$, where $\Fix(H)$ is the space of
+vectors that $H$ fixes. So every vector fixed by the holonomy gives a payload direction on
+which the residual vanishes. Payloads spanning $W_k$ determine $F_{ijk}$ from the
+residuals; fewer determine only its restriction to their span.
+\end{remark}
+
+\begin{example}[The Albert carrier: blind payload directions]\label{ex:albertfix}
+Let the holonomy $H_{ijk}$ lie in the automorphism group $F_4$ of the Albert algebra. Then
+the blind subspace of \Cref{cor:nottorsion} is never zero. Every element of $F_4$ fixes a
+Jordan frame pointwise \cite{FitchPairChannels}, that is, three nonzero orthogonal
+idempotents that add up to the unit. So $\dim\Fix(H_{ijk})\ge3$, and $\rho_{ijk}$ vanishes
+on a payload subspace of dimension at least three for every triangle, whatever the curvature. When
+$F_{ijk}\ne0$, a generic payload avoids that subspace, and payloads spanning the
+$27$-dimensional fiber determine $F_{ijk}$.
+\end{example}
+
+\begin{remark}\label{prop:degen}
+A shortcut test transports the key itself rather than a difference. With
+$\sigma_{ij}=\Tp_{i\leftarrow j}\sigma_j$, an edge-indexed quantity with no
+receiver term, put $\rho^{\sigma}_{ijk}=\sigma_{ik}-\sigma_{ij}-\Tp_{i\leftarrow
+j}\sigma_{jk}$. Substituting gives $\rho^{\sigma}_{ijk}=F_{ijk}\sigma_k-\sigma_{ij}$,
+because the receiver terms that canceled in \Cref{blem:cochain} are absent. So on a
+flat family $\rho^{\sigma}_{ijk}=-\sigma_{ij}$. A flatness test demanding
+$\rho^{\sigma}=0$ on every routed triangle then cannot pass unless $\sigma_{ij}=0$ for
+every routed edge $j\to i$ that occurs in a routed triangle $(i,j,k)$. When every
+token is routed to itself, that is every routed edge. So a test of this kind fails on
+the case it is meant to certify.
+
+If we treat the key as a vertex field $u=\sigma$ instead, we get the residual
+$F_{ijk}\sigma_k$ of \Cref{blem:cochain}, which vanishes on a flat family. A separate
+obstruction would need an edge-indexed field $\nu_{ij}$ not of the form
+$\Tp_{i\leftarrow j}u_j-u_i$, and a layer of the form of \Cref{sec:setting} has no such
+field.
+\end{remark}
+
+% =============================================================================
+\section{Context operators and vertex gauges}
+\label{sec:vertexgauge}
+
+Some mechanisms also compute an operator $G_i\in GL(W_i)$ at each token, from
+that token and its attention-weighted context, and apply it to the messages. Where
+it is inserted decides what it does to curvature.
+
+Here is the smallest example. Let the fibers have dimension one, let every edge map be $1$,
+and let $G_i=3$, $G_j=2$ and $G_k=1$. Insert the operators on both sides, so that the edge
+$j\to i$ carries $G_iG_j^{-1}$. Then the direct edge from $k$ to $i$ gives $3$, and the way
+through $j$ gives $\tfrac32\cdot2=3$. The two still agree. Now insert them on the receiver
+side only, so that the edge $j\to i$ carries $G_i$. The direct edge gives $3$, and the way
+through $j$ gives $3\cdot2=6$. The single-fiber loop reports curvature. But the self-edge of
+$j$ now carries $2$, and the role-complete loop undoes it: $3\cdot\tfrac12\cdot2=3$.
+
+It is the same in general. Inserted on both sides of every edge, the operator is a vertex
+gauge, which conjugates single-fiber and role-complete curvature alike and preserves
+flatness in both readings. Inserted on the receiver side alone, it changes single-fiber
+curvature but is a query-side gauge in the role-complete reading.
+
+Let $\{B_{i\leftarrow j}:W_j\to W_i\}$ be edge maps. When every token is routed to itself and
+the edge maps are invertible, a flat family has $B_{t\leftarrow t}=I$ (from $F_{ttk}=0$), so
+its role-complete loops are its single-fiber loops. If one token is routed to every token, as
+the root in \Cref{thm:starflat}, the family is also flat in the sense of \Cref{sec:setting}.
+
+\begin{figure}[!tb]
+\esincludefig[width=0.86\linewidth]{figs/fig_gauge.pdf}{FIG.\ 2}%
+{A flat edge family $B_{i\leftarrow j}=C_iC_j^{-1}$ on one triangle, with
+self-edges $B_{t\leftarrow t}=I$. Context operators $G_t(s)$ of strength
+$s\in[0,1]$, $G_t(0)=I$, are inserted in two ways.
+(a) Single-fiber curvature $\|F_{ijk}\|_F/\|B_{i\leftarrow k}\|_F$. Under the vertex gauge
+of \Cref{con:gauge} it is zero for every $s$ by \Cref{blem:vertexgauge}, and the plotted
+values are floating-point rounding. Under receiver-side insertion it is nonzero for
+$s>0$, as \Cref{prop:leftonly} requires, through the factor $I-G_j$ at the intermediate
+token. The shape of that curve depends on the sampled family.
+(b) The projective score $q(H^{QK}_{ijk})$ of \Cref{cor:quartic} of the role-complete loop,
+with the self-edge of each insertion as its role bridge. Both insertions stay at the
+rounding level, as \Cref{rem:leftonly} requires. The curved control replaces
+$B_{i\leftarrow k}$ by $B_{i\leftarrow k}G'(s)$ for a further operator of the same
+kind, and its loop is not a scalar for $s>0$.
+The family is the Albert one of \Cref{ex:albertcontext}, and all norms are Frobenius norms
+in the trace-form inner product of $\J$:
+$C_t=P(\exp_{\J}(\tfrac12x'_t))$ and $G_t(s)=P(\exp_{\J}(\tfrac12sx_t))$ are
+quadratic representations of positive elements of $\J$, for fixed traceless
+$x'_t$ and $x_t$.}
+\end{figure}
+
+\begin{construction}[Context-gauge completion]\label{con:gauge}
+\[
+  E_{i\leftarrow j}=G_i\,B_{i\leftarrow j}\,G_j^{-1}.
+\]
+Equivalently, with context-normalized source payload $\tilde w_j=G_j^{-1}w_j$,
+\[
+  \sum_j\alpha_{ij}E_{i\leftarrow j}w_j
+  =G_i\sum_j\alpha_{ij}B_{i\leftarrow j}\tilde w_j,
+\]
+so the context operator $G_i$ acts after aggregation, and each source value is
+first expressed in its own source gauge.
+\end{construction}
+
+\begin{lemma}[Vertex gauges conjugate curvature]\label{blem:vertexgauge}
+With $F^{B}_{ijk}=B_{i\leftarrow k}-B_{i\leftarrow j}B_{j\leftarrow k}$ and
+$F^{E}_{ijk}=E_{i\leftarrow k}-E_{i\leftarrow j}E_{j\leftarrow k}$,
+\[
+  F^{E}_{ijk}=G_i\,F^{B}_{ijk}\,G_k^{-1},
+\]
+and if the direct edges are invertible, with
+$H^{B}_{ijk}=B_{i\leftarrow j}B_{j\leftarrow k}B_{i\leftarrow k}^{-1}$ and
+$H^{E}$ likewise,
+\[
+  H^{E}_{ijk}=G_i\,H^{B}_{ijk}\,G_i^{-1}.
+\]
+Consequently $F^{E}_{ijk}=0\iff F^{B}_{ijk}=0$, and $H^{E}$ and $H^{B}$ have the
+same conjugacy invariants.
+\end{lemma}
+
+\begin{proof}
+$E_{i\leftarrow j}E_{j\leftarrow k}=G_iB_{i\leftarrow j}B_{j\leftarrow k}G_k^{-1}$
+because $G_j^{-1}G_j$ cancels, and $E_{i\leftarrow k}=G_iB_{i\leftarrow k}G_k^{-1}$.
+Subtracting the first from the second gives the identity for $F^{E}$. Inverting the second
+and multiplying gives the holonomy identity.
+\end{proof}
+
+A vertex gauge is the gauge change of \Cref{sec:setting} with
+$g^Q_t=g^K_t=G_t$. So by \Cref{blem:roledouble} the role-complete loops of $E$
+are those of $B$ conjugated by $G_i$, and \Cref{thm:starflat} gives the same
+verdict for $E$ as for $B$.
+
+\begin{plainprop}[Receiver-side context creates single-fiber curvature]\label{prop:leftonly}
+Suppose instead $E^{\mathrm{R}}_{i\leftarrow j}=G_iB_{i\leftarrow j}$. Then
+\[
+  F^{E^{\mathrm{R}}}_{ijk}
+   =G_i\big(B_{i\leftarrow k}-B_{i\leftarrow j}G_jB_{j\leftarrow k}\big),
+\]
+and even when $B$ is flat, $B_{i\leftarrow k}=B_{i\leftarrow j}B_{j\leftarrow k}$,
+\[
+  F^{E^{\mathrm{R}}}_{ijk}
+   =G_i\,B_{i\leftarrow j}\,(I-G_j)\,B_{j\leftarrow k},
+\]
+which is nonzero whenever $G_j\ne I$ and the edges are invertible.
+\end{plainprop}
+
+\begin{proof}
+Substitute $E^{\mathrm{R}}$ into the definition of $F$ and factor $G_i$ on the left.
+Under flatness replace $B_{i\leftarrow k}$ by $B_{i\leftarrow j}B_{j\leftarrow k}$
+and factor.
+\end{proof}
+
+
+\begin{remark}\label{rem:leftonly}
+\label{rem:leftonlyrole}
+The curvature of \Cref{prop:leftonly} appears only because the \emph{intermediate}
+token has a context operator different from the identity. No single-fiber vertex
+gauge removes it, since \Cref{blem:vertexgauge} multiplies curvature by invertible
+factors on both sides.
+
+But it belongs to the single-fiber reading. Read with query and key roles,
+$E^{\mathrm{R}}_{i\leftarrow j}=G_iB_{i\leftarrow j}$ is the gauge
+transform of $B$ with $g^Q_t=G_t$ and $g^K_t=I$, and its role bridge is
+$G_jB_{j\leftarrow j}$. So by \Cref{blem:roledouble} its role-complete loops are
+$G_iH^{QK}_{ijk}(B)G_i^{-1}$, the identity whenever those of $B$ are.
+
+This gives a control for a measurement. Take a flat family $B$, with $G_j\ne I$ at the
+intermediate token $j$ of some measured triangle. (The triangle $(j,j,j)$ always qualifies. On
+causal triangles of distinct tokens the first and last tokens are never intermediate.) The
+single-fiber statistic must report curvature on the receiver-side form and none on the
+vertex-gauged form, and the role-complete statistic must report none on either. If we check
+both halves, we catch a statistic that is identically zero as well as one that responds
+to the wrong thing. FIG.~2 shows both readings.
+\end{remark}
+
+
+\begin{example}[The Albert layer: the context operator]\label{ex:albertcontext}
+In the layer of \Cref{ex:albert}, $G_i$ is an element of the structure group of
+$\J$, built from the polar factorization of the receiver's query state with its
+attention-weighted context \cite{FitchEdgeTransport,FitchPairChannels}. It has three factors:
+a scalar dilation, the quadratic representation of a positive element, and a compact
+factor, each raised to a separately adjustable strength. The layer inserts it as
+in \Cref{con:gauge}, so \Cref{blem:vertexgauge} applies. The residuals of that
+check on the Albert layer are reported in \Cref{sec:verification}.
+\end{example}
+
+% =============================================================================
+\section{Linear access to the symmetric and alternating parts of
+\texorpdfstring{$V^{\otimes3}$}{V(x)3}}
+\label{sec:sym3}
+
+This section asks what a linear readout can get out of a pair feature. Take three vectors
+$a,b,c$ in $V=\mathbb R^n$. The readout sees the alternating pair feature $a\wedge
+b=a\otimes b-b\otimes a$ together with $c$, and it is linear in $(a\wedge b)\otimes c$.
+Exchange $a$ and $b$: the feature changes sign, so the readout does too. But the target
+$\sum_ia_ib_ic_i$ stays the same, so no such readout can equal it. \Cref{prop:linaccess}
+says exactly which trilinear functionals a linear readout of an alternating or symmetric
+pair feature, together with a third slot, can reach.
+
+The pair space $\Lambda^2V$ is the one of \Cref{ex:albertleading}, where a leading
+curvature factors through it and sees one of its summands. The question here is a different
+one about the same space.
+
+Write $s_{12},s_{23}$ for the slot transpositions acting on $V^{\otimes3}$, and
+identify a trilinear functional with its coefficient tensor in $V^{\otimes3}$. The six
+permutations of the slots form the group $S_3$. Under it $V^{\otimes3}$ splits into three
+parts, the \emph{isotypes}: the trivial one, $\operatorname{Sym}^3V$, consists of the
+totally symmetric tensors, the sign one, $\Lambda^3V$, of the totally alternating ones, and
+the standard one is the rest. This $S_3$-isotypic decomposition is the Schur--Weyl
+decomposition~\cite{fultonharris}.
+
+\begin{plainprop}[Linear access to $V^{\otimes3}$]\label{prop:linaccess}
+Let $V$ be a finite-dimensional real inner-product space, $n=\dim V$, with $S_3$
+permuting the factors of $V^{\otimes3}$. A linear readout of the alternating
+feature $(a\wedge b)\otimes c$ realizes exactly the trilinear functionals in
+$\im(I-s_{12})=\Lambda^2V\otimes V$, and of $a\otimes(b\wedge c)$ exactly those in
+$\im(I-s_{23})=V\otimes\Lambda^2V$, each of dimension $n\binom n2$. Together the
+two placements realize
+\[
+  \im(I-s_{12})+\im(I-s_{23})=\big(\operatorname{Sym}^3V\big)^{\perp},
+  \qquad
+  \dim\big(\operatorname{Sym}^3V\big)^{\perp}=n^3-\tbinom{n+2}3 ,
+\]
+and dually the two placements of the symmetric feature realize
+$(\Lambda^3V)^{\perp}$. In particular no linear readout of alternating features,
+in either or both placements, represents any nonzero totally symmetric trilinear
+form, and no linear readout of symmetric features represents any nonzero totally
+alternating one.
+\end{plainprop}
+
+\begin{proof}
+Since $(a\wedge b)\otimes c=(I-s_{12})(a\otimes b\otimes c)$, the readout by a
+functional $\phi$ is $\phi\big((I-s_{12})(a\otimes b\otimes c)\big)$. So the realized
+functionals are $\phi\circ(I-s_{12})$, and their coefficient tensors fill
+$\im(I-s_{12})$ ($s_{12}$ is self-adjoint). Here $\tfrac12(I-s_{12})$ is the projector onto
+the tensors antisymmetric in the first two slots, which is $\Lambda^2V\otimes V$. The sum of
+the two images is the orthogonal complement of $\ker(I-s_{12})\cap\ker(I-s_{23})
+=\Fix(s_{12})\cap\Fix(s_{23})$. Since $s_{12}$ and $s_{23}$ generate $S_3$,
+this is $\operatorname{Sym}^3V$, of dimension $\binom{n+2}3$. Replacing $I-s$ by
+$I+s$ gives the dual statement, with $\Lambda^3V$ the joint $(-1)$-eigenspace.
+\end{proof}
+
+\noindent\textit{The worked case.} The trivial, sign and standard $S_3$-isotypes of
+$V^{\otimes3}$ have dimensions $\binom{n+2}3$, $\binom n3$ and $\tfrac23n(n^2-1)$. At
+$n=2$ these are $4$, $0$ and $4$. Each alternating placement reaches $2$ dimensions, and the
+two together reach $4=8-4$. In general, $I-s_{12}$ is $2I$ on the sign isotype, zero on the
+trivial one, and of rank one on each copy of the two-dimensional standard representation. So
+$\im(I-s_{12})$ is the sign isotype plus half of the standard one, and the two images
+intersect exactly in the sign isotype $\Lambda^3V$. At $n=26$ the three isotypes have
+dimensions $3276$, $2600$ and $11700$. Then $\dim\im(I-s_{12})=2600+5850=8450=325\cdot26$,
+and the sum of the two images has dimension $8450+8450-2600=14300=17576-3276$, the $2600$
+being the intersection.
+
+The statement is about linear readouts, and it does not extend to nonlinear ones.
+For $n\ge3$, on the open set of triples with $a,b,c$ linearly independent, the two
+alternating placements determine the rank-one tensor $a\otimes b\otimes c$. The feature
+$(a\wedge b)\otimes c$ gives the line $[c]$ and the plane
+$\operatorname{span}(a,b)$, and $a\otimes(b\wedge c)$ gives $[a]$ and
+$\operatorname{span}(b,c)$. The two planes meet in $[b]$. Choose
+representatives of the three lines; either nonzero feature then fixes the one
+remaining overall scale. So a nonlinear head on alternating features can, on that
+generic set, reach a symmetric target. The reconstruction is not global: when
+$a=b=c$ both alternating features vanish, while a symmetric cubic target can vary.
+
+Nothing in \Cref{prop:linaccess} uses a particular $V$. The check below takes $V$
+to be the $26$-dimensional traceless part of the Albert algebra, so that the
+representation theory of $F_4$ gives names to its targets
+\cite{FitchPairChannels}: $\Lambda^2V=\Rfz\oplus\Rst$ with $\Rfz\cong\ff$ the
+derivation algebra, and the only $F_4$-invariant trilinear form on $V$ is the
+polarized cubic norm. This form is totally symmetric, so it lies wholly in the
+part that alternating features cannot read.
+
+How well can a readout do on a given target? Suppose the three slots are
+independent standard Gaussians, so that the input covariance is the identity on
+$V^{\otimes3}$. Take a target functional with coefficient tensor $C$, and let $P$ be the
+orthogonal projector onto the functionals the readout realizes. Then the best attainable
+$R^2$ of a linear readout of the feature on this target is $\|P C\|^2/\|C\|^2$, the share of
+the squared length of $C$ that the readout reaches. We call it the \emph{ceiling}. For a
+subspace of targets the ceiling is this ratio averaged over an orthonormal basis of the
+subspace.
+
+For an alternating feature the ceiling is $0$ on a totally symmetric target and $1$ on a
+totally alternating one. A target can also lie in between. Take the $273$-dimensional copy of
+the $\Rst$ inside $V\otimes\ff$, whose functionals are a third standard and two thirds sign
+isotype and which is antisymmetric in its last two slots. There the ceilings are
+$\tfrac34$ for the alternating feature $(a\wedge b)\otimes c$, and $1$ for
+$a\otimes(b\wedge c)$, whose realizable space contains the target. They are $\tfrac13$ for
+symmetric features in both placements, $\tfrac14$ for the symmetric feature in slots $1$ and
+$2$, and $0$ in slots $2$ and $3$.
+
+The zero ceilings hold more generally, for any population whose slots are exchangeable and on
+which the features and the target have finite second moments, for a readout with an intercept
+on a target of positive variance. The reason is the change of sign. A readout of
+$(a\wedge b)\otimes c$ changes sign when $a$ and $b$ are exchanged while a symmetric target
+does not, so the two are uncorrelated, and the best readout is the constant. Without an
+intercept a nonzero target mean can make the best attainable $R^2$ negative. The fractional
+ceilings need the identity covariance.
+
+\paragraph{A check of the computed ceilings.} Linear readouts of each feature type,
+in one and two placements, were trained with SGD and Adam on the Gaussian
+population above. The targets were $273$-dimensional subspaces of trilinear
+functionals: one inside $\operatorname{Sym}^3V$, one inside $\Lambda^3V$, one inside
+$V\otimes\ff$, and subspaces drawn at random. Counting each distinct target subspace once,
+there are $84$ combinations of a linear readout, a target and an optimizer. Their held-out
+$R^2$ lies within $0.075$ of the computed ceiling, with median gap $4.3\times10^{-5}$. For a
+linear readout on this population the optimum is the least-squares projection that defines
+the ceiling. So this confirms the ceiling computation and the training pipeline, not
+\Cref{prop:linaccess}, which needs no experiment.
+
+\paragraph{Reading the alternating part from the weights.} A bilinear interaction
+between two different inputs, such as a query $x$ and a key $y$, is $x^{\top}By$
+with $B=S+A$, $S$ symmetric and $A$ antisymmetric. With $x=y$ only $S$
+contributes, and it is read through its eigenvectors and
+eigenvalues~\cite{bilinearmlp}. With $x\ne y$ the alternating part also
+contributes, and it has its own canonical form. A real antisymmetric matrix of rank
+$2m$ can be written
+\[
+  A=\sum_{k=1}^m\sigma_k\big(u_kv_k^{\top}-v_ku_k^{\top}\big),
+  \qquad \sigma_1\ge\dots\ge\sigma_m>0,
+\]
+with $u_1,v_1,\dots,u_m,v_m$ orthonormal~\cite{hornjohnson}, so that
+\[
+  x^{\top}Ay=\sum_{k=1}^m\sigma_k\big(\langle u_k,x\rangle\langle v_k,y\rangle
+  -\langle v_k,x\rangle\langle u_k,y\rangle\big):
+\]
+each term is $\sigma_k$ times the signed area spanned by the projections of $x$ and
+$y$ onto the plane $\operatorname{span}(u_k,v_k)$. So the strengths $\sigma_k$ and the
+planes play the part that eigenvalues and eigenvectors play for $S$. The nonzero
+eigenvalues of $A$ are $\pm i\sigma_k$, its nonzero singular values are the
+$\sigma_k$, each appearing twice, and the remaining $n-2m$ of each are zero. The
+planes are determined by $A$ when the $\sigma_k$ are distinct.
+
+This reading requires a common identification of the query and key spaces and an inner
+product. Under independent substitutions $x=Px'$, $y=Qy'$ the matrix becomes $P^{\top}BQ$,
+whose symmetric and antisymmetric parts are not those of $B$. For example, with $B=I$, $P=I$
+and $Q=\Omega$ the same pairing is symmetric in one pair of frames and
+antisymmetric in another. So we make the plane decomposition after the two frames
+have been identified. The role-complete loops need no such
+identification. In \Cref{prop:linaccess} the three slots share one space $V$, and
+the coefficient tensor of a readout of $(a\wedge b)\otimes c$ is antisymmetric in
+its first two slots, so each of its slices along the third slot decomposes in this
+way.
+
+% =============================================================================
+\section{Computational verification}
+\label{sec:verification}
+
+The proofs above do not depend on computation. The computations are there to catch
+errors in the statements and to show that the hypotheses cannot be dropped. The
+verification code, its saved outputs and a table of every check with its value are in
+the folder \texttt{code/} next to the source of this paper, and the Lean development
+described below is in the folder \texttt{formal/}. Both are available from the author
+on request.
+
+\paragraph{Carrier-free checks.} Every identity of
+\Cref{sec:setting,sec:roledouble,sec:graph,sec:vertexgauge} was checked on random
+integer and rational maps that come from no carrier. Most checks are in exact
+rational arithmetic and print exact residuals. These are the factorizations of
+\Cref{thm:starflat,cor:starproj} on a sparse routing of seven tokens with $116$
+routed triangles; the normal form, the simultaneous conjugation and the rebuilding
+of a family from its transported loops (\Cref{prop:normalform}); the negative loop
+after \Cref{cor:positive}; \Cref{prop:headwidth} with heads of widths $1,1,2$; every
+matrix of \Cref{ex:multihead,ex:threehead} and the commutator determinants; the
+commuting of transported loops for two heads, with one invertible head map and with
+none, and the loop $I+5N$ after \Cref{prop:headwidth}; the
+cochain, gauge-reduction, vertex-gauge and receiver-side identities; and the
+counterexamples of \Cref{rem:simplyconnected}.
+
+The family of \Cref{rem:selfedge} is built as in \Cref{thm:starflat}(2) from random
+invertible $C^Q_i$, $C^K_j$, and its single-fiber loops on the $45$ triangles of distinct
+tokens are not the identity. The covariance of \Cref{blem:roledouble} under random
+real gauges was checked in double precision (relative residual $2.6\times
+10^{-14}$); the same identity is the exact check of \Cref{prop:normalform}(2). The
+expansion of \Cref{prop:roleleading}, including the cancellation of the terms $p^Q$
+and $p^K$, and the scores of \Cref{cor:quartic} were checked in double precision as
+$\varepsilon\to0$, and the series of the projective score symbolically.
+
+\paragraph{Albert checks.} These are in double precision, on the operators of the
+layer of \cite{FitchEdgeTransport}. For \Cref{ex:albertfix}, take the holonomy of one
+triangle whose three edges are random elements of $F_4$, with $\|H-I\|_2=1.00$. Its fixed
+space has dimension exactly $3$, and the residual on a unit payload in the
+corresponding blind direction is $1.2\times10^{-15}$. For \Cref{ex:albertcontext}, on four
+tokens with every context strength nonzero and a curved edge family, the identities of
+\Cref{blem:vertexgauge} hold to a relative residual of $5.1\times10^{-15}$. On the
+flat family of FIG.~2 the receiver-side form reads $0.418$ at context strength $1$, and
+the vertex-gauged form is at most $1.1\times10^{-15}$. The projective score of
+the role-complete loop stays below $10^{-30}$ for both insertions, while the curved
+control reaches $0.0705$.
+
+\paragraph{Formal proofs in Lean.} The general results are also proved in the
+proof assistant Lean~4 with its mathematical library Mathlib, for all fibers, edge
+maps and routings rather than on samples. Fibers there are modules over an
+arbitrary commutative ring (a field, or $\mathbb R$, where a statement needs one).
+Edge maps are linear maps, or linear isomorphisms where this paper assumes
+invertibility, and they are given on every ordered pair of tokens. The hypotheses
+and conclusions about curvature and factorization are restricted to routed edges
+and routed triangles, so the values on unrouted pairs do not enter them. But most
+statements about invertible families assume invertibility on every pair. The following
+are proved.
+
+\Cref{sec:roledouble}:
+\begin{itemize}[itemsep=0pt]
+\item \Cref{blem:roledouble}, the gauge covariance of the role-complete loop, with an
+  explicit instance showing that the single-fiber loop is not covariant;
+\item \Cref{thm:starflat} as a three-way equivalence, with the explicit gauges and the
+  reduction to scalar attention for arbitrary weights;
+\item \Cref{cor:starproj} in the same form, with the scalars $\mu_{ij}$ and the
+  coefficients $\alpha_{ij}\mu_{ij}$;
+\item \Cref{cor:positive}, with the shifted logits, and that no gauge turns the
+  negative-loop example into softmax attention;
+\item parts (1)--(3) of \Cref{prop:normalform}, with the explicit gauges in part (3), both
+  for all pairs and for routed edges, and the parameter count after it;
+\item all parts of \Cref{cor:classify}, with the commutator test for matrices of any size,
+  the Jordan block, and the independence of the root (\Cref{rem:starroot});
+\item \Cref{prop:headwidth}, with the statements after it on the ranks of the head maps, on
+  two heads, on three tokens, on generic head maps and on the loop $I+5N$;
+\item for \Cref{ex:multihead,ex:threehead}, over $\mathbb R$, the edge maps, the loops, the
+  commutator determinants, the conclusions on scalar attention and on direct sums over
+  $\mathbb R$ and over $\mathbb C$, and the statements on nearby weights;
+\item \Cref{prop:roleleading}, in any complete normed real algebra, for the logarithms and in
+  the equivalent product form, from
+  $\Tp_\varepsilon(x,y)=I+\varepsilon^2(b(x,y)+p^Q(x)+p^K(y))+O(\varepsilon^4)$ to
+  $H^{QK}_{ijk}=I+\varepsilon^2b(x_i-x_j,y_j-y_k)+O(\varepsilon^4)$;
+\item the identity-score law of \Cref{cor:quartic} for the norm of any such algebra, and for
+  real matrices the zeros, the invariances and the expansion of the projective score, the
+  order $\varepsilon^8$, and that for $d\ge2$ no continuous invariant score vanishes exactly
+  on the scalars;
+\item the split of \Cref{cor:basetwist}, with $\otimes$ and with $\wedge$.
+\end{itemize}
+
+\Cref{sec:setting}: the layer under a gauge change, the shifted logits for positive
+scalars, and, on three causal tokens, the two scalar heads. For \Cref{ex:ordinary}, that
+the one-head family is role-complete flat, that its single-fiber curvature is $M-M^2$,
+and that a self-edge forces $M=I$ in any single-fiber factorization.
+
+\Cref{sec:graph}: the criterion with a root at the start of the section; the identity
+$\rho_{ijk}=F_{ijk}u_k$ of \Cref{blem:cochain} and its consequences; the self-edge
+curvature $F_{iik}=(I-\Gamma_i)\Tp_{i\leftarrow k}$ of \Cref{rem:selfedge}; both
+directions of \Cref{prop:gaugereduction}, with the hypothesis in exactly the
+combinatorial form stated there; both directions of \Cref{cor:completegraph}; the two
+counterexamples of \Cref{rem:simplyconnected}, for every cycle length $n\ge4$ and every
+invertible $A$; the kernel formula of \Cref{cor:nottorsion}; and the identity
+$\rho^\sigma_{ijk}=F_{ijk}\sigma_k-\sigma_{ij}$ of \Cref{prop:degen}, with the routed
+edges that a passing test constrains.
+
+\Cref{sec:vertexgauge}: that vertex gauges conjugate path curvature, holonomy and
+the role-complete loop and preserve flatness (\Cref{blem:vertexgauge}); the
+formula $G_iB_{i\leftarrow j}(I-G_j)B_{j\leftarrow k}$ of \Cref{prop:leftonly} and
+that it is nonzero whenever $G_j\ne I$; and that receiver-side insertion conjugates
+the role-complete loop (\Cref{rem:leftonly}).
+
+\Cref{sec:sym3}: with $V=\mathbb R^n$ and every $n$, that the two placements of
+alternating features span exactly the orthogonal complement of the totally
+symmetric tensors, and dually for symmetric features; that a linear readout of
+$(a\wedge b)\otimes c$ is the functional with coefficient tensor
+$(I-s_{12})\varphi$; that no linear readout of alternating features, in one or
+both placements, represents a nonzero totally symmetric form, and dually; the
+dimension formulas of \Cref{prop:linaccess} and of the worked case, proved through
+traces of projections; that the two alternating features of linearly independent
+$a,b,c$ determine $a\otimes b\otimes c$; the $R^2$
+ceilings, the fractional ones for a target
+with the symmetries stated for the $\Rst$; and the canonical form at the end of the
+section.
+
+\Cref{sec:discussion}: the bound of four tokens and three heads, and the generic
+invertibility of the edge maps.
+
+All of these are checked by Lean's kernel, with no unfinished proofs and no axioms
+beyond Lean's three standard ones (propositional extensionality, the axiom of
+choice, and soundness of quotients).
+
+\paragraph{The Albert facts in Lean.} The facts about $\J$ used in
+\Cref{ex:albertleading} that are finite computations are verified in Lean over
+$\mathbb Q$. The octonions are built by three Cayley--Dickson doublings of
+$\mathbb Q$, and shown to be alternative, not associative and without zero divisors.
+$H_3(\Oc)$ is built with the product $(XY+YX)/2$, and
+its structure constants in a standard basis of
+$27$ elements are shown to equal the table used throughout. On that table Lean
+checks commutativity, the unit, and the linearized Jordan identity on every
+triple of basis elements. On the traceless part $V$, the map
+$\beta(u\wedge v)=[L_u,L_v]$ has rank $52$ on $\Lambda^2V$, so its kernel has
+dimension $273$, and every $[L_u,L_v]$ is a derivation. $\operatorname{Der}\J$, the
+solution space of $19{,}683$ linear equations in $729$ unknowns, has dimension
+exactly $52$ and equals the image of $\beta$. The ranks are
+certified. Lean recomputes the matrices from the structure constants and checks supplied
+witnesses: a factorization through $52$ pivot rows with an inverse of the
+pivot minor, and a $677\times677$ block lower-triangular minor of the derivation
+equations with nonzero diagonal and a checked inverse for its dense block. A wrong
+witness makes the check fail; it cannot make a false statement pass. These checks
+are run by Lean's compiled evaluator rather than reduced in the kernel. So they
+trust the compiler in addition to the kernel, and Lean records an explicit axiom
+for each of them.
+
+The same numbers were obtained independently in exact rational
+arithmetic, and the dimensions $52$ and $273$ are also proved over $\mathbb R$, by the
+kernel alone, in a separate Lean project, the one in the folder \texttt{lean/} of the
+repository \href{https://github.com/johnzfitch/lean-proofs}{\texttt{lean-proofs}}. The finer statements of \Cref{ex:albertleading} and the
+expansion of the polar factor are not formalized here. The separate project proves two of
+them over $\mathbb R$, again by the kernel alone. The first is irreducibility. Both
+$\operatorname{Der}\J$ and the kernel of $\beta$ are irreducible representations of the
+automorphism group of $\J$ (\texttt{irreducible\_f4} in the library
+\texttt{WeightFourDatum}, \texttt{irreducible\_273} in \texttt{AlbertCarrier}). Since
+$\beta$ commutes with the group and maps onto $\operatorname{Der}\J$, an invariant
+complement of the kernel is a copy of $\operatorname{Der}\J$. So the kernel and such a
+complement are irreducible, of dimensions $273$ and $52$. The second is the expansion of
+the polar factor
+(\texttt{small\_loop} in \texttt{AlbertPairChannels}): for $u,v\in V$,
+$\log\Uc(\exp_{\J}\varepsilon u,\exp_{\J}\varepsilon v)
+=\tfrac12\varepsilon^2[L_u,L_v]+O(\varepsilon^4)$, and this logarithm is an even
+function of $\varepsilon$. That $\operatorname{Der}\J\cong\mathfrak f_4$, so that these two
+representations are the $\Rst$ and the $\Rfz$ of $F_4$, is cited, not formalized. The other
+Albert examples and the facts about $F_4$ in \Cref{sec:sym3} are also cited, not formalized.
+But the separate project also proves \Cref{ex:albertfix} over $\mathbb R$: every automorphism of
+$\J$ fixes a Jordan frame pointwise, so for every holonomy in $F_4$ the residual vanishes on
+a space of payloads of dimension at least three.
+
+\paragraph{Where the formal statements differ.} Where invertibility is assumed on every
+ordered pair of tokens, this paper assumes it on routed edges only, and in
+\Cref{blem:roledouble} only for $\Tp_{i\leftarrow k}$ and $\Gamma_j$. Under
+the hypotheses of \Cref{thm:starflat} every fiber is isomorphic to $W^K_r$, so a family
+that is invertible on the routed edges extends to one that is invertible on every pair,
+and this is proved as well. \Cref{prop:gaugereduction} and \Cref{cor:completegraph} assume
+invertibility on the routed edges only.
+
+In \Cref{prop:roleleading} the logarithm is the local inverse of the exponential near $I$,
+and that $\Tp_\varepsilon(x,y)$ tends to $I$ is an explicit hypothesis. In
+\Cref{cor:starproj} the scalars are required to be units, which over a field with nonzero
+fibers is the same as nonzero. The codimension of a gauge orbit, in the parameter count
+after \Cref{prop:normalform}, is that of its tangent space.
+
+Not formalized are the topological reading of the hypothesis of
+\Cref{prop:gaugereduction} as simple connectivity, the reading of
+\Cref{thm:starflat} on a bipartite graph in \Cref{sec:intro}, and that no gauges other
+than those named in \Cref{cor:quartic} leave its scores unchanged.
+
+% =============================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+Two consequences of the classification of \Cref{sec:roledouble} matter for
+practice.
+
+The first concerns which layers can be more than scalar attention at all. A
+standard multi-head layer whose head value widths add up to the model width is a
+direct sum of scalar attentions, one per head, once one of its edge maps is
+invertible (\Cref{prop:headwidth}). Operator-valued edges add something only when the head
+maps overlap or the edge maps are designed as operators, and then
+\Cref{cor:classify} says how much they add. Two overlapping heads give
+commuting transported loops, and for generic full-width head maps the layer is then a
+direct sum of complex scalar attentions. When the edge maps are invertible, a multi-head
+layer on causal tokens whose loops have no common invariant subspace over $\mathbb C$, on a
+fiber of dimension at least two, needs at least four tokens and at least three heads.
+\Cref{ex:threehead} meets both bounds.
+
+The second concerns measurement in trained models, including the loop-consistency
+proxies proposed in~\cite{connlap}. A loop that identifies the query and key frames
+at its intermediate token is not gauge-covariant (\Cref{blem:roledouble}). It
+reports curvature on a single ordinary head (\Cref{ex:ordinary}) and on every
+removable family whose role bridges are not the identity (\Cref{rem:selfedge}). The
+role-complete loops through the first token, which full causal self-attention routes
+to every receiver, are covariant. The quantity to measure is their distance
+from the scalars, so that a mixture that only reweights scalar attention reads as
+projectively flat (\Cref{cor:starproj}).
+
+Two cautions apply. First, any such distance depends on a chosen inner product and is
+covariant only under the gauges that preserve it up to a factor (\Cref{cor:quartic}). The
+exact test is covariant under all gauges, the measured distance is not. Second, the
+theorems need invertible edge maps and role bridges. But a single head's value--output map has
+rank at most its head width, and Lin et al.\ note that attention transports can be low-rank
+or singular~\cite[Sec.~4]{connlap}. The effective edge maps of a whole layer are
+generically invertible once on every edge the ranks of the head maps with nonzero
+weight (under a softmax, of all of them) add up to at least the model width,
+and invertibility can be checked on every measured edge. Where it fails, the loops
+are undefined and the criterion does not apply as stated. Restricting to images, or
+a factorization test for rank-deficient families, is not treated here.
+
+Before a loop is measured on a trained model, the statistic should be run on a flat family
+with receiver-side context. There the single-fiber reading must report curvature
+and the role-complete reading must not (\Cref{rem:leftonly}). The
+transported-key statistic of \Cref{prop:degen} shows what goes wrong when a test is
+never run on the case it should pass.
+
+The general setting cannot supply a name for the curvature it detects.
+\Cref{prop:roleleading} says the leading role-complete curvature is the image of
+one tensor under one linear map, and that the kernel of that map is invisible to
+it. But on a bare vector bundle neither the map nor its kernel has a meaning fixed
+before training. On a carrier with a classification of its pair channels they do.
+On the Albert algebra the leading compact curvature sees exactly the $\Rfz$
+channel and annihilates the $\Rst$ (\Cref{ex:albertleading}), and a curvature
+reading there can be attributed to a named part of the mechanism
+\cite{FitchEdgeTransport}.
+
+The linear-access proposition answers a smaller question
+of the same kind: which tensor symmetries can a linear readout of a pair feature
+reach? Nonlinear readouts are outside it, and on a generic set they can reach a
+symmetric target from alternating features.
+
+% =============================================================================
+\section{Motivation and the use of AI}
+\label{sec:history}
+
+The starting question was architectural. Attention compares a query with a key and
+returns one number. I wanted a layer whose edges carry operators, so that edges
+compose along paths and a loop of edges can fail to close, and the failure, a
+holonomy, is information the layer can use. To keep those operators from becoming
+an unstructured block of parameters, I built them on a carrier whose pair
+interactions are classified in advance: the traceless part of the Albert algebra,
+on which the tensor square of a token splits into five named channels. Once the
+edges carry operators, one has to ask whether they do anything that per-token
+changes of basis could not, and this paper is the answer to that question.
+Appendix~\ref{app:provenance} describes how it was reached.
+
+\paragraph{Use of AI.} I posed the questions, chose the carrier and the
+constructions, directed the experiments, and decided what this paper claims.
+Large language models were used throughout. Anthropic's Claude, through Claude
+Code, wrote and ran most of the code, drafted and revised much of the text,
+contributed proofs, including the first proof of \Cref{thm:starflat}, and wrote
+the Lean formalization. On 25 December 2026, at my request, it rewrote the text to make it
+simpler to read. On 24 December a session of Claude that was given the paper without the
+earlier findings checked Sections 3 to 6 again. It found the numbered statements right and
+some sentences around them wrong. Other sessions of Claude corrected these, the last two on
+28 December: the sentence before \Cref{cor:starproj} on zero weights, and the condition on
+$G_j$ in \Cref{rem:leftonly}. Other model sessions, Google's Gemini among them, served as
+reviewers, and review comments were adopted only after they had been checked. The
+claims rest on the following, and not on any model's assertion: written proofs in
+this paper for every general statement; kernel-checked Lean proofs of the general
+results, subject to the differences listed in \Cref{sec:verification}; compiled
+finite certificates in Lean for the Albert computations, with the additional trust
+described there; exact rational and double-precision computations, which are
+labeled as such in \Cref{sec:verification}; the training runs of \Cref{sec:sym3};
+and cited results, in particular the representation theory of the Albert algebra.
+Responsibility for the content, and for any error that remains, is mine.
+
+% =============================================================================
+\appendix
+\section{How the results were reached}
+\label{app:provenance}
+
+We kept a findings ledger while we worked. It holds the experiments, the negative
+results and the corrections, recorded as they happened. The work grew into one long
+manuscript on attention over the Albert algebra. It had the algebra of the pair
+channels and of polar transport, an attention layer built from them, a set of controls,
+and experiments.
+
+One error from that time set the standard of checking used here. The invariant trace
+form of the Albert algebra gives weight two to the $24$ off-diagonal coordinates. So a
+plain dot product in raw coordinates is wrong on $24$ of $27$ directions, and every
+dimension count still comes out right. The error was found. Later the carrier was built
+again, independently, from the Cayley--Dickson construction, and its constants were
+certified in exact rational arithmetic.
+
+The question of the title came up in that manuscript. The standard test asks whether the
+triangle loops of a single fiber are flat, and it reported curvature on a single
+ordinary head. The repair was to give each token separate query and key fibers. The
+role-complete form of the criterion, \Cref{thm:starflat}, was first proved during an
+AI-assisted review of the manuscript. The results of this paper do not use the Albert
+algebra, so the paper was then separated from the manuscript. The algebra and the architecture
+went to their own papers \cite{FitchPairChannels,FitchEdgeTransport}.
+
+Three later steps changed the results. First, we restated every result for a general
+bundle. This exposed an error that came from the manuscript, which had said that
+receiver-side context curvature cannot be gauged away. Read with query and key roles, it
+is a gauge transform of a flat family (\Cref{rem:leftonly}). Second, the formalization of
+the general results in Lean forced the hypothesis of \Cref{prop:gaugereduction} into its
+combinatorial form. Independent reviews against the formal proofs found errors in
+statements, and all of them were corrected. The third step concerned two examples. A later
+reading observed that two heads with value maps $I$ and $2I$ fail the identity test and are
+ordinary attention with shifted logits. This led to \Cref{cor:starproj}. A review of that
+version then pointed out that the two-head example with maps $I$ and $\Omega$ is complex scalar
+attention, since $I$ and $\Omega$ commute. So we asked what an example that is not scalar
+does show. This led to the normal form of \Cref{prop:normalform}, the classification of
+\Cref{cor:classify}, the observation of \Cref{prop:headwidth}, and \Cref{ex:threehead},
+which the reviewer supplied.
+
+% =============================================================================
+\begin{thebibliography}{99}
+\bibitem{cheegerconn} A.~S. Bandeira, A.~Singer and D.~A. Spielman, A Cheeger
+  inequality for the graph connection Laplacian, \textit{SIAM J.\ Matrix Anal.\
+  Appl.} \textbf{34} (2013), 1611--1630.
+\bibitem{barbero} F.~Barbero, C.~Bodnar, H.~S\'aez de Oc\'ariz Borde,
+  M.~M. Bronstein, P.~Veli\v{c}kovi\'c and P.~Li\`o, Sheaf neural networks with
+  connection Laplacians, \textit{Proc.\ Topological, Algebraic, and Geometric
+  Learning Workshops 2022}, PMLR \textbf{196} (2022), 28--36.
+\bibitem{sheaf} C.~Bodnar, F.~Di Giovanni, B.~P. Chamberlain, P.~Li\`o and
+  M.~M. Bronstein, Neural sheaf diffusion, \textit{NeurIPS}, 2022.
+\bibitem{gatr} J.~Brehmer, P.~de Haan, S.~Behrends and T.~S. Cohen, Geometric
+  algebra transformer, \textit{NeurIPS}, 2023.
+\bibitem{gauge} T.~S. Cohen, M.~Weiler, B.~Kicanaoglu and M.~Welling, Gauge
+  equivariant convolutional networks and the icosahedral CNN, \textit{ICML},
+  2019.
+\bibitem{gaugemesh} P.~de Haan, M.~Weiler, T.~S. Cohen and M.~Welling, Gauge
+  equivariant mesh CNNs: anisotropic convolutions on geometric graphs,
+  \textit{ICLR}, 2021.
+\bibitem{curvedspacetime} R.~Di Sipio, J.~Diaz-Rodriguez and L.~Serrano, The
+  curved spacetime of transformer architectures, arXiv:2511.03060, 2025.
+\bibitem{elhage} N.~Elhage, N.~Nanda, C.~Olsson et al., A mathematical framework
+  for transformer circuits, \textit{Transformer Circuits Thread}, 2021,
+  \url{https://transformer-circuits.pub/2021/framework/}.
+\bibitem{FitchEdgeTransport} J.~Z. Fitch, Exactly three channels generate
+  $F_4$-equivariant pair transport, and invariant scores cannot see its rotation:
+  an attention layer on the Albert algebra, preprint, 2026.
+\bibitem{FitchPairChannels} J.~Z. Fitch, Pair channels, polar transport, and the
+  generic compact stratum on the Albert algebra, preprint, 2026.
+\bibitem{se3} F.~B. Fuchs, D.~E. Worrall, V.~Fischer and M.~Welling,
+  SE(3)-Transformers: 3D roto-translation equivariant attention networks,
+  \textit{NeurIPS}, 2020.
+\bibitem{fultonharris} W.~Fulton and J.~Harris, \textit{Representation Theory: A
+  First Course}, Graduate Texts in Mathematics \textbf{129}, Springer, New York,
+  1991.
+\bibitem{gaosync} T.~Gao, J.~Brodzki and S.~Mukherjee, The geometry of
+  synchronization problems and learning group actions, \textit{Discrete Comput.\
+  Geom.} \textbf{65} (2021), 150--211.
+\bibitem{hall} B.~C. Hall, \textit{Lie Groups, Lie Algebras, and
+  Representations}, 2nd ed., Graduate Texts in Mathematics \textbf{222},
+  Springer, Cham, 2015.
+\bibitem{hansengebhart} J.~Hansen and T.~Gebhart, Sheaf neural networks,
+  NeurIPS 2020 Workshop on Topological Data Analysis and Beyond,
+  arXiv:2012.06333, 2020.
+\bibitem{hansenghrist} J.~Hansen and R.~Ghrist, Toward a spectral theory of
+  cellular sheaves, \textit{J.\ Appl.\ Comput.\ Topol.} \textbf{3} (2019),
+  315--358.
+\bibitem{gaugetransformer} L.~He, Y.~Dong, Y.~Wang, D.~Tao and Z.~Lin, Gauge
+  equivariant transformer, \textit{NeurIPS}, 2021.
+\bibitem{hornjohnson} R.~A. Horn and C.~R. Johnson, \textit{Matrix Analysis},
+  2nd ed., Cambridge University Press, Cambridge, 2013.
+\bibitem{lietransformer} M.~Hutchinson, C.~Le Lan, S.~Zaidi, E.~Dupont,
+  Y.~W. Teh and H.~Kim, LieTransformer: equivariant self-attention for Lie
+  groups, \textit{ICML}, 2021.
+\bibitem{kenyon} R.~Kenyon, Spanning forests and the vector bundle Laplacian,
+  \textit{Ann.\ Probab.} \textbf{39} (2011), 1983--2017.
+\bibitem{kobayashinomizu} S.~Kobayashi and K.~Nomizu, \textit{Foundations of
+  Differential Geometry}, Vol.~I, Interscience, New York, 1963.
+\bibitem{connlap} B.~Lin, W.~Chen, Y.~Li, W.~Wang, J.~Ye and X.~He, From
+  self-attention to connection Laplacian: a unified operator view of
+  transformers, arXiv:2607.10677, 2026.
+\bibitem{mccrimmon} K.~McCrimmon, \textit{A Taste of Jordan Algebras},
+  Universitext, Springer, New York, 2004.
+\bibitem{liere} S.~Ostmeier, B.~Axelrod, M.~Varma, M.~Moseley, A.~Chaudhari and
+  C.~Langlotz, LieRE: Lie rotational positional encodings, arXiv:2406.10322,
+  2024.
+\bibitem{bilinearmlp} M.~T. Pearce, T.~Dooms, A.~Rigg, J.~Oramas and L.~Sharkey,
+  Bilinear MLPs enable weight-based mechanistic interpretability,
+  \textit{ICLR}, 2025; arXiv:2410.08417.
+\bibitem{repholonomy} V.~Sevetlidis and G.~Pavlidis, Gauge-invariant
+  representation holonomy, arXiv:2601.21653, 2026.
+\bibitem{singersync} A.~Singer, Angular synchronization by eigenvectors and
+  semidefinite programming, \textit{Appl.\ Comput.\ Harmon.\ Anal.} \textbf{30}
+  (2011), 20--36.
+\bibitem{singerwu} A.~Singer and H.-T. Wu, Vector diffusion maps and the
+  connection Laplacian, \textit{Comm.\ Pure Appl.\ Math.} \textbf{65} (2012),
+  1067--1144.
+\bibitem{springerveldkamp} T.~A. Springer and F.~D. Veldkamp, \textit{Octonions,
+  Jordan Algebras and Exceptional Groups}, Springer Monographs in Mathematics,
+  Springer, Berlin, 2000.
+\bibitem{rope} J.~Su, M.~Ahmed, Y.~Lu, S.~Pan, W.~Bo and Y.~Liu, RoFormer:
+  enhanced transformer with rotary position embedding, \textit{Neurocomputing}
+  \textbf{568} (2024), 127063.
+\bibitem{vaswani} A.~Vaswani, N.~Shazeer, N.~Parmar, J.~Uszkoreit, L.~Jones,
+  A.~N. Gomez, {\L}.~Kaiser and I.~Polosukhin, Attention is all you need,
+  \textit{NeurIPS}, 2017.
+\bibitem{wilson} K.~G. Wilson, Confinement of quarks, \textit{Phys.\ Rev.\ D}
+  \textbf{10} (1974), 2445--2459.
+\bibitem{attnsink} G.~Xiao, Y.~Tian, B.~Chen, S.~Han and M.~Lewis, Efficient
+  streaming language models with attention sinks, \textit{ICLR}, 2024.
+\bibitem{comrope} H.~Yu, T.~Jiang, S.~Jia, S.~Yan, S.~Liu, H.~Qian, G.~Li,
+  S.~Dong, H.~Zhang and C.~Yuan, ComRoPE: scalable and robust rotary position
+  embedding parameterized by trainable commuting angle matrices, \textit{CVPR},
+  2025.
+\end{thebibliography}
+
+\end{document}

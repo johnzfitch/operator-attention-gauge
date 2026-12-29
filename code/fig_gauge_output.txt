@@ -1,0 +1,7 @@
+lualatex: major issue: So far, you have not checked for MiKTeX updates.
+building gauge
+FIG. 2b  role-complete q(H): vertex gauge max over strengths = 9.1e-31; left-only max = 5.8e-31; curved control at strength 1 = 0.0705, min over (0,1] = 5.08e-05
+FIG. 2  underlying family B = C_i C_j^{-1}: ||F^B||/||B_ik|| = 3.4e-16
+FIG. 2  vertex gauge: max ||F||/||B_ik|| over 41 strengths in [0,1] = 1.1e-15
+FIG. 2  left-only: ||F||/||B_ik|| at strength 0 = 3.4e-16; min over (0,1] = 0.00929; at strength 1 = 0.418
+done
