@@ -2,7 +2,9 @@
 
 John Zachary Fitch (zack@internetuniverse.org) · ORCID [0009-0007-7953-1531](https://orcid.org/0009-0007-7953-1531)
 
-<!-- doi -->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25740923.svg)](https://doi.org/10.5281/zenodo.25740923)
+
+**DOI:** [10.5281/zenodo.25740923](https://doi.org/10.5281/zenodo.25740923) (all versions; resolves to the latest). Release `v1.0.0` is archived as [10.5281/zenodo.25740924](https://doi.org/10.5281/zenodo.25740924).
 
 The paper is [`operator-attention-gauge.pdf`](operator-attention-gauge.pdf), 31 pages. This repository also has the LaTeX source and the code.
 
